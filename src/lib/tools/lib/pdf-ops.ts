@@ -94,3 +94,31 @@ export async function compressPdf(
   }
   return out.save();
 }
+
+/** Iteratively lower quality/scale until a PDF matches a target byte size. */
+export async function compressPdfToTargetSize(
+  file: File,
+  targetBytes: number,
+  onProgress?: (p: number) => void,
+): Promise<{ bytes: Uint8Array; quality: number; exact: boolean }> {
+  const attempts: Array<{ q: number }> = [
+    { q: 0.85 },
+    { q: 0.7 },
+    { q: 0.55 },
+    { q: 0.4 },
+    { q: 0.25 },
+    { q: 0.15 },
+  ];
+  let best: { bytes: Uint8Array; q: number } | null = null;
+  for (let i = 0; i < attempts.length; i++) {
+    const { q } = attempts[i];
+    const bytes = await compressPdf(file, q, (p) =>
+      onProgress?.(((i + p / 100) / attempts.length) * 100),
+    );
+    if (bytes.byteLength <= targetBytes) {
+      return { bytes, quality: q, exact: true };
+    }
+    if (!best || bytes.byteLength < best.bytes.byteLength) best = { bytes, q };
+  }
+  return { bytes: best!.bytes, quality: best!.q, exact: false };
+}

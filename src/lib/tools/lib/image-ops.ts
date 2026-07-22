@@ -52,6 +52,72 @@ export async function compressImage(file: File, quality: number, type?: string):
   return toBlob(canvas, mime, quality);
 }
 
+/**
+ * Binary-search JPEG/WebP quality (and optionally downscale) to hit a target byte size.
+ * Returns the closest achievable blob and the quality used. If PNG source and no
+ * matching lossy type requested, converts to JPEG (PNG has no quality knob).
+ */
+export async function compressImageToTargetSize(
+  file: File,
+  targetBytes: number,
+  onProgress?: (p: number) => void,
+  type?: string,
+): Promise<{ blob: Blob; quality: number; exact: boolean }> {
+  const img = await loadImage(file);
+  const srcMime = file.type;
+  const mime =
+    type ||
+    (srcMime === "image/webp"
+      ? "image/webp"
+      : srcMime === "image/png"
+        ? "image/jpeg" // PNG lossless can't reliably shrink to arbitrary size
+        : "image/jpeg");
+
+  let bestBlob: Blob | null = null;
+  let bestQuality = 0.7;
+  let scale = 1;
+
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const w = Math.max(1, Math.round(img.width * scale));
+    const h = Math.max(1, Math.round(img.height * scale));
+    let lo = 0.1;
+    let hi = 0.98;
+    let localBest: Blob | null = null;
+    let localQ = 0.7;
+    for (let i = 0; i < 8; i++) {
+      const q = (lo + hi) / 2;
+      const canvas = drawTo(img.bitmap, w, h);
+      const blob = await toBlob(canvas, mime, q);
+      if (blob.size <= targetBytes) {
+        localBest = blob;
+        localQ = q;
+        lo = q; // try higher quality
+      } else {
+        hi = q; // shrink
+      }
+      onProgress?.(((attempt * 8 + i + 1) / 32) * 100);
+    }
+    if (localBest) {
+      bestBlob = localBest;
+      bestQuality = localQ;
+      break;
+    }
+    // Even min quality still too big; downscale and retry.
+    // Track smallest so far for graceful fallback.
+    const canvas = drawTo(img.bitmap, w, h);
+    const minBlob = await toBlob(canvas, mime, 0.1);
+    if (!bestBlob || minBlob.size < bestBlob.size) {
+      bestBlob = minBlob;
+      bestQuality = 0.1;
+    }
+    scale *= 0.75;
+  }
+
+  const blob = bestBlob!;
+  const exact = blob.size <= targetBytes;
+  return { blob, quality: bestQuality, exact };
+}
+
 export async function cropImage(
   file: File,
   crop: { x: number; y: number; width: number; height: number },
