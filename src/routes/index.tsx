@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
           "15 production-ready PDF and image tools that run 100% in your browser. Merge, split, compress, convert, OCR — no signup, files never leave your device.",
       },
       { property: "og:title", content: "Doclify AI — Fast, private PDF & image tools" },
-      { property: "og:description", content: "15 PDF and image tools that run in your browser. No signup, no uploads." },
+      { property: "og:description", content: "15 production-ready PDF and image tools that run 100% in your browser. Merge, split, compress, convert, OCR — no signup, files never leave your device." },
     ],
   }),
   component: HomePage,

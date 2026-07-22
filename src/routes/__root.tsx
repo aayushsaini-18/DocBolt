@@ -78,21 +78,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Doclify AI — Fast, Private PDF & Image Tools" },
+      { title: "Doclify AI — Fast, private PDF & image tools" },
       {
         name: "description",
         content:
-          "15 production-ready PDF and image tools that run entirely in your browser. Merge, split, compress, convert, OCR, and more — no signup, files never leave your device.",
+          "15 production-ready PDF and image tools that run 100% in your browser. Merge, split, compress, convert, OCR — no signup, files never leave your device.",
       },
       { name: "author", content: "Doclify AI" },
-      { property: "og:title", content: "Doclify AI — Fast, Private PDF & Image Tools" },
+      { property: "og:title", content: "Doclify AI — Fast, private PDF & image tools" },
       {
         property: "og:description",
         content:
-          "Merge, split, compress, convert, OCR and more — all in your browser. No signup, no uploads.",
+          "15 production-ready PDF and image tools that run 100% in your browser. Merge, split, compress, convert, OCR — no signup, files never leave your device.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Doclify AI — Fast, private PDF & image tools" },
+      { name: "twitter:description", content: "15 production-ready PDF and image tools that run 100% in your browser. Merge, split, compress, convert, OCR — no signup, files never leave your device." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/10773841-be75-4339-91fe-345d6038c686" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/10773841-be75-4339-91fe-345d6038c686" },
     ],
     links: [
       {
