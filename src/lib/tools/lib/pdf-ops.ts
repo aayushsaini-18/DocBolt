@@ -1,0 +1,96 @@
+import { PDFDocument, degrees } from "pdf-lib";
+
+export async function mergePdfs(files: File[]): Promise<Uint8Array> {
+  const out = await PDFDocument.create();
+  for (const f of files) {
+    const src = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
+    const pages = await out.copyPages(src, src.getPageIndices());
+    pages.forEach((p) => out.addPage(p));
+  }
+  return out.save();
+}
+
+/** Split a PDF; returns one Uint8Array per output file, following ranges like "1-3,5,7-9". */
+export async function splitPdf(
+  file: File,
+  ranges: number[][],
+): Promise<{ bytes: Uint8Array; label: string }[]> {
+  const src = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+  const total = src.getPageCount();
+  const results: { bytes: Uint8Array; label: string }[] = [];
+  for (const range of ranges) {
+    const indices = range.map((n) => n - 1).filter((i) => i >= 0 && i < total);
+    if (indices.length === 0) continue;
+    const doc = await PDFDocument.create();
+    const pages = await doc.copyPages(src, indices);
+    pages.forEach((p) => doc.addPage(p));
+    const bytes = await doc.save();
+    const label = indices.length === 1 ? `page-${indices[0] + 1}` : `pages-${indices[0] + 1}-${indices[indices.length - 1] + 1}`;
+    results.push({ bytes, label });
+  }
+  return results;
+}
+
+export function parseRanges(input: string, total: number): number[][] {
+  const groups = input
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const out: number[][] = [];
+  for (const g of groups) {
+    const m = g.match(/^(\d+)\s*-\s*(\d+)$/);
+    if (m) {
+      const a = Math.max(1, parseInt(m[1]));
+      const b = Math.min(total, parseInt(m[2]));
+      if (b < a) continue;
+      const arr: number[] = [];
+      for (let i = a; i <= b; i++) arr.push(i);
+      out.push(arr);
+    } else if (/^\d+$/.test(g)) {
+      const n = parseInt(g);
+      if (n >= 1 && n <= total) out.push([n]);
+    }
+  }
+  return out;
+}
+
+export async function rotatePdf(file: File, rotation: 90 | 180 | 270, pages?: number[]): Promise<Uint8Array> {
+  const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+  const idxSet = pages ? new Set(pages.map((p) => p - 1)) : null;
+  doc.getPages().forEach((p, i) => {
+    if (!idxSet || idxSet.has(i)) {
+      const current = p.getRotation().angle;
+      p.setRotation(degrees((current + rotation) % 360));
+    }
+  });
+  return doc.save();
+}
+
+/** Compress by re-rendering pages to JPEG at given quality via pdf.js, then rebuilding. */
+export async function compressPdf(
+  file: File,
+  quality: number,
+  onProgress?: (p: number) => void,
+): Promise<Uint8Array> {
+  const { pdfjs } = await import("@/lib/pdfjs");
+  const buf = await file.arrayBuffer();
+  const src = await pdfjs.getDocument({ data: buf.slice(0) }).promise;
+  const out = await PDFDocument.create();
+  const scale = quality >= 0.75 ? 2 : quality >= 0.5 ? 1.5 : 1;
+  for (let i = 1; i <= src.numPages; i++) {
+    const page = await src.getPage(i);
+    const viewport = page.getViewport({ scale });
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    const ctx = canvas.getContext("2d")!;
+    await page.render({ canvasContext: ctx, viewport, canvas }).promise;
+    const blob: Blob = await new Promise((res) => canvas.toBlob((b) => res(b!), "image/jpeg", quality));
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    const jpg = await out.embedJpg(bytes);
+    const p = out.addPage([viewport.width, viewport.height]);
+    p.drawImage(jpg, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+    onProgress?.((i / src.numPages) * 100);
+  }
+  return out.save();
+}
