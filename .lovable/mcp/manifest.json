@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "sdk_version": "0.24.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "doclify-ai-mcp",
+      "version": "0.1.0",
+      "title": "Doclify AI"
+    },
+    "tools": [
+      {
+        "name": "list_tools",
+        "title": "List Doclify tools",
+        "description": "List all document and image tools available in Doclify AI, optionally filtered by category (PDF, Image, Convert, OCR).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "category": {
+              "description": "Optional category filter.",
+              "type": "string",
+              "enum": [
+                "PDF",
+                "Image",
+                "Convert",
+                "OCR"
+              ]
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_tool",
+        "title": "Get Doclify tool details",
+        "description": "Get the full description and browser URL for a specific Doclify AI tool by its slug (e.g. 'merge-pdf', 'image-ocr'). Doclify tools run entirely in the user's browser, so this returns the URL the user should open to run the tool on their own files.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "description": "Tool slug, e.g. 'merge-pdf'. Use list_tools to discover slugs."
+            }
+          },
+          "required": [
+            "slug"
+          ]
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
