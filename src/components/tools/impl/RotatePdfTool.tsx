@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { rotatePdf, parseRanges } from "@/lib/tools/lib/pdf-ops";
-import { downloadBlob, stripExt } from "@/lib/format";
+import { downloadBlob, suggestFilename } from "@/lib/format";
 
 export function RotatePdfTool() {
   const [file, setFile] = useState<File | null>(null);
