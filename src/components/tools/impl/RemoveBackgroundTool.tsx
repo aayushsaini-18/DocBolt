@@ -36,7 +36,7 @@ export function RemoveBackgroundTool() {
     const name = `${stripExt(file.name)}-nobg.png`;
     return (
       <ResultPanel originalSize={file.size} outputSize={result.blob.size} filename={name}
-        onDownload={() => downloadBlob(result.blob, name)} onReset={reset}>
+        onDownload={(name) => downloadBlob(result.blob, name)} onReset={reset}>
         <div className="grid gap-3 md:grid-cols-2">
           <div className="rounded-xl border bg-muted/40 p-2">
             {srcUrl && <img src={srcUrl} alt="original" className="w-full max-h-[280px] object-contain" />}

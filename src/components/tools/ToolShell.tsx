@@ -3,6 +3,8 @@ import { ArrowLeft, ShieldCheck, Zap, Lock } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Tool } from "@/lib/tools/registry";
 import { cn } from "@/lib/utils";
+import { FavoriteButton } from "@/components/tools/FavoriteButton";
+import { useRecordRecent } from "@/hooks/use-recents";
 
 interface Props {
   tool: Tool;
@@ -10,6 +12,7 @@ interface Props {
 }
 
 export function ToolShell({ tool, children }: Props) {
+  useRecordRecent(tool.slug);
   const Icon = tool.icon;
   return (
     <div className="relative">
@@ -22,7 +25,7 @@ export function ToolShell({ tool, children }: Props) {
           <ArrowLeft className="h-4 w-4" /> All tools
         </Link>
 
-        <div className="mt-6 flex items-start gap-4">
+        <div className="mt-6 grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-4">
           <div
             className={cn(
               "grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-glow",
@@ -31,10 +34,20 @@ export function ToolShell({ tool, children }: Props) {
           >
             <Icon className="h-7 w-7" />
           </div>
-          <div>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">{tool.name}</h1>
-            <p className="mt-1.5 text-muted-foreground max-w-2xl">{tool.description}</p>
+          <div className="min-w-0">
+            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight flex items-center gap-2 flex-wrap">
+              <span className="truncate">{tool.name}</span>
+              {tool.status === "beta" && (
+                <span className="text-xs font-semibold uppercase tracking-wide rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 px-2 py-0.5">
+                  beta
+                </span>
+              )}
+            </h1>
+            <p className="mt-1.5 text-sm sm:text-base text-muted-foreground max-w-2xl">
+              {tool.description}
+            </p>
           </div>
+          <FavoriteButton slug={tool.slug} size="md" />
         </div>
 
         <div className="mt-8">{children}</div>

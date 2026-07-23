@@ -34,7 +34,7 @@ export function ImageConverterTool() {
     const ext = fmt.split("/")[1];
     const name = `${stripExt(file.name)}.${ext}`;
     return <ResultPanel originalSize={file.size} outputSize={result.size} filename={name}
-      onDownload={() => downloadBlob(result, name)} onReset={reset} />;
+      onDownload={(name) => downloadBlob(result, name)} onReset={reset} />;
   }
   if (busy) return <ProgressPanel label="Converting..." />;
 

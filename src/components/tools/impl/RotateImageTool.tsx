@@ -36,7 +36,7 @@ export function RotateImageTool() {
   if (result && file) {
     const name = `${stripExt(file.name)}-rotated.${file.type.split("/")[1] || "png"}`;
     return <ResultPanel originalSize={file.size} outputSize={result.size} filename={name}
-      onDownload={() => downloadBlob(result, name)} onReset={reset} />;
+      onDownload={(name) => downloadBlob(result, name)} onReset={reset} />;
   }
   if (busy) return <ProgressPanel label="Rotating..." />;
 

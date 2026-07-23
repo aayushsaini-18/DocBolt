@@ -6,7 +6,7 @@ import { ErrorPanel } from "@/components/tools/ErrorPanel";
 import { ResultPanel } from "@/components/tools/ResultPanel";
 import { Button } from "@/components/ui/button";
 import { mergePdfs } from "@/lib/tools/lib/pdf-ops";
-import { downloadBlob, formatBytes } from "@/lib/format";
+import { downloadBlob, formatBytes, suggestFilename } from "@/lib/format";
 
 export function MergePdfTool() {
   const [files, setFiles] = useState<File[]>([]);
@@ -50,12 +50,14 @@ export function MergePdfTool() {
   }
 
   if (result) {
+    const suggested =
+      files[0] ? suggestFilename(files[0].name, "Merged", "pdf") : "Merged.pdf";
     return (
       <ResultPanel
         originalSize={total}
         outputSize={result.size}
-        filename="merged.pdf"
-        onDownload={() => downloadBlob(result, "merged.pdf")}
+        filename={suggested}
+        onDownload={(name) => downloadBlob(result, name)}
         onReset={reset}
       />
     );

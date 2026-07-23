@@ -19,7 +19,7 @@ import {
   type PageSize,
   type FitMode,
 } from "@/lib/tools/lib/images-to-pdf";
-import { downloadBlob } from "@/lib/format";
+import { downloadBlob, suggestFilename } from "@/lib/format";
 
 type Rot = 0 | 90 | 180 | 270;
 interface Item {
@@ -120,12 +120,15 @@ export function ImagesToPdfTool() {
   }
 
   if (result && previewUrl) {
+    const suggested = items[0]
+      ? suggestFilename(items[0].file.name, "Converted", "pdf")
+      : "Images_Converted.pdf";
     return (
       <ResultPanel
         originalSize={total}
         outputSize={result.size}
-        filename="images.pdf"
-        onDownload={() => downloadBlob(result, "images.pdf")}
+        filename={suggested}
+        onDownload={(name) => downloadBlob(result, name)}
         onReset={reset}
       >
         <div className="rounded-xl border overflow-hidden bg-muted/40">
