@@ -1,6 +1,16 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { ArrowRight, Search, ShieldCheck, Zap, HardDriveDownload, MousePointerClick, Mail, Sparkles } from "lucide-react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useMemo, useRef, useState } from "react";
+import {
+  ArrowRight,
+  Search,
+  ShieldCheck,
+  Zap,
+  Upload,
+  Sparkles,
+  Star,
+  History,
+  Lock,
+} from "lucide-react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -10,8 +20,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { TOOLS, CATEGORIES } from "@/lib/tools/registry";
+import { VISIBLE_TOOLS, TOOL_BY_SLUG } from "@/lib/tools/registry";
 import { cn } from "@/lib/utils";
+import { ToolCard } from "@/components/tools/ToolCard";
+import { RequestToolSection } from "@/components/home/RequestToolSection";
+import { useFavorites } from "@/hooks/use-favorites";
+import { useRecents } from "@/hooks/use-recents";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,10 +34,10 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "15 production-ready PDF and image tools that run 100% in your browser. Merge, split, compress, convert, OCR — no signup, files never leave your device.",
+          "Merge, split, compress, convert, OCR — PDF and image tools that run 100% in your browser. No signup, files never leave your device.",
       },
       { property: "og:title", content: "Doclify AI — Fast, private PDF & image tools" },
-      { property: "og:description", content: "15 production-ready PDF and image tools that run 100% in your browser. Merge, split, compress, convert, OCR — no signup, files never leave your device." },
+      { property: "og:description", content: "Merge, split, compress, convert, OCR — PDF and image tools that run 100% in your browser. No signup, files never leave your device." },
     ],
   }),
   component: HomePage,
@@ -33,22 +47,25 @@ function HomePage() {
   return (
     <SiteLayout>
       <Hero />
-      <Guarantees />
+      <TrustStrip />
+      <FavoritesRow />
+      <RecentsRow />
       <PopularTools />
-      <ToolCategoriesSection />
+      <RequestToolSection />
       <Features />
       <FAQ />
-      <Contact />
     </SiteLayout>
   );
 }
 
 function Hero() {
+  const navigate = useNavigate();
   const [q, setQ] = useState("");
+  const fileRef = useRef<HTMLInputElement>(null);
   const matches = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return [];
-    return TOOLS.filter(
+    return VISIBLE_TOOLS.filter(
       (t) =>
         t.name.toLowerCase().includes(s) ||
         t.short.toLowerCase().includes(s) ||
@@ -56,31 +73,40 @@ function Hero() {
     ).slice(0, 6);
   }, [q]);
 
+  function pickTool(file: File) {
+    const t = file.type;
+    let slug: string;
+    if (t === "application/pdf") slug = "compress-pdf";
+    else if (t.startsWith("image/")) slug = "image-compress";
+    else slug = "images-to-pdf";
+    navigate({ to: "/tools/$tool", params: { tool: slug } });
+  }
+
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 bg-mesh -z-10" />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-24 sm:pb-24">
         <div className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border bg-background/60 backdrop-blur px-3 py-1 text-xs font-medium text-muted-foreground">
             <Sparkles className="h-3.5 w-3.5 text-primary" />
-            15 production-ready tools · runs in your browser
+            Private by design · runs in your browser
           </div>
-          <h1 className="mt-6 text-4xl sm:text-6xl font-bold tracking-tight">
+          <h1 className="mt-6 text-3xl sm:text-6xl font-bold tracking-tight">
             The <span className="text-gradient-brand">private</span> way to work with
             <br className="hidden sm:block" /> PDFs and images.
           </h1>
-          <p className="mt-5 text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             Merge, split, compress, convert, OCR and more. Everything happens on your device — no
             signup, no uploads, no waiting.
           </p>
 
-          <div className="mt-8 mx-auto max-w-xl">
+          <div className="mt-7 mx-auto max-w-xl">
             <div className="relative">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Search tools — try 'compress', 'ocr', 'merge'..."
+                placeholder="Search a tool — try 'compress', 'crop', 'merge'..."
                 className="h-14 pl-11 pr-4 rounded-full text-base bg-background shadow-soft"
               />
             </div>
@@ -108,16 +134,28 @@ function Hero() {
           </div>
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Button
+              size="lg"
+              className="rounded-full h-12 px-6 shadow-glow"
+              onClick={() => fileRef.current?.click()}
+            >
+              <Upload className="h-4 w-4 mr-2" /> Upload a file
+            </Button>
             <Link to="/tools">
-              <Button size="lg" className="rounded-full h-12 px-6 shadow-glow">
+              <Button size="lg" variant="outline" className="rounded-full h-12 px-6">
                 Browse all tools <ArrowRight className="h-4 w-4 ml-2" />
               </Button>
             </Link>
-            <Link to="/tools/$tool" params={{ tool: "merge-pdf" }}>
-              <Button size="lg" variant="outline" className="rounded-full h-12 px-6">
-                Try Merge PDF
-              </Button>
-            </Link>
+            <input
+              ref={fileRef}
+              type="file"
+              className="hidden"
+              accept="application/pdf,image/*"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) pickTool(f);
+              }}
+            />
           </div>
         </div>
       </div>
@@ -125,19 +163,18 @@ function Hero() {
   );
 }
 
-const GUARANTEES = [
+const TRUST = [
   { icon: ShieldCheck, label: "Secure browser processing" },
-  { icon: HardDriveDownload, label: "Files deleted automatically" },
-  { icon: MousePointerClick, label: "No installation required" },
-  { icon: Zap, label: "Free to use" },
+  { icon: Lock, label: "Files never leave your device" },
+  { icon: Zap, label: "Fast — no queue, no waiting" },
 ];
 
-function Guarantees() {
+function TrustStrip() {
   return (
     <section className="border-y bg-card/40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {GUARANTEES.map((g) => (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {TRUST.map((g) => (
             <div key={g.label} className="flex items-center gap-3 px-2 py-2">
               <div className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary">
                 <g.icon className="h-4 w-4" />
@@ -151,20 +188,34 @@ function Guarantees() {
   );
 }
 
+const POPULAR_SLUGS = [
+  "merge-pdf",
+  "split-pdf",
+  "compress-pdf",
+  "image-compress",
+  "images-to-pdf",
+  "pdf-to-word",
+  "image-resize",
+  "crop-image",
+];
+
 function PopularTools() {
-  const popular = TOOLS.filter((t) => t.popular);
+  const popular = POPULAR_SLUGS.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-      <div className="flex items-end justify-between mb-8">
+      <div className="flex items-end justify-between mb-6 sm:mb-8 gap-4">
         <div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Popular tools</h2>
           <p className="mt-1 text-muted-foreground">The tools people reach for every day.</p>
         </div>
-        <Link to="/tools" className="hidden sm:inline-flex text-sm font-medium text-primary hover:underline">
-          View all →
+        <Link
+          to="/tools"
+          className="shrink-0 inline-flex text-sm font-medium text-primary hover:underline"
+        >
+          View all tools →
         </Link>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {popular.map((t) => (
           <ToolCard key={t.slug} tool={t} />
         ))}
@@ -173,47 +224,37 @@ function PopularTools() {
   );
 }
 
-function ToolCard({ tool }: { tool: (typeof TOOLS)[number] }) {
-  const Icon = tool.icon;
+function FavoritesRow() {
+  const { favorites } = useFavorites();
+  const tools = favorites.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
+  if (tools.length === 0) return null;
   return (
-    <Link
-      to="/tools/$tool"
-      params={{ tool: tool.slug }}
-      className="group relative rounded-2xl border bg-card p-5 shadow-soft hover:shadow-glow transition-all hover:-translate-y-0.5"
-    >
-      <div className={cn("grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br text-white", tool.accent)}>
-        <Icon className="h-5 w-5" />
+    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
+      <h2 className="text-lg font-semibold flex items-center gap-2">
+        <Star className="h-4 w-4 fill-amber-500 text-amber-500" /> Favorites
+      </h2>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {tools.slice(0, 8).map((t) => (
+          <ToolCard key={t.slug} tool={t} compact />
+        ))}
       </div>
-      <h3 className="mt-4 font-semibold">{tool.name}</h3>
-      <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{tool.short}</p>
-      <div className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition">
-        Open <ArrowRight className="h-3.5 w-3.5" />
-      </div>
-    </Link>
+    </section>
   );
 }
 
-function ToolCategoriesSection() {
+function RecentsRow() {
+  const { recents } = useRecents();
+  const tools = recents.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
+  if (tools.length === 0) return null;
   return (
-    <section id="tools" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-      <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">All tools by category</h2>
-      <div className="mt-8 space-y-10">
-        {CATEGORIES.map((cat) => {
-          const items = TOOLS.filter((t) => t.category === cat.key);
-          return (
-            <div key={cat.key}>
-              <div className="flex items-baseline justify-between">
-                <h3 className="text-lg font-semibold">{cat.label}</h3>
-                <p className="text-sm text-muted-foreground">{cat.blurb}</p>
-              </div>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {items.map((t) => (
-                  <ToolCard key={t.slug} tool={t} />
-                ))}
-              </div>
-            </div>
-          );
-        })}
+    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
+      <h2 className="text-lg font-semibold flex items-center gap-2">
+        <History className="h-4 w-4 text-muted-foreground" /> Recently used
+      </h2>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {tools.slice(0, 8).map((t) => (
+          <ToolCard key={t.slug} tool={t} compact />
+        ))}
       </div>
     </section>
   );
@@ -282,7 +323,7 @@ function FAQ() {
     },
     {
       q: "Is it really free?",
-      a: "Yes. All 15 tools are free to use, without any watermarks.",
+      a: "Yes. Every tool is free to use, without any watermarks.",
     },
     {
       q: "Which browsers are supported?",
@@ -304,32 +345,6 @@ function FAQ() {
           </AccordionItem>
         ))}
       </Accordion>
-    </section>
-  );
-}
-
-function Contact() {
-  return (
-    <section id="contact" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-      <div className="relative overflow-hidden rounded-3xl border bg-card p-10 sm:p-14 shadow-soft">
-        <div className="absolute inset-0 bg-mesh opacity-60 -z-10" />
-        <div className="grid md:grid-cols-2 gap-8 items-center">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Have a question or a tool request?</h2>
-            <p className="mt-3 text-muted-foreground">
-              We'd love to hear from you. Reach out and we'll get back within a day or two.
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row md:justify-end gap-3">
-            <a
-              href="mailto:hello@doclify.ai"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-6 h-12 font-medium shadow-glow"
-            >
-              <Mail className="h-4 w-4" /> hello@doclify.ai
-            </a>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }
