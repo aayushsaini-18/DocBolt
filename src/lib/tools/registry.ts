@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 export type ToolCategory = "PDF" | "Image" | "Convert" | "OCR";
+export type ToolStatus = "ready" | "beta" | "hidden";
 
 export interface Tool {
   slug: string;
@@ -28,6 +29,7 @@ export interface Tool {
   icon: LucideIcon;
   accent: string;
   popular?: boolean;
+  status?: ToolStatus;
 }
 
 export const TOOLS: Tool[] = [
@@ -79,6 +81,7 @@ export const TOOLS: Tool[] = [
     category: "Convert",
     icon: FileType,
     accent: "from-blue-500 to-indigo-500",
+    status: "beta",
   },
   {
     slug: "word-to-pdf",
@@ -88,6 +91,7 @@ export const TOOLS: Tool[] = [
     category: "Convert",
     icon: FileType2,
     accent: "from-rose-500 to-red-500",
+    status: "beta",
   },
   {
     slug: "rotate-pdf",
@@ -154,6 +158,7 @@ export const TOOLS: Tool[] = [
     category: "OCR",
     icon: ScanText,
     accent: "from-lime-500 to-emerald-500",
+    status: "beta",
   },
   {
     slug: "pdf-ocr",
@@ -163,6 +168,7 @@ export const TOOLS: Tool[] = [
     category: "OCR",
     icon: ScanLine,
     accent: "from-yellow-500 to-amber-500",
+    status: "beta",
   },
   {
     slug: "rotate-image",
@@ -176,6 +182,8 @@ export const TOOLS: Tool[] = [
 ];
 
 export const TOOL_BY_SLUG = Object.fromEntries(TOOLS.map((t) => [t.slug, t]));
+
+export const VISIBLE_TOOLS = TOOLS.filter((t) => t.status !== "hidden");
 
 export const CATEGORIES: { key: ToolCategory; label: string; blurb: string }[] = [
   { key: "PDF", label: "PDF Tools", blurb: "Everything you need to work with PDF documents." },
