@@ -39,8 +39,16 @@ export function Footer() {
           ))}
         </div>
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-border/60 pt-6 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} Doclify AI. Built for privacy.</p>
-          <p>All processing happens locally in your browser.</p>
+          <p>© {new Date().getFullYear()} Doclify AI. All rights reserved.</p>
+          <p>
+            Designed &amp; Developed by Aayush Saini ·{" "}
+            <a
+              href="mailto:aayushsaini0153@gmail.com"
+              className="text-foreground hover:text-primary underline underline-offset-2"
+            >
+              aayushsaini0153@gmail.com
+            </a>
+          </p>
         </div>
       </div>
     </footer>
