@@ -1,18 +1,29 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, Star } from "lucide-react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Input } from "@/components/ui/input";
-import { TOOLS, CATEGORIES, type ToolCategory } from "@/lib/tools/registry";
+import { VISIBLE_TOOLS, CATEGORIES, type ToolCategory } from "@/lib/tools/registry";
 import { cn } from "@/lib/utils";
+import { ToolCard } from "@/components/tools/ToolCard";
+import { useFavorites } from "@/hooks/use-favorites";
+
+type Filter = "All" | ToolCategory | "Favorites";
 
 export const Route = createFileRoute("/tools/")({
   head: () => ({
     meta: [
       { title: "All Tools · Doclify AI" },
-      { name: "description", content: "Browse all 15 PDF, image, and OCR tools available on Doclify AI." },
+      {
+        name: "description",
+        content:
+          "Browse every PDF, image, converter, and OCR tool on Doclify AI. Search and filter to find exactly what you need.",
+      },
       { property: "og:title", content: "All Tools · Doclify AI" },
-      { property: "og:description", content: "Every PDF, image, and OCR tool available on Doclify AI." },
+      {
+        property: "og:description",
+        content: "Every PDF, image, converter, and OCR tool available on Doclify AI.",
+      },
     ],
   }),
   component: AllTools,
@@ -20,19 +31,25 @@ export const Route = createFileRoute("/tools/")({
 
 function AllTools() {
   const [q, setQ] = useState("");
-  const [cat, setCat] = useState<ToolCategory | "All">("All");
+  const [cat, setCat] = useState<Filter>("All");
+  const { favorites } = useFavorites();
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return TOOLS.filter(
+    const base =
+      cat === "Favorites"
+        ? VISIBLE_TOOLS.filter((t) => favorites.includes(t.slug))
+        : VISIBLE_TOOLS.filter((t) => cat === "All" || t.category === cat);
+    return base.filter(
       (t) =>
-        (cat === "All" || t.category === cat) &&
-        (!s ||
-          t.name.toLowerCase().includes(s) ||
-          t.short.toLowerCase().includes(s) ||
-          t.description.toLowerCase().includes(s)),
+        !s ||
+        t.name.toLowerCase().includes(s) ||
+        t.short.toLowerCase().includes(s) ||
+        t.description.toLowerCase().includes(s),
     );
-  }, [q, cat]);
+  }, [q, cat, favorites]);
+
+  const chips: Filter[] = ["All", ...CATEGORIES.map((c) => c.key), "Favorites"];
 
   return (
     <SiteLayout>
@@ -55,15 +72,18 @@ function AllTools() {
               />
             </div>
             <div className="flex flex-wrap gap-2">
-              {(["All", ...CATEGORIES.map((c) => c.key)] as const).map((k) => (
+              {chips.map((k) => (
                 <button
                   key={k}
-                  onClick={() => setCat(k as any)}
+                  onClick={() => setCat(k)}
                   className={cn(
-                    "px-3.5 h-9 rounded-full text-sm font-medium border transition-colors",
-                    cat === k ? "bg-primary text-primary-foreground border-primary" : "bg-card hover:bg-muted",
+                    "inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full text-sm font-medium border transition-colors",
+                    cat === k
+                      ? "bg-primary text-primary-foreground border-primary"
+                      : "bg-card hover:bg-muted",
                   )}
                 >
+                  {k === "Favorites" && <Star className="h-3.5 w-3.5" />}
                   {k}
                 </button>
               ))}
@@ -71,27 +91,17 @@ function AllTools() {
           </div>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filtered.map((t) => {
-              const Icon = t.icon;
-              return (
-                <Link
-                  key={t.slug}
-                  to="/tools/$tool"
-                  params={{ tool: t.slug }}
-                  className="group rounded-2xl border bg-card p-5 shadow-soft hover:shadow-glow transition-all hover:-translate-y-0.5"
-                >
-                  <div className={cn("grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br text-white", t.accent)}>
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="mt-4 font-semibold">{t.name}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{t.short}</p>
-                </Link>
-              );
-            })}
+            {filtered.map((t) => (
+              <ToolCard key={t.slug} tool={t} />
+            ))}
           </div>
 
           {filtered.length === 0 && (
-            <div className="mt-16 text-center text-muted-foreground">No tools match your search.</div>
+            <div className="mt-16 text-center text-muted-foreground">
+              {cat === "Favorites"
+                ? "No favorites yet. Tap the star on any tool to save it here."
+                : "No tools match your search."}
+            </div>
           )}
         </div>
       </section>
