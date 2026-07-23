@@ -25,3 +25,23 @@ export function downloadBlob(blob: Blob, filename: string) {
 export function stripExt(name: string) {
   return name.replace(/\.[^.]+$/, "");
 }
+
+/** Sanitize a user-entered filename: drop path separators, trim spaces. */
+export function safeFilename(name: string, fallback = "download"): string {
+  const clean = (name || "").replace(/[\\/\r\n\t]/g, "").trim();
+  return clean || fallback;
+}
+
+/**
+ * Build a suggested filename like "Resume_Compressed.pdf".
+ * `source` may be a File name or a plain base name.
+ */
+export function suggestFilename(
+  source: string,
+  suffix: "Compressed" | "Merged" | "Converted" | "Resized" | "Cropped" | "Rotated" | "Split" | "OCR" | "Extracted" | string,
+  ext: string,
+): string {
+  const base = stripExt(source || "document").replace(/\s+/g, " ").trim() || "document";
+  const cleanExt = ext.replace(/^\./, "");
+  return `${base}_${suffix}.${cleanExt}`;
+}
