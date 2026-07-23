@@ -24,7 +24,7 @@ export function WordToPdfTool() {
   if (result && file) {
     const name = `${stripExt(file.name)}.pdf`;
     return <ResultPanel originalSize={file.size} outputSize={result.size} filename={name}
-      onDownload={() => downloadBlob(result, name)} onReset={reset} />;
+      onDownload={(name) => downloadBlob(result, name)} onReset={reset} />;
   }
   if (busy) return <ProgressPanel label="Converting to PDF..." />;
 

@@ -55,7 +55,7 @@ export function MergePdfTool() {
         originalSize={total}
         outputSize={result.size}
         filename="merged.pdf"
-        onDownload={() => downloadBlob(result, "merged.pdf")}
+        onDownload={(name) => downloadBlob(result, name)}
         onReset={reset}
       />
     );

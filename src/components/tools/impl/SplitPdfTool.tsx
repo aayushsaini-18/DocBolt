@@ -79,7 +79,7 @@ export function SplitPdfTool() {
         originalSize={file?.size}
         outputSize={result.blob.size}
         filename={result.name}
-        onDownload={() => downloadBlob(result.blob, result.name)}
+        onDownload={(name) => downloadBlob(result.blob, name)}
         onReset={reset}
       />
     );

@@ -29,7 +29,7 @@ export function ImageOcrTool() {
     const name = `${stripExt(file.name)}.txt`;
     return (
       <ResultPanel originalSize={file.size} outputSize={blob.size} filename={name}
-        onDownload={() => downloadBlob(blob, name)} onReset={reset}
+        onDownload={(name) => downloadBlob(blob, name)} onReset={reset}
         extra={
           <Button variant="ghost" size="sm" className="mt-3" onClick={() => navigator.clipboard.writeText(text)}>
             <Copy className="h-4 w-4 mr-1.5" /> Copy text

@@ -125,7 +125,7 @@ export function ImagesToPdfTool() {
         originalSize={total}
         outputSize={result.size}
         filename="images.pdf"
-        onDownload={() => downloadBlob(result, "images.pdf")}
+        onDownload={(name) => downloadBlob(result, name)}
         onReset={reset}
       >
         <div className="rounded-xl border overflow-hidden bg-muted/40">
