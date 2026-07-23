@@ -38,7 +38,7 @@ export function RotatePdfTool() {
 
   if (result && file) return (
     <ResultPanel originalSize={file.size} outputSize={result.size}
-      filename={`${stripExt(file.name)}-rotated.pdf`}
+      filename={suggestFilename(file.name, "Rotated", "pdf")}
       onDownload={(name) => downloadBlob(result, name)}
       onReset={reset} />
   );

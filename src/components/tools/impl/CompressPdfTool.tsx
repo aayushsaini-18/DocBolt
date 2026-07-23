@@ -15,7 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { compressPdf, compressPdfToTargetSize } from "@/lib/tools/lib/pdf-ops";
-import { downloadBlob, formatBytes, stripExt } from "@/lib/format";
+import { downloadBlob, formatBytes, suggestFilename } from "@/lib/format";
 
 type Mode = "quality" | "target";
 type Unit = "KB" | "MB";
@@ -84,7 +84,7 @@ export function CompressPdfTool() {
       <ResultPanel
         originalSize={file.size}
         outputSize={result.size}
-        filename={`${stripExt(file.name)}-compressed.pdf`}
+        filename={suggestFilename(file.name, "Compressed", "pdf")}
         onDownload={(name) => downloadBlob(result, name)}
         onReset={reset}
       >
