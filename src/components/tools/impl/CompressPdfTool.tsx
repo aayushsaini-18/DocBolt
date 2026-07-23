@@ -85,7 +85,7 @@ export function CompressPdfTool() {
         originalSize={file.size}
         outputSize={result.size}
         filename={`${stripExt(file.name)}-compressed.pdf`}
-        onDownload={(name) => downloadBlob(result, name)}-compressed.pdf`)}
+        onDownload={(name) => downloadBlob(result, name)}
         onReset={reset}
       >
         <div className="rounded-xl border bg-muted/40 px-4 py-3 text-sm">
