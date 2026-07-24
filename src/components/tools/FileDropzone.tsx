@@ -1,6 +1,7 @@
-import { useCallback, useRef, useState, type DragEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type DragEvent } from "react";
 import { UploadCloud } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { takePendingFiles } from "@/lib/pending-files";
 
 interface Props {
   accept?: string;
@@ -30,6 +31,15 @@ export function FileDropzone({
     },
     [multiple, onFiles],
   );
+
+  // Consume any file(s) handed off from the homepage upload flow
+  // so the user doesn't have to pick the same file twice.
+  useEffect(() => {
+    const files = takePendingFiles();
+    if (!files || files.length === 0) return;
+    onFiles(multiple ? files : files.slice(0, 1));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const onDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
