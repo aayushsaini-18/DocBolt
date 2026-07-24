@@ -1,0 +1,34 @@
+# Doclify AI
+
+> Private, browser-based PDF and image tools. Merge, split, compress, convert, OCR and more — every file is processed on the user's device, nothing is uploaded.
+
+Doclify AI is a free, no-signup web app. All tools run 100% client-side using WebAssembly, Canvas, and modern browser APIs, so documents never leave the user's device.
+
+## Pages
+
+- [Home](/): Overview, search, and quick access to popular tools.
+- [All Tools](/tools): Full directory of PDF, image, converter, and OCR tools with category filters.
+
+## PDF Tools
+
+- [Merge PDF](/tools/merge-pdf): Combine multiple PDFs into a single document.
+- [Split PDF](/tools/split-pdf): Split a PDF into pages or extract a range.
+- [Compress PDF](/tools/compress-pdf): Shrink PDFs, optionally to a target file size.
+- [Rotate PDF](/tools/rotate-pdf): Rotate all or specific pages of a PDF.
+- [Images to PDF](/tools/images-to-pdf): Convert JPG, PNG, or WebP images into a PDF with page size and rotation controls.
+- [PDF to Word](/tools/pdf-to-word): Extract text from a PDF into an editable .docx file.
+- [Word to PDF](/tools/word-to-pdf): Convert a .docx document into a PDF.
+
+## Image Tools
+
+- [Image Compress](/tools/image-compress): Reduce JPG, PNG, or WebP file size, optionally to a target size.
+- [Image Resize](/tools/image-resize): Resize images by pixels or percentage.
+- [Crop Image](/tools/crop-image): Interactive crop with aspect-ratio presets.
+- [Rotate Image](/tools/rotate-image): Rotate or flip an image.
+- [JPG / PNG / WebP Converter](/tools/image-converter): Convert between common image formats.
+- [Remove Background](/tools/remove-background): AI background removal that runs in the browser.
+
+## OCR
+
+- [Image OCR](/tools/image-ocr): Extract text from images with Tesseract.
+- [PDF OCR](/tools/pdf-ocr): Recover text from scanned PDFs.

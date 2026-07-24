@@ -115,7 +115,7 @@ export function ImageCompressTool() {
               </p>
               <div className="rounded-xl border bg-muted/40 overflow-hidden">
                 {srcUrl && (
-                  <img src={srcUrl} alt="original" className="w-full max-h-[320px] object-contain" />
+                  <img src={srcUrl} alt="Original image preview" className="w-full max-h-[320px] object-contain" />
                 )}
               </div>
             </div>
@@ -125,7 +125,7 @@ export function ImageCompressTool() {
               </p>
               <div className="rounded-xl border bg-muted/40 overflow-hidden min-h-[120px] flex items-center justify-center">
                 {preview ? (
-                  <img src={preview.url} alt="compressed" className="w-full max-h-[320px] object-contain" />
+                  <img src={preview.url} alt="Compressed image preview" className="w-full max-h-[320px] object-contain" />
                 ) : (
                   <span className="text-sm text-muted-foreground p-6">Configure options and click Compress</span>
                 )}

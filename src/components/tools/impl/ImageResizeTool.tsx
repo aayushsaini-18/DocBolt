@@ -63,7 +63,7 @@ export function ImageResizeTool() {
       ) : orig && (
         <div className="rounded-2xl border bg-card p-6 grid gap-6 md:grid-cols-2">
           <div className="rounded-xl border bg-muted/40 overflow-hidden">
-            <img src={orig.url} alt="preview" className="w-full h-full object-contain max-h-[360px]" />
+            <img src={orig.url} alt="Original image preview" className="w-full h-full object-contain max-h-[360px]" />
           </div>
           <div className="space-y-4">
             <p className="text-sm text-muted-foreground">Original: {orig.w} × {orig.h}px</p>
