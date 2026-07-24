@@ -10,6 +10,9 @@ import {
   Star,
   History,
   Lock,
+  X,
+  FileText,
+  Image as ImageIcon,
 } from "lucide-react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Input } from "@/components/ui/input";
@@ -20,12 +23,14 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { VISIBLE_TOOLS, TOOL_BY_SLUG } from "@/lib/tools/registry";
+import { VISIBLE_TOOLS, TOOL_BY_SLUG, type Tool } from "@/lib/tools/registry";
 import { cn } from "@/lib/utils";
 import { ToolCard } from "@/components/tools/ToolCard";
 import { RequestToolSection } from "@/components/home/RequestToolSection";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useRecents } from "@/hooks/use-recents";
+import { setPendingFiles } from "@/lib/pending-files";
+import { formatBytes } from "@/lib/format";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -62,6 +67,7 @@ function Hero() {
   const navigate = useNavigate();
   const [q, setQ] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
+  const [picked, setPicked] = useState<File[]>([]);
   const matches = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return [];
@@ -73,12 +79,13 @@ function Hero() {
     ).slice(0, 6);
   }, [q]);
 
-  function pickTool(file: File) {
-    const t = file.type;
-    let slug: string;
-    if (t === "application/pdf") slug = "compress-pdf";
-    else if (t.startsWith("image/")) slug = "image-compress";
-    else slug = "images-to-pdf";
+  function onPick(files: FileList | null) {
+    if (!files || files.length === 0) return;
+    setPicked(Array.from(files));
+  }
+
+  function goTo(slug: string) {
+    setPendingFiles(picked);
     navigate({ to: "/tools/$tool", params: { tool: slug } });
   }
 
@@ -151,16 +158,104 @@ function Hero() {
               type="file"
               className="hidden"
               accept="application/pdf,image/*"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) pickTool(f);
-              }}
+              multiple
+              onChange={(e) => onPick(e.target.files)}
             />
           </div>
+
+          {picked.length > 0 && (
+            <SmartActions files={picked} onClear={() => setPicked([])} onPick={goTo} />
+          )}
         </div>
       </div>
     </section>
   );
+}
+
+function SmartActions({
+  files,
+  onClear,
+  onPick,
+}: {
+  files: File[];
+  onClear: () => void;
+  onPick: (slug: string) => void;
+}) {
+  const kind = detectKind(files);
+  const suggestions = suggestForKind(kind, files.length);
+  const totalSize = files.reduce((n, f) => n + f.size, 0);
+
+  return (
+    <div className="mt-8 mx-auto max-w-3xl rounded-3xl border bg-card/80 backdrop-blur p-5 sm:p-6 text-left shadow-soft">
+      <div className="flex items-start gap-3">
+        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+          {kind === "pdf" ? <FileText className="h-5 w-5" /> : <ImageIcon className="h-5 w-5" />}
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold truncate">
+            {files.length === 1 ? files[0].name : `${files.length} files selected`}
+          </p>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            {kind === "pdf" ? "PDF" : kind === "image" ? "Image" : "File"} · {formatBytes(totalSize)}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onClear}
+          aria-label="Clear selection"
+          className="shrink-0 grid h-8 w-8 place-items-center rounded-full hover:bg-muted text-muted-foreground"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+
+      <p className="mt-5 text-sm font-medium">What would you like to do?</p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        {suggestions.map((t) => (
+          <button
+            key={t.slug}
+            type="button"
+            onClick={() => onPick(t.slug)}
+            className="flex items-center gap-3 rounded-xl border bg-background px-3 py-2.5 text-left hover:border-primary/60 hover:bg-primary/[0.03] transition-colors"
+          >
+            <div className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br text-white", t.accent)}>
+              <t.icon className="h-4 w-4" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold truncate">{t.name}</p>
+              <p className="text-xs text-muted-foreground truncate">{t.short}</p>
+            </div>
+            <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+type Kind = "pdf" | "image" | "other";
+
+function detectKind(files: File[]): Kind {
+  if (files.every((f) => f.type === "application/pdf")) return "pdf";
+  if (files.every((f) => f.type.startsWith("image/"))) return "image";
+  return "other";
+}
+
+function suggestForKind(kind: Kind, count: number): Tool[] {
+  const pick = (slugs: string[]) =>
+    slugs.map((s) => TOOL_BY_SLUG[s]).filter(Boolean) as Tool[];
+
+  if (kind === "pdf") {
+    return count > 1
+      ? pick(["merge-pdf", "compress-pdf", "split-pdf", "rotate-pdf"])
+      : pick(["compress-pdf", "split-pdf", "rotate-pdf", "pdf-to-word"]);
+  }
+  if (kind === "image") {
+    return count > 1
+      ? pick(["images-to-pdf", "image-compress", "image-converter", "image-resize"])
+      : pick(["image-compress", "image-resize", "crop-image", "remove-background"]);
+  }
+  return pick(["compress-pdf", "image-compress", "images-to-pdf"]);
 }
 
 const TRUST = [

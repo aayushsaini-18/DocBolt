@@ -5,12 +5,16 @@ import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const NAV = [
-  { to: "/", label: "Home" },
-  { to: "/tools", label: "All Tools" },
-  { to: "/#features", label: "Features" },
-  { to: "/#faq", label: "FAQ" },
-  { to: "/#contact", label: "Contact" },
+type NavItem =
+  | { kind: "route"; to: "/" | "/tools"; label: string }
+  | { kind: "anchor"; href: string; label: string };
+
+const NAV: NavItem[] = [
+  { kind: "route", to: "/", label: "Home" },
+  { kind: "route", to: "/tools", label: "All Tools" },
+  { kind: "anchor", href: "/#features", label: "Features" },
+  { kind: "anchor", href: "/#faq", label: "FAQ" },
+  { kind: "anchor", href: "/#request", label: "Request" },
 ];
 
 export function Navbar() {
@@ -35,18 +39,28 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
-          {NAV.map((item) => (
-            <a
-              key={item.to}
-              href={item.to}
-              className={cn(
-                "px-3 py-2 text-sm font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors",
-                path === item.to && "text-foreground",
-              )}
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV.map((item) =>
+            item.kind === "route" ? (
+              <Link
+                key={item.label}
+                to={item.to}
+                className={cn(
+                  "px-3 py-2 text-sm font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors",
+                  path === item.to && "text-foreground",
+                )}
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.label}
+                href={item.href}
+                className="px-3 py-2 text-sm font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              >
+                {item.label}
+              </a>
+            ),
+          )}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -77,16 +91,27 @@ export function Navbar() {
       {open && (
         <div className="md:hidden border-t border-border/60 bg-background/95 backdrop-blur">
           <nav className="mx-auto max-w-7xl px-4 py-3 flex flex-col gap-1">
-            {NAV.map((item) => (
-              <a
-                key={item.to}
-                href={item.to}
-                onClick={() => setOpen(false)}
-                className="px-3 py-2 text-sm font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted"
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV.map((item) =>
+              item.kind === "route" ? (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  onClick={() => setOpen(false)}
+                  className="px-3 py-2 text-sm font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="px-3 py-2 text-sm font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted"
+                >
+                  {item.label}
+                </a>
+              ),
+            )}
           </nav>
         </div>
       )}
