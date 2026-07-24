@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Download, Pencil, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,6 +32,11 @@ export function ResultPanel({
   const [base, setBase] = useState(() => stripExt(filename));
   useEffect(() => setBase(stripExt(filename)), [filename]);
 
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    rootRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
+
   const finalName = safeFilename(ext ? `${base}.${ext}` : base, filename);
 
   const savings =
@@ -40,7 +45,7 @@ export function ResultPanel({
       : null;
 
   return (
-    <div className="rounded-2xl border bg-card p-6 shadow-soft">
+    <div ref={rootRef} className="rounded-2xl border bg-card p-6 shadow-soft scroll-mt-20">
       <div className="flex items-start gap-3">
         <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
           <Check className="h-5 w-5" />
