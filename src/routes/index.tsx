@@ -115,6 +115,7 @@ function Hero() {
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search a tool — try 'compress', 'crop', 'merge'..."
                 className="h-14 pl-11 pr-4 rounded-full text-base bg-background shadow-soft"
+                aria-label="Search tools"
               />
             </div>
             {matches.length > 0 && (

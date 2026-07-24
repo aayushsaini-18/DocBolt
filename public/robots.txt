@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /mcp
+Disallow: /.mcp/
+Disallow: /.well-known/
+
+Sitemap: https://doclify-ai.lovable.app/sitemap.xml

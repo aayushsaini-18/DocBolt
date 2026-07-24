@@ -54,6 +54,7 @@ export function RequestToolSection() {
             onChange={(e) => setText(e.target.value)}
             placeholder="e.g. HEIC to JPG, PDF Password Remover..."
             className="h-12 rounded-full flex-1"
+            aria-label="Describe the tool you'd like us to build"
           />
           <Button type="submit" className="rounded-full h-12 px-5">
             <Send className="h-4 w-4 mr-2" /> Send request

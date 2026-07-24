@@ -39,11 +39,11 @@ export function RemoveBackgroundTool() {
         onDownload={(name) => downloadBlob(result.blob, name)} onReset={reset}>
         <div className="grid gap-3 md:grid-cols-2">
           <div className="rounded-xl border bg-muted/40 p-2">
-            {srcUrl && <img src={srcUrl} alt="original" className="w-full max-h-[280px] object-contain" />}
+            {srcUrl && <img src={srcUrl} alt="Original image before background removal" className="w-full max-h-[280px] object-contain" />}
             <p className="mt-1 text-center text-xs text-muted-foreground">Original</p>
           </div>
           <div className="rounded-xl border p-2 bg-[conic-gradient(#e5e7eb_25%,#fff_0_50%,#e5e7eb_0_75%,#fff_0)] [background-size:16px_16px]">
-            <img src={result.url} alt="result" className="w-full max-h-[280px] object-contain" />
+            <img src={result.url} alt="Image with background removed" className="w-full max-h-[280px] object-contain" />
             <p className="mt-1 text-center text-xs text-muted-foreground">Background removed</p>
           </div>
         </div>
