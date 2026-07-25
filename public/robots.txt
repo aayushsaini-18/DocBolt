@@ -4,5 +4,6 @@ Allow: /
 Disallow: /mcp
 Disallow: /.mcp/
 Disallow: /.well-known/
+Disallow: /api/
 
 Sitemap: https://doclify-ai.lovable.app/sitemap.xml

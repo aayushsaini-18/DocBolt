@@ -1,13 +1,14 @@
-# Doclify AI
+# DocBolt
 
-> Private, browser-based PDF and image tools. Merge, split, compress, convert, OCR and more — every file is processed on the user's device, nothing is uploaded.
+> Fast, private, browser-based PDF, image, QR and OCR tools. Merge, split, compress, convert, scan and more — every file is processed on the user's device, nothing is uploaded.
 
-Doclify AI is a free, no-signup web app. All tools run 100% client-side using WebAssembly, Canvas, and modern browser APIs, so documents never leave the user's device.
+DocBolt is a free, no-signup web app. All tools run 100% client-side using WebAssembly, Canvas, and modern browser APIs, so documents never leave the user's device.
 
 ## Pages
 
 - [Home](/): Overview, search, and quick access to popular tools.
 - [All Tools](/tools): Full directory of PDF, image, converter, and OCR tools with category filters.
+- [Contact](/contact): Send feedback, support requests, or tool requests. Response within 24 hours.
 
 ## PDF Tools
 
@@ -32,3 +33,8 @@ Doclify AI is a free, no-signup web app. All tools run 100% client-side using We
 
 - [Image OCR](/tools/image-ocr): Extract text from images with Tesseract.
 - [PDF OCR](/tools/pdf-ocr): Recover text from scanned PDFs.
+
+## QR Codes
+
+- [QR Code Generator](/tools/qr-generator): Create QR codes for URLs, text, email, phone, SMS, Wi-Fi, and vCard contacts. Download as PNG or SVG.
+- [QR Code Scanner](/tools/qr-scanner): Upload any image with a QR code and instantly decode it — copy text or open links.
