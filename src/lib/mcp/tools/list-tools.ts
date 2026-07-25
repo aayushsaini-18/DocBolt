@@ -4,9 +4,9 @@ import { TOOLS, CATEGORIES } from "@/lib/tools/registry";
 
 export default defineTool({
   name: "list_tools",
-  title: "List Doclify tools",
+  title: "List DocBolt tools",
   description:
-    "List all document and image tools available in Doclify AI, optionally filtered by category (PDF, Image, Convert, OCR).",
+    "List all document and image tools available in DocBolt, optionally filtered by category (PDF, Image, Convert, OCR).",
   inputSchema: {
     category: z
       .enum(["PDF", "Image", "Convert", "OCR"])

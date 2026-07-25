@@ -9,13 +9,13 @@
     "server": {
       "name": "doclify-ai-mcp",
       "version": "0.1.0",
-      "title": "Doclify AI"
+      "title": "DocBolt"
     },
     "tools": [
       {
         "name": "list_tools",
-        "title": "List Doclify tools",
-        "description": "List all document and image tools available in Doclify AI, optionally filtered by category (PDF, Image, Convert, OCR).",
+        "title": "List DocBolt tools",
+        "description": "List all document and image tools available in DocBolt, optionally filtered by category (PDF, Image, Convert, OCR).",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -41,8 +41,8 @@
       },
       {
         "name": "get_tool",
-        "title": "Get Doclify tool details",
-        "description": "Get the full description and browser URL for a specific Doclify AI tool by its slug (e.g. 'merge-pdf', 'image-ocr'). Doclify tools run entirely in the user's browser, so this returns the URL the user should open to run the tool on their own files.",
+        "title": "Get DocBolt tool details",
+        "description": "Get the full description and browser URL for a specific DocBolt tool by its slug (e.g. 'merge-pdf', 'image-ocr'). DocBolt tools run entirely in the user's browser, so this returns the URL the user should open to run the tool on their own files.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
