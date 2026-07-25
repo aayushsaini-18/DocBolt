@@ -1,12 +1,13 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Moon, Sun, Menu, X, Sparkles } from "lucide-react";
+import { Moon, Sun, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/brand/Logo";
 
 type NavItem =
-  | { kind: "route"; to: "/" | "/tools"; label: string }
+  | { kind: "route"; to: "/" | "/tools" | "/contact"; label: string }
   | { kind: "anchor"; href: string; label: string };
 
 const NAV: NavItem[] = [
@@ -14,7 +15,7 @@ const NAV: NavItem[] = [
   { kind: "route", to: "/tools", label: "All Tools" },
   { kind: "anchor", href: "/#features", label: "Features" },
   { kind: "anchor", href: "/#faq", label: "FAQ" },
-  { kind: "anchor", href: "/#request", label: "Request" },
+  { kind: "route", to: "/contact", label: "Contact" },
 ];
 
 export function Navbar() {
@@ -26,16 +27,8 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full glass border-b border-border/60">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2 group">
-          <div className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground shadow-glow transition-transform group-hover:scale-105">
-            <Sparkles className="h-5 w-5" />
-          </div>
-          <div className="flex flex-col leading-none">
-            <span className="text-base font-bold tracking-tight">Doclify AI</span>
-            <span className="text-[10px] font-medium text-muted-foreground">
-              PDF · Image · OCR
-            </span>
-          </div>
+        <Link to="/" className="flex items-center gap-2 group" aria-label="DocBolt home">
+          <Logo />
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">

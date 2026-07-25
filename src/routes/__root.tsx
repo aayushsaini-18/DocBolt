@@ -78,23 +78,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Doclify AI — Fast, private PDF & image tools" },
+      { title: "DocBolt — Fast, private PDF, image & QR tools" },
       {
         name: "description",
         content:
-          "15 production-ready PDF and image tools that run 100% in your browser. Merge, split, compress, convert, OCR — no signup, files never leave your device.",
+          "17 production-ready PDF, image, QR and OCR tools that run 100% in your browser. Merge, split, compress, convert, scan — no signup, files never leave your device.",
       },
-      { name: "author", content: "Doclify AI" },
-      { property: "og:title", content: "Doclify AI — Fast, private PDF & image tools" },
+      { name: "author", content: "DocBolt" },
+      { property: "og:title", content: "DocBolt — Fast, private PDF, image & QR tools" },
       {
         property: "og:description",
         content:
-          "15 production-ready PDF and image tools that run 100% in your browser. Merge, split, compress, convert, OCR — no signup, files never leave your device.",
+          "17 production-ready PDF, image, QR and OCR tools that run 100% in your browser. Merge, split, compress, convert, scan — no signup, files never leave your device.",
       },
+      { property: "og:site_name", content: "DocBolt" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Doclify AI — Fast, private PDF & image tools" },
-      { name: "twitter:description", content: "15 production-ready PDF and image tools that run 100% in your browser. Merge, split, compress, convert, OCR — no signup, files never leave your device." },
+      { name: "twitter:title", content: "DocBolt — Fast, private PDF, image & QR tools" },
+      { name: "twitter:description", content: "17 production-ready PDF, image, QR and OCR tools that run 100% in your browser. Merge, split, compress, convert, scan — no signup, files never leave your device." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/10773841-be75-4339-91fe-345d6038c686" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/10773841-be75-4339-91fe-345d6038c686" },
     ],
@@ -103,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

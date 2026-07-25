@@ -35,15 +35,17 @@ import { formatBytes } from "@/lib/format";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Doclify AI — Fast, private PDF & image tools" },
+      { title: "DocBolt — Fast, private PDF, image & QR tools" },
       {
         name: "description",
         content:
-          "Merge, split, compress, convert, OCR — PDF and image tools that run 100% in your browser. No signup, files never leave your device.",
+          "Merge, split, compress, convert, OCR, generate & scan QR — PDF and image tools that run 100% in your browser. No signup, files never leave your device.",
       },
-      { property: "og:title", content: "Doclify AI — Fast, private PDF & image tools" },
-      { property: "og:description", content: "Merge, split, compress, convert, OCR — PDF and image tools that run 100% in your browser. No signup, files never leave your device." },
+      { property: "og:title", content: "DocBolt — Fast, private PDF, image & QR tools" },
+      { property: "og:description", content: "Merge, split, compress, convert, OCR, generate & scan QR — PDF and image tools that run 100% in your browser. No signup, files never leave your device." },
+      { property: "og:url", content: "https://doclify-ai.lovable.app/" },
     ],
+    links: [{ rel: "canonical", href: "https://doclify-ai.lovable.app/" }],
   }),
   component: HomePage,
 });
