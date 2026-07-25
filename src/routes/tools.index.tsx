@@ -13,18 +13,20 @@ type Filter = "All" | ToolCategory | "Favorites";
 export const Route = createFileRoute("/tools/")({
   head: () => ({
     meta: [
-      { title: "All Tools · Doclify AI" },
+      { title: "All Tools — 17 free PDF, image & QR tools · DocBolt" },
       {
         name: "description",
         content:
-          "Browse every PDF, image, converter, and OCR tool on Doclify AI. Search and filter to find exactly what you need.",
+          "Browse every PDF, image, converter, QR and OCR tool on DocBolt. Search and filter to find exactly what you need — everything runs in your browser.",
       },
-      { property: "og:title", content: "All Tools · Doclify AI" },
+      { property: "og:title", content: "All Tools — 17 free PDF, image & QR tools · DocBolt" },
       {
         property: "og:description",
-        content: "Every PDF, image, converter, and OCR tool available on Doclify AI.",
+        content: "Every PDF, image, converter, QR and OCR tool available on DocBolt.",
       },
+      { property: "og:url", content: "https://doclify-ai.lovable.app/tools" },
     ],
+    links: [{ rel: "canonical", href: "https://doclify-ai.lovable.app/tools" }],
   }),
   component: AllTools,
 });
@@ -58,7 +60,8 @@ function AllTools() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">All tools</h1>
           <p className="mt-2 text-muted-foreground max-w-2xl">
-            15 focused, production-ready tools for PDFs and images. Pick one to get started.
+            17 focused, production-ready tools for PDFs, images, QR codes and OCR. Pick one to get
+            started.
           </p>
 
           <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:items-center">

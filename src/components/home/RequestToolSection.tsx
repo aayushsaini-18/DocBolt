@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { Send, Check } from "lucide-react";
+import { Send, Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useLocalStorage } from "@/hooks/use-local-storage";
+import { submitToolRequest } from "@/lib/submissions.functions";
+import { toast } from "sonner";
 
 interface Request {
   text: string;
@@ -18,21 +20,45 @@ const EXAMPLES = [
 
 export function RequestToolSection() {
   const [text, setText] = useState("");
+  const [email, setEmail] = useState("");
   const [saved, setSaved] = useLocalStorage<Request[]>("doclify:requests:v1", []);
   const [flash, setFlash] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function submit(e?: React.FormEvent) {
+  async function submit(e?: React.FormEvent) {
     e?.preventDefault();
     const t = text.trim();
-    if (!t) return;
-    setSaved((prev) => [{ text: t, at: Date.now() }, ...prev].slice(0, 20));
-    setText("");
-    setFlash(true);
-    setTimeout(() => setFlash(false), 2500);
+    if (!t || busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await submitToolRequest({
+        data: {
+          text: t,
+          email: email.trim() || undefined,
+          userAgent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 500) : undefined,
+        },
+      });
+      setSaved((prev) => [{ text: t, at: Date.now() }, ...prev].slice(0, 20));
+      setText("");
+      setEmail("");
+      setFlash(true);
+      toast.success("Request received", {
+        description: "Thanks — we'll review it and email you if we build it.",
+      });
+      setTimeout(() => setFlash(false), 4000);
+    } catch (err: any) {
+      const msg = err?.message || "Couldn't send your request. Please try again.";
+      setError(msg);
+      toast.error("Something went wrong", { description: msg });
+    } finally {
+      setBusy(false);
+    }
   }
 
-  const mailto = `mailto:aayushsaini0153@gmail.com?subject=${encodeURIComponent(
-    "Doclify AI tool request",
+  const mailto = `mailto:support.docbolt@gmail.com?subject=${encodeURIComponent(
+    "DocBolt tool request",
   )}&body=${encodeURIComponent(text || "I'd love to see a tool for: ")}`;
 
   return (
@@ -48,24 +74,45 @@ export function RequestToolSection() {
           Tell us what you need. Popular requests get built first.
         </p>
 
-        <form onSubmit={submit} className="mt-5 flex flex-col sm:flex-row gap-2">
+        <form onSubmit={submit} className="mt-5 grid gap-2 sm:grid-cols-[minmax(0,1fr)_220px_auto]">
           <Input
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="e.g. HEIC to JPG, PDF Password Remover..."
-            className="h-12 rounded-full flex-1"
+            className="h-12 rounded-full"
+            maxLength={500}
             aria-label="Describe the tool you'd like us to build"
+            disabled={busy}
           />
-          <Button type="submit" className="rounded-full h-12 px-5">
-            <Send className="h-4 w-4 mr-2" /> Send request
+          <Input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email (optional)"
+            className="h-12 rounded-full"
+            maxLength={255}
+            aria-label="Your email so we can follow up"
+            disabled={busy}
+          />
+          <Button type="submit" className="rounded-full h-12 px-5" disabled={busy || !text.trim()}>
+            {busy ? (
+              <>
+                <Loader2 className="h-4 w-4 mr-2 animate-spin" /> Sending
+              </>
+            ) : (
+              <>
+                <Send className="h-4 w-4 mr-2" /> Send request
+              </>
+            )}
           </Button>
-          <a
-            href={mailto}
-            className="inline-flex items-center justify-center rounded-full h-12 px-5 border text-sm font-medium hover:bg-muted"
-          >
-            Email instead
-          </a>
         </form>
+        <p className="mt-2 text-xs text-muted-foreground">
+          Or email us directly at{" "}
+          <a href={mailto} className="text-foreground hover:text-primary underline underline-offset-2">
+            support.docbolt@gmail.com
+          </a>
+          . We usually respond within 24 hours.
+        </p>
 
         <div className="mt-4 flex flex-wrap gap-2">
           {EXAMPLES.map((ex) => (
@@ -82,7 +129,13 @@ export function RequestToolSection() {
 
         {flash && (
           <div className="mt-4 inline-flex items-center gap-2 text-sm text-emerald-600 dark:text-emerald-400">
-            <Check className="h-4 w-4" /> Saved. Thanks — your request is noted.
+            <Check className="h-4 w-4" /> Received. Thanks — your request is safely saved.
+          </div>
+        )}
+
+        {error && !busy && (
+          <div className="mt-4 text-sm text-destructive">
+            {error}
           </div>
         )}
 

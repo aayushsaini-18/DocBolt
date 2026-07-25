@@ -17,6 +17,8 @@ import { RemoveBackgroundTool } from "@/components/tools/impl/RemoveBackgroundTo
 import { ImageOcrTool } from "@/components/tools/impl/ImageOcrTool";
 import { PdfOcrTool } from "@/components/tools/impl/PdfOcrTool";
 import { RotateImageTool } from "@/components/tools/impl/RotateImageTool";
+import { QrGeneratorTool } from "@/components/tools/impl/QrGeneratorTool";
+import { QrScannerTool } from "@/components/tools/impl/QrScannerTool";
 
 const IMPL: Record<string, React.ComponentType> = {
   "merge-pdf": MergePdfTool,
@@ -34,6 +36,8 @@ const IMPL: Record<string, React.ComponentType> = {
   "image-ocr": ImageOcrTool,
   "pdf-ocr": PdfOcrTool,
   "rotate-image": RotateImageTool,
+  "qr-generator": QrGeneratorTool,
+  "qr-scanner": QrScannerTool,
 };
 
 export const Route = createFileRoute("/tools/$tool")({
@@ -42,16 +46,21 @@ export const Route = createFileRoute("/tools/$tool")({
     if (!tool) throw notFound();
     return { tool };
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
     const t = loaderData?.tool;
-    if (!t) return { meta: [{ title: "Tool not found · Doclify AI" }] };
+    if (!t) return { meta: [{ title: "Tool not found · DocBolt" }] };
+    const title = `${t.name} — Free & Private · DocBolt`;
+    const url = `https://doclify-ai.lovable.app/tools/${params.tool}`;
     return {
       meta: [
-        { title: `${t.name} · Doclify AI` },
+        { title },
         { name: "description", content: t.description },
-        { property: "og:title", content: `${t.name} · Doclify AI` },
+        { property: "og:title", content: title },
         { property: "og:description", content: t.description },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "website" },
       ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
   component: ToolPage,

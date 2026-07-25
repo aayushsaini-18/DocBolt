@@ -6,9 +6,9 @@ const SITE = "https://doclify-ai.lovable.app";
 
 export default defineTool({
   name: "get_tool",
-  title: "Get Doclify tool details",
+  title: "Get DocBolt tool details",
   description:
-    "Get the full description and browser URL for a specific Doclify AI tool by its slug (e.g. 'merge-pdf', 'image-ocr'). Doclify tools run entirely in the user's browser, so this returns the URL the user should open to run the tool on their own files.",
+    "Get the full description and browser URL for a specific DocBolt tool by its slug (e.g. 'merge-pdf', 'image-ocr'). DocBolt tools run entirely in the user's browser, so this returns the URL the user should open to run the tool on their own files.",
   inputSchema: {
     slug: z.string().describe("Tool slug, e.g. 'merge-pdf'. Use list_tools to discover slugs."),
   },

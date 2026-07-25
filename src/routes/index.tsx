@@ -35,15 +35,17 @@ import { formatBytes } from "@/lib/format";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Doclify AI — Fast, private PDF & image tools" },
+      { title: "DocBolt — Fast, private PDF, image & QR tools" },
       {
         name: "description",
         content:
-          "Merge, split, compress, convert, OCR — PDF and image tools that run 100% in your browser. No signup, files never leave your device.",
+          "Merge, split, compress, convert, OCR, generate & scan QR — PDF and image tools that run 100% in your browser. No signup, files never leave your device.",
       },
-      { property: "og:title", content: "Doclify AI — Fast, private PDF & image tools" },
-      { property: "og:description", content: "Merge, split, compress, convert, OCR — PDF and image tools that run 100% in your browser. No signup, files never leave your device." },
+      { property: "og:title", content: "DocBolt — Fast, private PDF, image & QR tools" },
+      { property: "og:description", content: "Merge, split, compress, convert, OCR, generate & scan QR — PDF and image tools that run 100% in your browser. No signup, files never leave your device." },
+      { property: "og:url", content: "https://doclify-ai.lovable.app/" },
     ],
+    links: [{ rel: "canonical", href: "https://doclify-ai.lovable.app/" }],
   }),
   component: HomePage,
 });
@@ -388,7 +390,7 @@ function Features() {
       <div className="max-w-2xl">
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Built for people who care about their files.</h2>
         <p className="mt-3 text-muted-foreground">
-          Doclify AI is designed around one principle: your documents are yours. Everything else follows from that.
+          DocBolt is designed around one principle: your documents are yours. Everything else follows from that.
         </p>
       </div>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -411,7 +413,7 @@ function FAQ() {
     },
     {
       q: "Do I need to sign up?",
-      a: "No account is required. Doclify AI works entirely in guest mode.",
+      a: "No account is required. DocBolt works entirely in guest mode.",
     },
     {
       q: "How large can my files be?",
