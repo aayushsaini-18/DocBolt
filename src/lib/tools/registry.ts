@@ -14,6 +14,8 @@ import {
   ScanLine,
   RotateCw,
   RotateCcw,
+  QrCode,
+  ScanQrCode,
   type LucideIcon,
 } from "lucide-react";
 
@@ -33,6 +35,28 @@ export interface Tool {
 }
 
 export const TOOLS: Tool[] = [
+  {
+    slug: "qr-generator",
+    name: "QR Code Generator",
+    short: "Create QR codes",
+    description:
+      "Generate QR codes for URLs, text, email, phone, SMS, Wi-Fi, and vCard contacts. Download as PNG or SVG.",
+    category: "Convert",
+    icon: QrCode,
+    accent: "from-amber-500 to-yellow-500",
+    popular: true,
+  },
+  {
+    slug: "qr-scanner",
+    name: "QR Code Scanner",
+    short: "Scan QR from image",
+    description:
+      "Upload any image containing a QR code and instantly decode it — copy the result or open the link.",
+    category: "Convert",
+    icon: ScanQrCode,
+    accent: "from-yellow-500 to-amber-500",
+    popular: true,
+  },
   {
     slug: "merge-pdf",
     name: "Merge PDF",
