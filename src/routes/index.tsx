@@ -329,7 +329,7 @@ function FavoritesRow() {
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
       <h2 className="text-lg font-semibold flex items-center gap-2">
-        <Star className="h-4 w-4 fill-amber-500 text-amber-500" /> Favorites
+        <Star className="h-4 w-4 fill-primary text-primary" /> Favorites
       </h2>
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {tools.slice(0, 8).map((t) => (

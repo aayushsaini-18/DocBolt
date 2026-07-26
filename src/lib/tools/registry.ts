@@ -43,7 +43,7 @@ export const TOOLS: Tool[] = [
       "Generate QR codes for URLs, text, email, phone, SMS, Wi-Fi, and vCard contacts. Download as PNG or SVG.",
     category: "Convert",
     icon: QrCode,
-    accent: "from-amber-500 to-yellow-500",
+    accent: "from-blue-500 to-indigo-500",
     popular: true,
   },
   {
@@ -54,7 +54,7 @@ export const TOOLS: Tool[] = [
       "Upload any image containing a QR code and instantly decode it — copy the result or open the link.",
     category: "Convert",
     icon: ScanQrCode,
-    accent: "from-yellow-500 to-amber-500",
+    accent: "from-sky-500 to-blue-500",
     popular: true,
   },
   {
@@ -124,7 +124,7 @@ export const TOOLS: Tool[] = [
     description: "Rotate every page — or specific pages — of a PDF, and save the result.",
     category: "PDF",
     icon: RotateCw,
-    accent: "from-amber-500 to-orange-500",
+    accent: "from-blue-500 to-cyan-500",
   },
   {
     slug: "image-resize",
@@ -191,7 +191,7 @@ export const TOOLS: Tool[] = [
     description: "Render each PDF page and OCR it to recover selectable, searchable text.",
     category: "OCR",
     icon: ScanLine,
-    accent: "from-yellow-500 to-amber-500",
+    accent: "from-sky-500 to-indigo-500",
     status: "beta",
   },
   {
@@ -201,7 +201,7 @@ export const TOOLS: Tool[] = [
     description: "Rotate an image by 90°, 180°, 270°, or flip horizontally / vertically.",
     category: "Image",
     icon: RotateCcw,
-    accent: "from-orange-500 to-amber-500",
+    accent: "from-indigo-500 to-blue-500",
   },
 ];
 

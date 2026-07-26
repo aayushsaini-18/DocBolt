@@ -221,7 +221,7 @@ export function ImageCompressTool() {
           )}
 
           {notice && (
-            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300 px-4 py-3 text-sm">
+            <div className="rounded-xl border border-primary/30 bg-primary/10 text-primary px-4 py-3 text-sm">
               {notice}
             </div>
           )}

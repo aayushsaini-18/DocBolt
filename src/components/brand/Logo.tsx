@@ -1,4 +1,4 @@
-import logoAsset from "@/assets/docbolt-logo.png.asset.json";
+import logoAsset from "@/assets/docbolt-logo-v2.png.asset.json";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -15,7 +15,7 @@ export function Logo({ className, size = 36, showWordmark = true }: Props) {
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
       <span
-        className="relative grid place-items-center rounded-xl bg-gradient-to-br from-neutral-900 to-neutral-800 dark:from-neutral-950 dark:to-neutral-900 shadow-glow overflow-hidden"
+        className="relative grid place-items-center rounded-xl bg-white dark:bg-neutral-950 ring-1 ring-border/60 overflow-hidden"
         style={{ height: size, width: size }}
       >
         <img
@@ -23,7 +23,7 @@ export function Logo({ className, size = 36, showWordmark = true }: Props) {
           alt="DocBolt"
           width={size}
           height={size}
-          className="h-[86%] w-[86%] object-contain drop-shadow"
+          className="h-[92%] w-[92%] object-contain"
           loading="eager"
           decoding="async"
         />
@@ -31,10 +31,10 @@ export function Logo({ className, size = 36, showWordmark = true }: Props) {
       {showWordmark && (
         <span className="flex flex-col leading-none">
           <span className="text-base font-bold tracking-tight">
-            Doc<span className="text-[hsl(45_95%_55%)]">Bolt</span>
+            Doc<span className="text-primary">Bolt</span>
           </span>
           <span className="text-[10px] font-medium text-muted-foreground">
-            PDF · Image · QR · OCR
+            Everything Your Documents Need.
           </span>
         </span>
       )}
