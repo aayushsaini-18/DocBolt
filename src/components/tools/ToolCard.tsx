@@ -30,7 +30,7 @@ export function ToolCard({ tool, compact = false }: { tool: Tool; compact?: bool
       <h3 className={cn("mt-3 font-semibold flex items-center gap-2", compact && "text-sm")}>
         <span className="truncate">{tool.name}</span>
         {tool.status === "beta" && (
-          <span className="text-[10px] font-semibold uppercase tracking-wide rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 px-1.5 py-0.5">
+          <span className="text-[10px] font-semibold uppercase tracking-wide rounded-full bg-primary/15 text-primary px-1.5 py-0.5">
             beta
           </span>
         )}

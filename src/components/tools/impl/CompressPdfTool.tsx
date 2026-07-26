@@ -91,7 +91,7 @@ export function CompressPdfTool() {
         <div className="rounded-xl border bg-muted/40 px-4 py-3 text-sm">
           Reduced by <span className="font-semibold text-emerald-600 dark:text-emerald-400">{pct}%</span>
           {notice && (
-            <span className="block mt-1 text-amber-600 dark:text-amber-300">{notice}</span>
+            <span className="block mt-1 text-primary">{notice}</span>
           )}
         </div>
       </ResultPanel>

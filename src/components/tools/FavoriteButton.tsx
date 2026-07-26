@@ -28,7 +28,7 @@ export function FavoriteButton({ slug, className, size = "sm", stopPropagation =
       }}
       className={cn(
         "grid place-items-center rounded-full border bg-background/80 backdrop-blur transition-colors hover:bg-background",
-        active && "text-amber-500 border-amber-500/40",
+        active && "text-primary border-primary/40",
         s,
         className,
       )}

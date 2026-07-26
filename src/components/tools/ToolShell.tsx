@@ -38,7 +38,7 @@ export function ToolShell({ tool, children }: Props) {
             <h1 className="text-2xl sm:text-4xl font-bold tracking-tight flex items-center gap-2 flex-wrap">
               <span className="truncate">{tool.name}</span>
               {tool.status === "beta" && (
-                <span className="text-xs font-semibold uppercase tracking-wide rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 px-2 py-0.5">
+                <span className="text-xs font-semibold uppercase tracking-wide rounded-full bg-primary/15 text-primary px-2 py-0.5">
                   beta
                 </span>
               )}
