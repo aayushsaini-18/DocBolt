@@ -450,8 +450,7 @@ function Features() {
   );
 }
 
-function FAQ() {
-  const items = [
+const FAQ_ITEMS: { q: string; a: string }[] = [
     {
       q: "Do my files get uploaded anywhere?",
       a: "No. Every tool processes your files locally in your browser using WebAssembly and modern browser APIs. Nothing is uploaded, stored, or transmitted.",
@@ -476,7 +475,10 @@ function FAQ() {
       q: "How accurate is OCR?",
       a: "OCR is powered by Tesseract compiled to WebAssembly. It works best on clear, high-contrast text and English content by default.",
     },
-  ];
+];
+
+function FAQ() {
+  const items = FAQ_ITEMS;
   return (
     <section id="faq" className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-16">
       <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-center">Frequently asked questions</h2>
