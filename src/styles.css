@@ -169,7 +169,7 @@
 }
 
 @utility text-gradient-brand {
-  background: linear-gradient(135deg, var(--brand) 0%, oklch(0.68 0.2 320) 100%);
+  background: linear-gradient(135deg, var(--brand) 0%, oklch(0.74 0.14 225) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
