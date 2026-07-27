@@ -7,7 +7,13 @@ export function useLocalStorage<T>(key: string, initial: T) {
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(key);
+      let raw = localStorage.getItem(key);
+      if (raw == null && key.startsWith("docbolt:")) {
+        // Migrate data stored under the previous brand prefix.
+        const legacyKey = key.replace(/^docbolt:/, "doclify:");
+        raw = localStorage.getItem(legacyKey);
+        if (raw != null) localStorage.removeItem(legacyKey);
+      }
       if (raw != null) setValue(JSON.parse(raw) as T);
     } catch {
       /* ignore */
