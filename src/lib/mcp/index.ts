@@ -3,7 +3,7 @@ import listTools from "./tools/list-tools";
 import getTool from "./tools/get-tool";
 
 export default defineMcp({
-  name: "doclify-ai-mcp",
+  name: "docbolt-mcp",
   title: "DocBolt",
   version: "0.1.0",
   instructions:

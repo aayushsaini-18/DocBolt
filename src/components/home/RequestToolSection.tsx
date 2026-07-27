@@ -21,7 +21,7 @@ const EXAMPLES = [
 export function RequestToolSection() {
   const [text, setText] = useState("");
   const [email, setEmail] = useState("");
-  const [saved, setSaved] = useLocalStorage<Request[]>("doclify:requests:v1", []);
+  const [saved, setSaved] = useLocalStorage<Request[]>("docbolt:requests:v1", []);
   const [flash, setFlash] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
