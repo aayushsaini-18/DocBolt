@@ -1,4 +1,3 @@
-import logoAsset from "@/assets/docbolt-logo-v2.png.asset.json";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -8,23 +7,24 @@ interface Props {
 }
 
 /**
- * DocBolt brand mark. Uses the generated logo (document + gold bolt).
+ * DocBolt brand mark — production asset served from /brand/docbolt-logo.png.
  * Set `showWordmark` to render the wordmark alongside it.
  */
 export function Logo({ className, size = 36, showWordmark = true }: Props) {
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
       <span
-        className="relative grid place-items-center rounded-xl bg-white dark:bg-neutral-950 ring-1 ring-border/60 overflow-hidden"
+        className="relative grid place-items-center overflow-hidden rounded-xl"
         style={{ height: size, width: size }}
       >
         <img
-          src={logoAsset.url}
-          alt="DocBolt"
+          src="/brand/docbolt-logo.png"
+          alt="DocBolt logo"
           width={size}
           height={size}
-          className="h-[92%] w-[92%] object-contain"
+          className="h-full w-full object-contain"
           loading="eager"
+          fetchPriority="high"
           decoding="async"
         />
       </span>
