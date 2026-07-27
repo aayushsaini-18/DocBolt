@@ -11,6 +11,9 @@ interface Request {
   at: number;
 }
 
+const KINDS = ["Feature request", "Bug report", "Suggestion"] as const;
+type Kind = (typeof KINDS)[number];
+
 const EXAMPLES = [
   "HEIC to JPG",
   "Compress to 200 KB",
@@ -21,7 +24,8 @@ const EXAMPLES = [
 export function RequestToolSection() {
   const [text, setText] = useState("");
   const [email, setEmail] = useState("");
-  const [saved, setSaved] = useLocalStorage<Request[]>("doclify:requests:v1", []);
+  const [kind, setKind] = useState<Kind>("Feature request");
+  const [saved, setSaved] = useLocalStorage<Request[]>("docbolt:requests:v1", []);
   const [flash, setFlash] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,7 +39,7 @@ export function RequestToolSection() {
     try {
       await submitToolRequest({
         data: {
-          text: t,
+          text: `[${kind}] ${t}`,
           email: email.trim() || undefined,
           userAgent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 500) : undefined,
         },
@@ -68,11 +72,30 @@ export function RequestToolSection() {
     >
       <div className="rounded-3xl border bg-card p-8 sm:p-10 shadow-soft">
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-          Can't find a tool? Request one.
+          Feature requests, bugs & suggestions
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Tell us what you need. Popular requests get built first.
+          Tell us what you need, what broke, or how we can improve. Popular requests get built first.
         </p>
+
+        <div role="group" aria-label="Request type" className="mt-5 flex flex-wrap gap-2">
+          {KINDS.map((k) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={kind === k}
+              onClick={() => setKind(k)}
+              className={
+                "rounded-full border px-4 py-1.5 text-xs font-medium transition-colors " +
+                (kind === k
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "bg-background text-muted-foreground hover:bg-muted")
+              }
+            >
+              {k}
+            </button>
+          ))}
+        </div>
 
         <form onSubmit={submit} className="mt-5 grid gap-2 sm:grid-cols-[minmax(0,1fr)_220px_auto]">
           <Input

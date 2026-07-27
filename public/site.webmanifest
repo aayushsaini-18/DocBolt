@@ -1,0 +1,14 @@
+{
+  "name": "DocBolt — Everything Your Documents Need.",
+  "short_name": "DocBolt",
+  "description": "Fast, private PDF, image, QR and OCR tools that run entirely in your browser.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220",
+  "icons": [
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
   Search,
@@ -46,6 +46,20 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://doclify-ai.lovable.app/" },
     ],
     links: [{ rel: "canonical", href: "https://doclify-ai.lovable.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ_ITEMS.map((it) => ({
+            "@type": "Question",
+            name: it.q,
+            acceptedAnswer: { "@type": "Answer", text: it.a },
+          })),
+        }),
+      },
+    ],
   }),
   component: HomePage,
 });
@@ -286,19 +300,31 @@ function TrustStrip() {
   );
 }
 
-const POPULAR_SLUGS = [
+/** Most frequently used tools first; every remaining tool follows. */
+const POPULAR_ORDER = [
   "merge-pdf",
-  "split-pdf",
   "compress-pdf",
-  "image-compress",
+  "split-pdf",
   "images-to-pdf",
-  "pdf-to-word",
+  "image-compress",
   "image-resize",
+  "pdf-to-word",
   "crop-image",
+  "remove-background",
+  "image-converter",
+  "rotate-pdf",
+  "rotate-image",
+  "qr-generator",
+  "qr-scanner",
+  "image-ocr",
+  "pdf-ocr",
+  "word-to-pdf",
 ];
 
 function PopularTools() {
-  const popular = POPULAR_SLUGS.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
+  const ranked = POPULAR_ORDER.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
+  const rest = VISIBLE_TOOLS.filter((t) => !POPULAR_ORDER.includes(t.slug));
+  const popular = [...ranked, ...rest];
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
       <div className="flex items-end justify-between mb-6 sm:mb-8 gap-4">
@@ -322,39 +348,58 @@ function PopularTools() {
   );
 }
 
-function FavoritesRow() {
-  const { favorites } = useFavorites();
-  const tools = favorites.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
+/** Horizontally snap-scrolling row of at most 5 tools; grid from `lg` up. */
+function ToolCarousel({
+  title,
+  icon,
+  tools,
+}: {
+  title: string;
+  icon: ReactNode;
+  tools: Tool[];
+}) {
   if (tools.length === 0) return null;
+  const shown = tools.slice(0, 5);
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
       <h2 className="text-lg font-semibold flex items-center gap-2">
-        <Star className="h-4 w-4 fill-primary text-primary" /> Favorites
+        {icon} {title}
       </h2>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {tools.slice(0, 8).map((t) => (
-          <ToolCard key={t.slug} tool={t} compact />
+      <ul className="mt-3 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {shown.map((t) => (
+          <li
+            key={t.slug}
+            className="min-w-[72%] snap-start sm:min-w-[44%] lg:min-w-0 [&>a]:h-full"
+          >
+            <ToolCard tool={t} compact />
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
+  );
+}
+
+function FavoritesRow() {
+  const { favorites } = useFavorites();
+  const tools = favorites.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
+  return (
+    <ToolCarousel
+      title="Favorites"
+      icon={<Star className="h-4 w-4 fill-primary text-primary" />}
+      tools={tools}
+    />
   );
 }
 
 function RecentsRow() {
   const { recents } = useRecents();
   const tools = recents.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
-  if (tools.length === 0) return null;
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
-      <h2 className="text-lg font-semibold flex items-center gap-2">
-        <History className="h-4 w-4 text-muted-foreground" /> Recently used
-      </h2>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {tools.slice(0, 8).map((t) => (
-          <ToolCard key={t.slug} tool={t} compact />
-        ))}
-      </div>
-    </section>
+    <ToolCarousel
+      title="Recently used"
+      icon={<History className="h-4 w-4 text-muted-foreground" />}
+      tools={tools}
+    />
   );
 }
 
@@ -405,8 +450,7 @@ function Features() {
   );
 }
 
-function FAQ() {
-  const items = [
+const FAQ_ITEMS: { q: string; a: string }[] = [
     {
       q: "Do my files get uploaded anywhere?",
       a: "No. Every tool processes your files locally in your browser using WebAssembly and modern browser APIs. Nothing is uploaded, stored, or transmitted.",
@@ -431,7 +475,10 @@ function FAQ() {
       q: "How accurate is OCR?",
       a: "OCR is powered by Tesseract compiled to WebAssembly. It works best on clear, high-contrast text and English content by default.",
     },
-  ];
+];
+
+function FAQ() {
+  const items = FAQ_ITEMS;
   return (
     <section id="faq" className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-16">
       <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-center">Frequently asked questions</h2>

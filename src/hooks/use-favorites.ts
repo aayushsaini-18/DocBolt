@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { useLocalStorage } from "./use-local-storage";
 
-const KEY = "doclify:favorites:v1";
+const KEY = "docbolt:favorites:v1";
 
 export function useFavorites() {
   const [list, setList] = useLocalStorage<string[]>(KEY, []);
