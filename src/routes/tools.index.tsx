@@ -3,7 +3,8 @@ import { useMemo, useState } from "react";
 import { Search, Star } from "lucide-react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Input } from "@/components/ui/input";
-import { VISIBLE_TOOLS, CATEGORIES, type ToolCategory } from "@/lib/tools/registry";
+import { MAIN_TOOLS, CATEGORIES, type ToolCategory } from "@/lib/tools/registry";
+import { PdfExtraFolderCard } from "@/components/tools/PdfExtraFolderCard";
 import { cn } from "@/lib/utils";
 import { ToolCard } from "@/components/tools/ToolCard";
 import { useFavorites } from "@/hooks/use-favorites";
@@ -40,8 +41,8 @@ function AllTools() {
     const s = q.trim().toLowerCase();
     const base =
       cat === "Favorites"
-        ? VISIBLE_TOOLS.filter((t) => favorites.includes(t.slug))
-        : VISIBLE_TOOLS.filter((t) => cat === "All" || t.category === cat);
+        ? MAIN_TOOLS.filter((t) => favorites.includes(t.slug))
+        : MAIN_TOOLS.filter((t) => cat === "All" || t.category === cat);
     return base.filter(
       (t) =>
         !s ||
@@ -50,6 +51,8 @@ function AllTools() {
         t.description.toLowerCase().includes(s),
     );
   }, [q, cat, favorites]);
+
+  const showFolder = !q.trim() && (cat === "All" || cat === "PDF");
 
   const chips: Filter[] = ["All", ...CATEGORIES.map((c) => c.key), "Favorites"];
 
@@ -93,10 +96,11 @@ function AllTools() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 [&>a]:h-full">
             {filtered.map((t) => (
               <ToolCard key={t.slug} tool={t} />
             ))}
+            {showFolder && <PdfExtraFolderCard />}
           </div>
 
           {filtered.length === 0 && (
