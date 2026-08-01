@@ -25,6 +25,7 @@ import {
 import { VISIBLE_TOOLS, TOOL_BY_SLUG, type Tool } from "@/lib/tools/registry";
 import { cn } from "@/lib/utils";
 import { ToolCard } from "@/components/tools/ToolCard";
+import { PdfExtraFolderCard } from "@/components/tools/PdfExtraFolderCard";
 import { RequestToolSection } from "@/components/home/RequestToolSection";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useRecents } from "@/hooks/use-recents";
@@ -331,6 +332,7 @@ function PopularTools() {
         {popular.map((t) => (
           <ToolCard key={t.slug} tool={t} />
         ))}
+        <PdfExtraFolderCard />
       </div>
     </section>
   );
