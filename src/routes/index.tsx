@@ -6,7 +6,6 @@ import {
   ShieldCheck,
   Zap,
   Upload,
-  Sparkles,
   Star,
   History,
   Lock,
