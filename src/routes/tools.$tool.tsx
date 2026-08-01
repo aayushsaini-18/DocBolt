@@ -19,6 +19,13 @@ import { PdfOcrTool } from "@/components/tools/impl/PdfOcrTool";
 import { RotateImageTool } from "@/components/tools/impl/RotateImageTool";
 import { QrGeneratorTool } from "@/components/tools/impl/QrGeneratorTool";
 import { QrScannerTool } from "@/components/tools/impl/QrScannerTool";
+import {
+  ExtractPagesTool,
+  DeletePagesTool,
+  ReorderPagesTool,
+  WatermarkPdfTool,
+  PageNumbersTool,
+} from "@/components/tools/impl/PdfExtraTools";
 
 const IMPL: Record<string, React.ComponentType> = {
   "merge-pdf": MergePdfTool,
@@ -38,6 +45,11 @@ const IMPL: Record<string, React.ComponentType> = {
   "rotate-image": RotateImageTool,
   "qr-generator": QrGeneratorTool,
   "qr-scanner": QrScannerTool,
+  "extract-pages": ExtractPagesTool,
+  "delete-pages": DeletePagesTool,
+  "reorder-pages": ReorderPagesTool,
+  "watermark-pdf": WatermarkPdfTool,
+  "page-numbers": PageNumbersTool,
 };
 
 export const Route = createFileRoute("/tools/$tool")({
