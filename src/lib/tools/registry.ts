@@ -16,6 +16,11 @@ import {
   RotateCcw,
   QrCode,
   ScanQrCode,
+  FileOutput,
+  Trash2,
+  ArrowDownUp,
+  Stamp,
+  Hash,
   type LucideIcon,
 } from "lucide-react";
 
@@ -31,6 +36,8 @@ export interface Tool {
   icon: LucideIcon;
   accent: string;
   popular?: boolean;
+  /** Lives inside the "PDF Extra Tools" folder instead of the main grids. */
+  extra?: boolean;
   status?: ToolStatus;
 }
 
@@ -43,7 +50,7 @@ export const TOOLS: Tool[] = [
       "Generate QR codes for URLs, text, email, phone, SMS, Wi-Fi, and vCard contacts. Download as PNG or SVG.",
     category: "Convert",
     icon: QrCode,
-    accent: "from-blue-500 to-indigo-500",
+    accent: "bg-gradient-brand",
     popular: true,
   },
   {
@@ -54,7 +61,7 @@ export const TOOLS: Tool[] = [
       "Upload any image containing a QR code and instantly decode it — copy the result or open the link.",
     category: "Convert",
     icon: ScanQrCode,
-    accent: "from-sky-500 to-blue-500",
+    accent: "bg-gradient-brand",
     popular: true,
   },
   {
@@ -64,7 +71,7 @@ export const TOOLS: Tool[] = [
     description: "Combine multiple PDF files into a single document, in any order you like.",
     category: "PDF",
     icon: FileText,
-    accent: "from-violet-500 to-fuchsia-500",
+    accent: "bg-gradient-brand",
     popular: true,
   },
   {
@@ -74,7 +81,7 @@ export const TOOLS: Tool[] = [
     description: "Split a PDF into individual pages or extract a specific range.",
     category: "PDF",
     icon: Scissors,
-    accent: "from-indigo-500 to-violet-500",
+    accent: "bg-gradient-brand",
     popular: true,
   },
   {
@@ -84,7 +91,7 @@ export const TOOLS: Tool[] = [
     description: "Shrink PDFs by re-encoding embedded images at the quality level you choose.",
     category: "PDF",
     icon: Minimize2,
-    accent: "from-sky-500 to-cyan-500",
+    accent: "bg-gradient-brand",
     popular: true,
   },
   {
@@ -94,7 +101,7 @@ export const TOOLS: Tool[] = [
     description: "Turn JPG, PNG, or WebP images into a PDF. Reorder, rotate, and pick page size.",
     category: "PDF",
     icon: ImagePlus,
-    accent: "from-emerald-500 to-teal-500",
+    accent: "bg-gradient-brand",
     popular: true,
   },
   {
@@ -104,7 +111,7 @@ export const TOOLS: Tool[] = [
     description: "Extract text from a PDF into an editable Word (.docx) document.",
     category: "Convert",
     icon: FileType,
-    accent: "from-blue-500 to-indigo-500",
+    accent: "bg-gradient-brand",
     status: "beta",
   },
   {
@@ -114,7 +121,7 @@ export const TOOLS: Tool[] = [
     description: "Convert a Word .docx document into a clean, shareable PDF.",
     category: "Convert",
     icon: FileType2,
-    accent: "from-rose-500 to-red-500",
+    accent: "bg-gradient-brand",
     status: "beta",
   },
   {
@@ -124,7 +131,8 @@ export const TOOLS: Tool[] = [
     description: "Rotate every page — or specific pages — of a PDF, and save the result.",
     category: "PDF",
     icon: RotateCw,
-    accent: "from-blue-500 to-cyan-500",
+    accent: "bg-gradient-brand",
+    extra: true,
   },
   {
     slug: "image-resize",
@@ -133,7 +141,7 @@ export const TOOLS: Tool[] = [
     description: "Resize images by dimensions or percentage. Optionally lock the aspect ratio.",
     category: "Image",
     icon: Ruler,
-    accent: "from-teal-500 to-emerald-500",
+    accent: "bg-gradient-brand",
     popular: true,
   },
   {
@@ -143,7 +151,7 @@ export const TOOLS: Tool[] = [
     description: "Reduce image file size with a quality slider and instant before/after preview.",
     category: "Image",
     icon: Archive,
-    accent: "from-cyan-500 to-blue-500",
+    accent: "bg-gradient-brand",
     popular: true,
   },
   {
@@ -153,7 +161,7 @@ export const TOOLS: Tool[] = [
     description: "Crop images visually with a draggable selection and free or fixed aspect ratios.",
     category: "Image",
     icon: Crop,
-    accent: "from-fuchsia-500 to-pink-500",
+    accent: "bg-gradient-brand",
   },
   {
     slug: "image-converter",
@@ -162,7 +170,7 @@ export const TOOLS: Tool[] = [
     description: "Convert between JPG, PNG, and WebP with a quality slider for lossy formats.",
     category: "Convert",
     icon: Repeat,
-    accent: "from-purple-500 to-violet-500",
+    accent: "bg-gradient-brand",
   },
   {
     slug: "remove-background",
@@ -171,7 +179,7 @@ export const TOOLS: Tool[] = [
     description: "Remove the background of any photo in your browser — nothing is uploaded.",
     category: "Image",
     icon: Eraser,
-    accent: "from-pink-500 to-rose-500",
+    accent: "bg-gradient-brand",
     popular: true,
   },
   {
@@ -181,7 +189,7 @@ export const TOOLS: Tool[] = [
     description: "Read text out of images with Tesseract OCR, right inside your browser.",
     category: "OCR",
     icon: ScanText,
-    accent: "from-lime-500 to-emerald-500",
+    accent: "bg-gradient-brand",
     status: "beta",
   },
   {
@@ -191,7 +199,7 @@ export const TOOLS: Tool[] = [
     description: "Render each PDF page and OCR it to recover selectable, searchable text.",
     category: "OCR",
     icon: ScanLine,
-    accent: "from-sky-500 to-indigo-500",
+    accent: "bg-gradient-brand",
     status: "beta",
   },
   {
@@ -201,13 +209,69 @@ export const TOOLS: Tool[] = [
     description: "Rotate an image by 90°, 180°, 270°, or flip horizontally / vertically.",
     category: "Image",
     icon: RotateCcw,
-    accent: "from-indigo-500 to-blue-500",
+    accent: "bg-gradient-brand",
+  },
+  {
+    slug: "extract-pages",
+    name: "Extract Pages",
+    short: "Save selected pages",
+    description: "Pick specific pages or ranges from a PDF and save them as a new document.",
+    category: "PDF",
+    icon: FileOutput,
+    accent: "bg-gradient-brand",
+    extra: true,
+  },
+  {
+    slug: "delete-pages",
+    name: "Delete Pages",
+    short: "Remove pages from a PDF",
+    description: "Remove any pages or ranges from a PDF and download the trimmed document.",
+    category: "PDF",
+    icon: Trash2,
+    accent: "bg-gradient-brand",
+    extra: true,
+  },
+  {
+    slug: "reorder-pages",
+    name: "Reorder Pages",
+    short: "Rearrange page order",
+    description: "Drag-free page reordering: set the exact page order you want and rebuild the PDF.",
+    category: "PDF",
+    icon: ArrowDownUp,
+    accent: "bg-gradient-brand",
+    extra: true,
+  },
+  {
+    slug: "watermark-pdf",
+    name: "Watermark PDF",
+    short: "Add a text watermark",
+    description: "Stamp a diagonal text watermark on every page, with opacity and size control.",
+    category: "PDF",
+    icon: Stamp,
+    accent: "bg-gradient-brand",
+    extra: true,
+  },
+  {
+    slug: "page-numbers",
+    name: "Add Page Numbers",
+    short: "Number every page",
+    description: "Add page numbers to a PDF with your choice of position, starting number and size.",
+    category: "PDF",
+    icon: Hash,
+    accent: "bg-gradient-brand",
+    extra: true,
   },
 ];
 
 export const TOOL_BY_SLUG = Object.fromEntries(TOOLS.map((t) => [t.slug, t]));
 
 export const VISIBLE_TOOLS = TOOLS.filter((t) => t.status !== "hidden");
+
+/** Tools shown in the main grids (extras live inside the PDF Extra Tools folder). */
+export const MAIN_TOOLS = VISIBLE_TOOLS.filter((t) => !t.extra);
+
+/** Tools inside the "PDF Extra Tools" folder. */
+export const PDF_EXTRA_TOOLS = VISIBLE_TOOLS.filter((t) => t.extra);
 
 export const CATEGORIES: { key: ToolCategory; label: string; blurb: string }[] = [
   { key: "PDF", label: "PDF Tools", blurb: "Everything you need to work with PDF documents." },
