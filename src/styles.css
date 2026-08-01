@@ -168,6 +168,10 @@
     radial-gradient(700px 400px at 50% 100%, color-mix(in oklab, var(--brand) 10%, transparent), transparent 60%);
 }
 
+@utility bg-gradient-brand {
+  background-image: linear-gradient(135deg, var(--brand) 0%, oklch(0.74 0.14 225) 100%);
+}
+
 @utility text-gradient-brand {
   background: linear-gradient(135deg, var(--brand) 0%, oklch(0.74 0.14 225) 100%);
   -webkit-background-clip: text;

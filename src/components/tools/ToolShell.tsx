@@ -28,7 +28,7 @@ export function ToolShell({ tool, children }: Props) {
         <div className="mt-6 grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-4">
           <div
             className={cn(
-              "grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-glow",
+              "grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-white shadow-glow",
               tool.accent,
             )}
           >

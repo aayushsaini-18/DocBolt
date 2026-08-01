@@ -19,6 +19,13 @@ import { PdfOcrTool } from "@/components/tools/impl/PdfOcrTool";
 import { RotateImageTool } from "@/components/tools/impl/RotateImageTool";
 import { QrGeneratorTool } from "@/components/tools/impl/QrGeneratorTool";
 import { QrScannerTool } from "@/components/tools/impl/QrScannerTool";
+import {
+  ExtractPagesTool,
+  DeletePagesTool,
+  ReorderPagesTool,
+  WatermarkPdfTool,
+  PageNumbersTool,
+} from "@/components/tools/impl/PdfExtraTools";
 
 const IMPL: Record<string, React.ComponentType> = {
   "merge-pdf": MergePdfTool,
@@ -38,16 +45,19 @@ const IMPL: Record<string, React.ComponentType> = {
   "rotate-image": RotateImageTool,
   "qr-generator": QrGeneratorTool,
   "qr-scanner": QrScannerTool,
+  "extract-pages": ExtractPagesTool,
+  "delete-pages": DeletePagesTool,
+  "reorder-pages": ReorderPagesTool,
+  "watermark-pdf": WatermarkPdfTool,
+  "page-numbers": PageNumbersTool,
 };
 
 export const Route = createFileRoute("/tools/$tool")({
-  loader: ({ params }) => {
-    const tool = TOOL_BY_SLUG[params.tool];
-    if (!tool) throw notFound();
-    return { tool };
+  beforeLoad: ({ params }) => {
+    if (!TOOL_BY_SLUG[params.tool]) throw notFound();
   },
-  head: ({ loaderData, params }) => {
-    const t = loaderData?.tool;
+  head: ({ params }) => {
+    const t = TOOL_BY_SLUG[params.tool];
     if (!t) return { meta: [{ title: "Tool not found · DocBolt" }] };
     const title = `${t.name} — Free & Private · DocBolt`;
     const url = `https://doclify-ai.lovable.app/tools/${params.tool}`;
@@ -67,7 +77,9 @@ export const Route = createFileRoute("/tools/$tool")({
 });
 
 function ToolPage() {
-  const { tool } = Route.useLoaderData();
+  const { tool: slug } = Route.useParams();
+  const tool = TOOL_BY_SLUG[slug];
+  if (!tool) return null;
   const Impl = IMPL[tool.slug];
   return (
     <SiteLayout>

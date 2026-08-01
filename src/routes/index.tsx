@@ -6,7 +6,6 @@ import {
   ShieldCheck,
   Zap,
   Upload,
-  Sparkles,
   Star,
   History,
   Lock,
@@ -26,6 +25,7 @@ import {
 import { VISIBLE_TOOLS, TOOL_BY_SLUG, type Tool } from "@/lib/tools/registry";
 import { cn } from "@/lib/utils";
 import { ToolCard } from "@/components/tools/ToolCard";
+import { PdfExtraFolderCard } from "@/components/tools/PdfExtraFolderCard";
 import { RequestToolSection } from "@/components/home/RequestToolSection";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useRecents } from "@/hooks/use-recents";
@@ -111,8 +111,8 @@ function Hero() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-24 sm:pb-24">
         <div className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border bg-background/60 backdrop-blur px-3 py-1 text-xs font-medium text-muted-foreground">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
-            Private by design · runs in your browser
+            <Zap className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+            Fast · Private · No Waiting
           </div>
           <h1 className="mt-6 text-3xl sm:text-6xl font-bold tracking-tight">
             The <span className="text-gradient-brand">private</span> way to work with
@@ -143,7 +143,7 @@ function Hero() {
                     params={{ tool: t.slug }}
                     className="flex items-center gap-3 px-4 py-3 hover:bg-muted"
                   >
-                    <div className={cn("grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br text-white", t.accent)}>
+                    <div className={cn("grid h-8 w-8 place-items-center rounded-lg text-white", t.accent)}>
                       <t.icon className="h-4 w-4" />
                     </div>
                     <div className="flex-1">
@@ -235,7 +235,7 @@ function SmartActions({
             onClick={() => onPick(t.slug)}
             className="flex items-center gap-3 rounded-xl border bg-background px-3 py-2.5 text-left hover:border-primary/60 hover:bg-primary/[0.03] transition-colors"
           >
-            <div className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br text-white", t.accent)}>
+            <div className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-lg text-white", t.accent)}>
               <t.icon className="h-4 w-4" />
             </div>
             <div className="min-w-0 flex-1">
@@ -300,31 +300,20 @@ function TrustStrip() {
   );
 }
 
-/** Most frequently used tools first; every remaining tool follows. */
+/** The eight tools people reach for most, in order. */
 const POPULAR_ORDER = [
   "merge-pdf",
   "compress-pdf",
-  "split-pdf",
   "images-to-pdf",
   "image-compress",
-  "image-resize",
-  "pdf-to-word",
-  "crop-image",
-  "remove-background",
-  "image-converter",
-  "rotate-pdf",
-  "rotate-image",
-  "qr-generator",
-  "qr-scanner",
   "image-ocr",
-  "pdf-ocr",
+  "qr-generator",
+  "pdf-to-word",
   "word-to-pdf",
 ];
 
 function PopularTools() {
-  const ranked = POPULAR_ORDER.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
-  const rest = VISIBLE_TOOLS.filter((t) => !POPULAR_ORDER.includes(t.slug));
-  const popular = [...ranked, ...rest];
+  const popular = POPULAR_ORDER.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
       <div className="flex items-end justify-between mb-6 sm:mb-8 gap-4">
@@ -339,10 +328,11 @@ function PopularTools() {
           View all tools →
         </Link>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 [&>a]:h-full">
         {popular.map((t) => (
           <ToolCard key={t.slug} tool={t} />
         ))}
+        <PdfExtraFolderCard />
       </div>
     </section>
   );
@@ -359,13 +349,13 @@ function ToolCarousel({
   tools: Tool[];
 }) {
   if (tools.length === 0) return null;
-  const shown = tools.slice(0, 5);
+  const shown = tools.slice(0, 4);
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
       <h2 className="text-lg font-semibold flex items-center gap-2">
         {icon} {title}
       </h2>
-      <ul className="mt-3 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ul className="mt-3 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {shown.map((t) => (
           <li
             key={t.slug}

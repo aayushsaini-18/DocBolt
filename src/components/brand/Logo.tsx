@@ -30,8 +30,8 @@ export function Logo({ className, size = 36, showWordmark = true }: Props) {
       </span>
       {showWordmark && (
         <span className="flex flex-col leading-none">
-          <span className="text-base font-bold tracking-tight">
-            Doc<span className="text-primary">Bolt</span>
+          <span className="text-base font-bold tracking-tight text-white">
+            Doc<span className="text-gradient-brand">Bolt</span>
           </span>
           <span className="text-[10px] font-medium text-muted-foreground">
             Everything Your Documents Need.
