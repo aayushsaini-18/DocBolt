@@ -18,7 +18,7 @@ export function ToolCard({ tool, compact = false }: { tool: Tool; compact?: bool
       <div className="flex items-start justify-between gap-2">
         <div
           className={cn(
-            "grid place-items-center rounded-xl bg-gradient-to-br text-white",
+            "grid place-items-center rounded-xl text-white",
             tool.accent,
             compact ? "h-9 w-9" : "h-11 w-11",
           )}
