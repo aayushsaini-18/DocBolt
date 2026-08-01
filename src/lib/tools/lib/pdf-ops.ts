@@ -122,3 +122,88 @@ export async function compressPdfToTargetSize(
   }
   return { bytes: best!.bytes, quality: best!.q, exact: false };
 }
+/** Keep only the given 1-based page numbers, in the order supplied. */
+export async function extractPages(file: File, pages: number[]): Promise<Uint8Array> {
+  const src = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+  const total = src.getPageCount();
+  const indices = pages.map((n) => n - 1).filter((i) => i >= 0 && i < total);
+  if (indices.length === 0) throw new Error("No valid pages selected.");
+  const out = await PDFDocument.create();
+  const copied = await out.copyPages(src, indices);
+  copied.forEach((p) => out.addPage(p));
+  return out.save();
+}
+
+/** Remove the given 1-based page numbers. */
+export async function deletePages(file: File, pages: number[]): Promise<Uint8Array> {
+  const src = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+  const total = src.getPageCount();
+  const drop = new Set(pages.map((n) => n - 1));
+  const keep = Array.from({ length: total }, (_, i) => i).filter((i) => !drop.has(i));
+  if (keep.length === 0) throw new Error("You can't delete every page.");
+  const out = await PDFDocument.create();
+  const copied = await out.copyPages(src, keep);
+  copied.forEach((p) => out.addPage(p));
+  return out.save();
+}
+
+/** Rebuild the PDF in the exact page order given (1-based, may omit pages). */
+export const reorderPages = extractPages;
+
+export async function getPageCount(file: File): Promise<number> {
+  const src = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+  return src.getPageCount();
+}
+
+export async function watermarkPdf(
+  file: File,
+  text: string,
+  opacity = 0.2,
+  size = 48,
+): Promise<Uint8Array> {
+  const { StandardFonts, rgb } = await import("pdf-lib");
+  const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+  const font = await doc.embedFont(StandardFonts.HelveticaBold);
+  for (const page of doc.getPages()) {
+    const { width, height } = page.getSize();
+    const textWidth = font.widthOfTextAtSize(text, size);
+    page.drawText(text, {
+      x: width / 2 - (textWidth / 2) * Math.SQRT1_2,
+      y: height / 2 - (size / 2) * Math.SQRT1_2,
+      size,
+      font,
+      color: rgb(0.35, 0.45, 0.75),
+      opacity,
+      rotate: degrees(45),
+    });
+  }
+  return doc.save();
+}
+
+export type NumberPosition = "bottom-center" | "bottom-right" | "bottom-left" | "top-right";
+
+export async function addPageNumbers(
+  file: File,
+  position: NumberPosition = "bottom-center",
+  startAt = 1,
+  size = 11,
+): Promise<Uint8Array> {
+  const { StandardFonts, rgb } = await import("pdf-lib");
+  const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  doc.getPages().forEach((page, i) => {
+    const label = String(startAt + i);
+    const { width, height } = page.getSize();
+    const w = font.widthOfTextAtSize(label, size);
+    const margin = 28;
+    const x =
+      position === "bottom-center"
+        ? width / 2 - w / 2
+        : position === "bottom-left"
+          ? margin
+          : width - margin - w;
+    const y = position === "top-right" ? height - margin : margin;
+    page.drawText(label, { x, y, size, font, color: rgb(0.35, 0.38, 0.45) });
+  });
+  return doc.save();
+}
