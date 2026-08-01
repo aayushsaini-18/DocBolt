@@ -299,31 +299,20 @@ function TrustStrip() {
   );
 }
 
-/** Most frequently used tools first; every remaining tool follows. */
+/** The eight tools people reach for most, in order. */
 const POPULAR_ORDER = [
   "merge-pdf",
   "compress-pdf",
-  "split-pdf",
   "images-to-pdf",
   "image-compress",
-  "image-resize",
-  "pdf-to-word",
-  "crop-image",
-  "remove-background",
-  "image-converter",
-  "rotate-pdf",
-  "rotate-image",
-  "qr-generator",
-  "qr-scanner",
   "image-ocr",
-  "pdf-ocr",
+  "qr-generator",
+  "pdf-to-word",
   "word-to-pdf",
 ];
 
 function PopularTools() {
-  const ranked = POPULAR_ORDER.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
-  const rest = VISIBLE_TOOLS.filter((t) => !POPULAR_ORDER.includes(t.slug));
-  const popular = [...ranked, ...rest];
+  const popular = POPULAR_ORDER.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
       <div className="flex items-end justify-between mb-6 sm:mb-8 gap-4">
@@ -338,7 +327,7 @@ function PopularTools() {
           View all tools →
         </Link>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 [&>a]:h-full">
         {popular.map((t) => (
           <ToolCard key={t.slug} tool={t} />
         ))}
