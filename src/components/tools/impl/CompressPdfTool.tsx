@@ -85,6 +85,7 @@ export function CompressPdfTool() {
         originalSize={file.size}
         outputSize={result.size}
         filename={suggestFilename(file.name, "Compressed", "pdf")}
+        previewBlob={result}
         onDownload={(name) => downloadBlob(result, name)}
         onReset={reset}
       >

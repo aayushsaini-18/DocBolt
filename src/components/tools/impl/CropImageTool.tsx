@@ -100,6 +100,7 @@ export function CropImageTool() {
         originalSize={file.size}
         outputSize={result.size}
         filename={suggested}
+        previewBlob={result}
         onDownload={(name) => downloadBlob(result, name)}
         onReset={reset}
       />

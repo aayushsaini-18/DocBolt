@@ -76,6 +76,8 @@ function PdfSingleFileTool({
         originalSize={file.size}
         outputSize={result.size}
         filename={suggestFilename(file.name, suffix, "pdf")}
+        previewBlob={result}
+        onBack={() => setResult(null)}
         onDownload={(name) => downloadBlob(result, name)}
         onReset={reset}
       />

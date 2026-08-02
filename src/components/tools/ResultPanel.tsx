@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, Download, Pencil, RotateCcw } from "lucide-react";
+import { Check, Download, Pencil, RotateCcw, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatBytes, safeFilename, stripExt } from "@/lib/format";
@@ -12,6 +12,12 @@ interface Props {
   /** Called with the final (possibly renamed) filename. */
   onDownload: (finalName: string) => void;
   onReset: () => void;
+  /** Processed output — rendered as an in-browser preview before download. */
+  previewBlob?: Blob | null;
+  /** Page count of the processed PDF, shown alongside file info. */
+  pageCount?: number | null;
+  /** Optional "Back" action returning to the tool options. */
+  onBack?: () => void;
   extra?: React.ReactNode;
   children?: React.ReactNode;
 }
@@ -22,6 +28,9 @@ export function ResultPanel({
   filename,
   onDownload,
   onReset,
+  previewBlob,
+  pageCount,
+  onBack,
   extra,
   children,
 }: Props) {
@@ -39,6 +48,22 @@ export function ResultPanel({
 
   const finalName = safeFilename(ext ? `${base}.${ext}` : base, filename);
 
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!previewBlob) return;
+    const url = URL.createObjectURL(previewBlob);
+    setPreviewUrl(url);
+    return () => {
+      URL.revokeObjectURL(url);
+      setPreviewUrl(null);
+    };
+  }, [previewBlob]);
+  const previewKind = previewBlob?.type.startsWith("image/")
+    ? "image"
+    : previewBlob?.type === "application/pdf"
+      ? "pdf"
+      : null;
+
   const savings =
     originalSize && originalSize > 0
       ? Math.max(0, Math.round((1 - outputSize / originalSize) * 100))
@@ -51,7 +76,10 @@ export function ResultPanel({
           <Check className="h-5 w-5" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="font-semibold">Ready to download</p>
+          <p className="font-semibold">Preview your result</p>
+          <p className="text-sm text-muted-foreground">
+            Check the output below, then download when it looks right.
+          </p>
           <div className="mt-2 flex items-center gap-2">
             <div className="relative flex-1 min-w-0">
               <Pencil className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -81,7 +109,34 @@ export function ResultPanel({
             positive={savings > 0}
           />
         )}
+        {pageCount != null && <Stat label="Pages" value={String(pageCount)} />}
       </div>
+
+      {previewUrl && previewKind && (
+        <div className="mt-5 animate-in fade-in duration-300 overflow-hidden rounded-xl border bg-muted/40">
+          {previewKind === "image" ? (
+            <img
+              src={previewUrl}
+              alt="Processed result preview"
+              className="mx-auto max-h-[420px] w-full object-contain p-2"
+            />
+          ) : (
+            <object
+              data={previewUrl}
+              type="application/pdf"
+              className="h-[480px] w-full"
+              aria-label="Processed PDF preview"
+            >
+              <div className="p-6 text-center text-sm text-muted-foreground">
+                Your browser can&apos;t show an inline PDF preview.{" "}
+                <a href={previewUrl} target="_blank" rel="noreferrer" className="text-primary underline">
+                  Open the result in a new tab
+                </a>
+              </div>
+            </object>
+          )}
+        </div>
+      )}
 
       {children && <div className="mt-5">{children}</div>}
       {extra}
@@ -90,8 +145,13 @@ export function ResultPanel({
         <Button onClick={() => onDownload(finalName)} className="rounded-full">
           <Download className="h-4 w-4 mr-2" /> Download
         </Button>
+        {onBack && (
+          <Button onClick={onBack} variant="outline" className="rounded-full">
+            <ArrowLeft className="h-4 w-4 mr-2" /> Back
+          </Button>
+        )}
         <Button onClick={onReset} variant="outline" className="rounded-full">
-          <RotateCcw className="h-4 w-4 mr-2" /> Start over
+          <RotateCcw className="h-4 w-4 mr-2" /> Process another file
         </Button>
       </div>
     </div>

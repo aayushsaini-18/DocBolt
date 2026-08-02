@@ -79,6 +79,7 @@ export function SplitPdfTool() {
         originalSize={file?.size}
         outputSize={result.blob.size}
         filename={result.name}
+        previewBlob={result.name.endsWith(".pdf") ? result.blob : null}
         onDownload={(name) => downloadBlob(result.blob, name)}
         onReset={reset}
       />
