@@ -52,7 +52,15 @@ export function Footer() {
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-border/60 pt-6 text-xs text-muted-foreground">
           <p>© 2026 DocBolt. All rights reserved.</p>
           <p>
-            Designed &amp; Developed by <span className="text-foreground">Aayush Saini</span>
+            Designed &amp; Developed by{" "}
+            <a
+              href="https://instagram.com/aayushsaini___/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground no-underline cursor-pointer"
+            >
+              Aayush Saini
+            </a>
           </p>
         </div>
       </div>
