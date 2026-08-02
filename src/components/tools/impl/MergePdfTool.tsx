@@ -57,6 +57,7 @@ export function MergePdfTool() {
         originalSize={total}
         outputSize={result.size}
         filename={suggested}
+        previewBlob={result}
         onDownload={(name) => downloadBlob(result, name)}
         onReset={reset}
       />
