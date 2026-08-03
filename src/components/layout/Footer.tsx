@@ -51,17 +51,14 @@ export function Footer() {
         </div>
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-border/60 pt-6 text-xs text-muted-foreground">
           <p>© 2026 DocBolt. All rights reserved.</p>
-          <p>
-            Designed &amp; Developed by{" "}
-            <a
-              href="https://instagram.com/aayushsaini___/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-foreground no-underline cursor-pointer"
-            >
-              Aayush Saini
-            </a>
-          </p>
+          <a
+            href="https://instagram.com/built.by.aayush/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="no-underline cursor-pointer inline-block transition-all duration-300 ease-out will-change-transform hover:-translate-y-px hover:text-foreground hover:[text-shadow:0_0_12px_color-mix(in_oklab,var(--brand)_70%,transparent)] active:scale-[0.98] active:text-foreground active:opacity-80"
+          >
+            Designed &amp; Developed by <span className="text-foreground">Aayush Saini</span>
+          </a>
         </div>
       </div>
     </footer>
