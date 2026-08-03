@@ -52,12 +52,16 @@ export function Footer() {
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-border/60 pt-6 text-xs text-muted-foreground">
           <p>© 2026 DocBolt. All rights reserved.</p>
           <a
-            href="https://instagram.com/built.by.aayush/"
+            href="https://instagram.com/aayushsaini__"
             target="_blank"
             rel="noopener noreferrer"
-            className="no-underline cursor-pointer inline-block transition-all duration-300 ease-out will-change-transform hover:-translate-y-px hover:text-foreground hover:[text-shadow:0_0_12px_color-mix(in_oklab,var(--brand)_70%,transparent)] active:scale-[0.98] active:text-foreground active:opacity-80"
+            className="group relative no-underline cursor-pointer inline-block transition-colors duration-300 ease-out hover:text-primary focus-visible:text-primary active:text-primary"
           >
             Designed &amp; Developed by <span className="text-foreground">Aayush Saini</span>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100"
+            />
           </a>
         </div>
       </div>
