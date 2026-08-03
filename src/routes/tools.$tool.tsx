@@ -26,6 +26,7 @@ import {
   WatermarkPdfTool,
   PageNumbersTool,
 } from "@/components/tools/impl/PdfExtraTools";
+import { LockPdfTool, UnlockPdfTool } from "@/components/tools/impl/LockUnlockPdfTools";
 
 const IMPL: Record<string, React.ComponentType> = {
   "merge-pdf": MergePdfTool,
@@ -50,6 +51,8 @@ const IMPL: Record<string, React.ComponentType> = {
   "reorder-pages": ReorderPagesTool,
   "watermark-pdf": WatermarkPdfTool,
   "page-numbers": PageNumbersTool,
+  "lock-pdf": LockPdfTool,
+  "unlock-pdf": UnlockPdfTool,
 };
 
 export const Route = createFileRoute("/tools/$tool")({
