@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Search, Star } from "lucide-react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Input } from "@/components/ui/input";
-import { MAIN_TOOLS, CATEGORIES, type ToolCategory } from "@/lib/tools/registry";
+import { MAIN_TOOLS, VISIBLE_TOOLS, CATEGORIES, type ToolCategory } from "@/lib/tools/registry";
 import { PdfExtraFolderCard } from "@/components/tools/PdfExtraFolderCard";
 import { cn } from "@/lib/utils";
 import { ToolCard } from "@/components/tools/ToolCard";
@@ -42,7 +42,9 @@ function AllTools() {
     const base =
       cat === "Favorites"
         ? MAIN_TOOLS.filter((t) => favorites.includes(t.slug))
-        : MAIN_TOOLS.filter((t) => cat === "All" || t.category === cat);
+        : cat === "PDF"
+          ? VISIBLE_TOOLS.filter((t) => t.category === "PDF")
+          : MAIN_TOOLS.filter((t) => cat === "All" || t.category === cat);
     return base.filter(
       (t) =>
         !s ||
@@ -52,7 +54,7 @@ function AllTools() {
     );
   }, [q, cat, favorites]);
 
-  const showFolder = !q.trim() && (cat === "All" || cat === "PDF");
+  const showFolder = !q.trim() && cat === "All";
 
   const chips: Filter[] = ["All", ...CATEGORIES.map((c) => c.key), "Favorites"];
 
