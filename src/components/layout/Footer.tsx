@@ -57,7 +57,10 @@ export function Footer() {
             rel="noopener noreferrer"
             className="group relative no-underline cursor-pointer inline-block transition-colors duration-300 ease-out hover:text-primary focus-visible:text-primary active:text-primary"
           >
-            Designed &amp; Developed by <span className="text-foreground">Aayush Saini</span>
+            Designed &amp; Developed by{" "}
+            <span className="text-foreground transition-colors duration-300 ease-out group-hover:text-primary group-focus-visible:text-primary group-active:text-primary">
+              Aayush Saini
+            </span>
             <span
               aria-hidden
               className="pointer-events-none absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100"
