@@ -21,6 +21,8 @@ import {
   ArrowDownUp,
   Stamp,
   Hash,
+  Lock,
+  Unlock,
   type LucideIcon,
 } from "lucide-react";
 
@@ -258,6 +260,28 @@ export const TOOLS: Tool[] = [
     description: "Add page numbers to a PDF with your choice of position, starting number and size.",
     category: "PDF",
     icon: Hash,
+    accent: "bg-gradient-brand",
+    extra: true,
+  },
+  {
+    slug: "lock-pdf",
+    name: "Lock PDF",
+    short: "Password-protect a PDF",
+    description:
+      "Add a password to your PDF with strong encryption — done entirely in your browser, so the password never leaves your device.",
+    category: "PDF",
+    icon: Lock,
+    accent: "bg-gradient-brand",
+    extra: true,
+  },
+  {
+    slug: "unlock-pdf",
+    name: "Unlock PDF",
+    short: "Remove a PDF password",
+    description:
+      "Remove password protection from a PDF you own by entering its password — decrypted locally in your browser.",
+    category: "PDF",
+    icon: Unlock,
     accent: "bg-gradient-brand",
     extra: true,
   },
