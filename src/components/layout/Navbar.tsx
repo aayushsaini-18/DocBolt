@@ -60,11 +60,19 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
-            onClick={toggle}
-            aria-label="Toggle theme"
-            className="rounded-full"
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              toggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+            }}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="rounded-full overflow-hidden"
           >
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            <span
+              key={theme}
+              className="inline-flex motion-safe:animate-[dbolt-spin_420ms_cubic-bezier(0.4,0,0.2,1)]"
+            >
+              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </span>
           </Button>
           <Link to="/tools" className="hidden sm:inline-flex">
             <Button className="rounded-full">Get started</Button>
