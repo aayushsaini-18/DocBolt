@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { TOOLS, CATEGORIES } from "@/lib/tools/registry";
 import { Logo } from "@/components/brand/Logo";
+import { AtSign } from "lucide-react";
 
 export function Footer() {
   return (
@@ -52,18 +53,23 @@ export function Footer() {
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-border/60 pt-6 text-xs text-muted-foreground">
           <p>© 2026 DocBolt. All rights reserved.</p>
           <a
-            href="https://instagram.com/aayushsaini__"
+            href="https://instagram.com/built.by.aayush"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative no-underline cursor-pointer inline-block transition-colors duration-300 ease-out hover:text-primary focus-visible:text-primary active:text-primary"
+            className="group relative inline-flex items-center gap-2 no-underline cursor-pointer transition-colors duration-250 ease-out hover:text-primary focus-visible:text-primary active:text-primary"
           >
-            Designed &amp; Developed by{" "}
-            <span className="text-foreground transition-colors duration-300 ease-out group-hover:text-primary group-focus-visible:text-primary group-active:text-primary">
-              Aayush Saini
+            <span className="bg-gradient-brand inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px]">
+              <AtSign className="h-2.5 w-2.5 text-primary-foreground" strokeWidth={2.5} aria-hidden />
+            </span>
+            <span className="leading-none">
+              Designed &amp; Developed by{" "}
+              <span className="text-foreground transition-colors duration-250 ease-out group-hover:text-primary group-focus-visible:text-primary group-active:text-primary">
+                Aayush Saini
+              </span>
             </span>
             <span
               aria-hidden
-              className="pointer-events-none absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100"
+              className="pointer-events-none absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-250 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100"
             />
           </a>
         </div>
