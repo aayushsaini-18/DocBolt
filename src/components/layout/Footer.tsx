@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { TOOLS, CATEGORIES } from "@/lib/tools/registry";
 import { Logo } from "@/components/brand/Logo";
-import { AtSign } from "lucide-react";
+import { Instagram } from "lucide-react";
 
 export function Footer() {
   return (
@@ -56,21 +56,31 @@ export function Footer() {
             href="https://instagram.com/built.by.aayush"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-2 no-underline cursor-pointer transition-colors duration-250 ease-out hover:text-primary focus-visible:text-primary active:text-primary"
+            className="group inline-flex items-center gap-2 no-underline cursor-pointer transition-colors duration-250 ease-out hover:text-primary focus-visible:text-primary active:text-primary"
           >
-            <span className="bg-gradient-brand inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px]">
-              <AtSign className="h-2.5 w-2.5 text-primary-foreground" strokeWidth={2.5} aria-hidden />
-            </span>
-            <span className="leading-none">
+            <svg width="0" height="0" aria-hidden className="absolute">
+              <defs>
+                <linearGradient id="db-ig-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="var(--brand)" />
+                  <stop offset="100%" stopColor="oklch(0.78 0.13 225)" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <Instagram
+              aria-hidden
+              className="h-4 w-4 shrink-0 transition-colors duration-250 ease-out [stroke:url(#db-ig-grad)] group-hover:[stroke:var(--primary)] group-focus-visible:[stroke:var(--primary)] group-active:[stroke:var(--primary)]"
+              strokeWidth={2}
+            />
+            <span className="relative leading-none">
               Designed &amp; Developed by{" "}
               <span className="text-foreground transition-colors duration-250 ease-out group-hover:text-primary group-focus-visible:text-primary group-active:text-primary">
                 Aayush Saini
               </span>
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-250 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100"
+              />
             </span>
-            <span
-              aria-hidden
-              className="pointer-events-none absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-250 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100"
-            />
           </a>
         </div>
       </div>
