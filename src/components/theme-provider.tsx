@@ -1,17 +1,70 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 
 type Theme = "light" | "dark";
 
 interface ThemeCtx {
   theme: Theme;
-  toggle: () => void;
+  /** Optional origin (viewport coords) so the bolt can emerge from the toggle. */
+  toggle: (origin?: { x: number; y: number }) => void;
   setTheme: (t: Theme) => void;
 }
 
 const Ctx = createContext<ThemeCtx | null>(null);
 
+const BOLT_MS = 460;
+
+function BoltBurst({ x, y }: { x: number; y: number }) {
+  // Short curved path: out from the toggle, arc, and back into it.
+  const path = "M 0 0 C 34 -30, 74 -6, 58 26 C 46 50, 12 44, 0 0";
+  return (
+    <>
+      <span
+        className="dbolt-fx dbolt-fx-ripple"
+        style={{ left: x, top: y, width: 320, height: 320, marginLeft: -160, marginTop: -160 }}
+      />
+      <span
+        className="dbolt-fx dbolt-fx-trail"
+        style={{ left: x, top: y, width: 150, height: 150, marginLeft: -75, marginTop: -75 }}
+      />
+      <svg
+        className="dbolt-fx dbolt-fx-bolt"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        style={{
+          left: x,
+          top: y,
+          marginLeft: -9,
+          marginTop: -9,
+          offsetPath: `path("${path}")`,
+        }}
+      >
+        <defs>
+          <linearGradient id="dbolt-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="var(--brand)" />
+            <stop offset="100%" stopColor="oklch(0.78 0.13 225)" />
+          </linearGradient>
+        </defs>
+        <path d="M13 2 L4 14h6l-1 8 9-12h-6l1-8z" fill="url(#dbolt-grad)" />
+      </svg>
+    </>
+  );
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("dark");
+  const [burst, setBurst] = useState<{ x: number; y: number; key: number } | null>(null);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
     const stored = (typeof window !== "undefined" && localStorage.getItem("theme")) as Theme | null;
@@ -27,15 +80,49 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
+  useEffect(
+    () => () => {
+      timers.current.forEach(clearTimeout);
+      timers.current = [];
+    },
+    [],
+  );
+
+  const toggle = useCallback((origin?: { x: number; y: number }) => {
+    const root = document.documentElement;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduced) {
+      setThemeState((t) => (t === "dark" ? "light" : "dark"));
+      return;
+    }
+
+    root.classList.add("theme-transitioning");
+    if (origin) setBurst({ ...origin, key: Date.now() });
+
+    // Let the bolt leave the toggle before the palette starts morphing.
+    timers.current.push(
+      setTimeout(() => setThemeState((t) => (t === "dark" ? "light" : "dark")), 60),
+    );
+    timers.current.push(
+      setTimeout(() => {
+        root.classList.remove("theme-transitioning");
+        setBurst(null);
+      }, BOLT_MS + 60),
+    );
+  }, []);
+
+  const value = useMemo<ThemeCtx>(
+    () => ({ theme, setTheme: setThemeState, toggle }),
+    [theme, toggle],
+  );
+
   return (
-    <Ctx.Provider
-      value={{
-        theme,
-        setTheme: setThemeState,
-        toggle: () => setThemeState((t) => (t === "dark" ? "light" : "dark")),
-      }}
-    >
+    <Ctx.Provider value={value}>
       {children}
+      {burst && <BoltBurst key={burst.key} x={burst.x} y={burst.y} />}
     </Ctx.Provider>
   );
 }
