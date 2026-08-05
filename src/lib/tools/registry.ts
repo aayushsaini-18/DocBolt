@@ -23,6 +23,7 @@ import {
   Hash,
   Lock,
   Unlock,
+  Droplets,
   type LucideIcon,
 } from "lucide-react";
 
