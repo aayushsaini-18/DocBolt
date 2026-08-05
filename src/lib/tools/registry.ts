@@ -23,6 +23,7 @@ import {
   Hash,
   Lock,
   Unlock,
+  Droplets,
   type LucideIcon,
 } from "lucide-react";
 
@@ -214,6 +215,16 @@ export const TOOLS: Tool[] = [
     accent: "bg-gradient-brand",
   },
   {
+    slug: "image-watermark",
+    name: "Image Watermark",
+    short: "Text or logo watermark",
+    description:
+      "Add a text or logo watermark to any image — control position, size, rotation, opacity, colour and padding with a live preview.",
+    category: "Image",
+    icon: Droplets,
+    accent: "bg-gradient-brand",
+  },
+  {
     slug: "extract-pages",
     name: "Extract Pages",
     short: "Save selected pages",
@@ -290,6 +301,9 @@ export const TOOLS: Tool[] = [
 export const TOOL_BY_SLUG = Object.fromEntries(TOOLS.map((t) => [t.slug, t]));
 
 export const VISIBLE_TOOLS = TOOLS.filter((t) => t.status !== "hidden");
+
+/** Total number of tools available — used for every count shown on the site. */
+export const TOOL_COUNT = VISIBLE_TOOLS.length;
 
 /** Tools shown in the main grids (extras live inside the PDF Extra Tools folder). */
 export const MAIN_TOOLS = VISIBLE_TOOLS.filter((t) => !t.extra);

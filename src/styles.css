@@ -200,9 +200,10 @@
  * DocBolt signature theme transition
  * --------------------------------------------------------------- */
 @layer base {
-  html.theme-transitioning,
-  html.theme-transitioning body,
-  html.theme-transitioning *:not(.dbolt-fx):not(.dbolt-fx *) {
+  /* Fallback for browsers without the View Transitions API: animate colors only. */
+  html.theme-transitioning:not(.theme-vt),
+  html.theme-transitioning:not(.theme-vt) body,
+  html.theme-transitioning:not(.theme-vt) *:not(.dbolt-fx):not(.dbolt-fx *) {
     transition:
       background-color 400ms cubic-bezier(0.4, 0, 0.2, 1),
       border-color 400ms cubic-bezier(0.4, 0, 0.2, 1),
@@ -211,6 +212,27 @@
       stroke 400ms cubic-bezier(0.4, 0, 0.2, 1),
       box-shadow 400ms cubic-bezier(0.4, 0, 0.2, 1);
   }
+}
+
+/* GPU-composited cross-fade of the whole page — one snapshot, no per-node work. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  animation-name: dbolt-vt-out;
+}
+::view-transition-new(root) {
+  animation-name: dbolt-vt-in;
+}
+
+@keyframes dbolt-vt-out {
+  to { opacity: 0; }
+}
+@keyframes dbolt-vt-in {
+  from { opacity: 0; }
 }
 
 @keyframes dbolt-ripple {
@@ -275,6 +297,8 @@
   }
   .dbolt-fx { display: none !important; }
   html { scroll-behavior: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none !important; }
 }
 
 @keyframes dbolt-spin {

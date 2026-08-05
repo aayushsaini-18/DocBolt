@@ -3,7 +3,13 @@ import { useMemo, useState } from "react";
 import { Search, Star } from "lucide-react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Input } from "@/components/ui/input";
-import { MAIN_TOOLS, VISIBLE_TOOLS, CATEGORIES, type ToolCategory } from "@/lib/tools/registry";
+import {
+  MAIN_TOOLS,
+  VISIBLE_TOOLS,
+  CATEGORIES,
+  TOOL_COUNT,
+  type ToolCategory,
+} from "@/lib/tools/registry";
 import { PdfExtraFolderCard } from "@/components/tools/PdfExtraFolderCard";
 import { cn } from "@/lib/utils";
 import { ToolCard } from "@/components/tools/ToolCard";
@@ -14,13 +20,13 @@ type Filter = "All" | ToolCategory | "Favorites";
 export const Route = createFileRoute("/tools/")({
   head: () => ({
     meta: [
-      { title: "All Tools — 17 free PDF, image & QR tools · DocBolt" },
+      { title: `All Tools — ${TOOL_COUNT} free PDF, image & QR tools · DocBolt` },
       {
         name: "description",
         content:
           "Browse every PDF, image, converter, QR and OCR tool on DocBolt. Search and filter to find exactly what you need — everything runs in your browser.",
       },
-      { property: "og:title", content: "All Tools — 17 free PDF, image & QR tools · DocBolt" },
+      { property: "og:title", content: `All Tools — ${TOOL_COUNT} free PDF, image & QR tools · DocBolt` },
       {
         property: "og:description",
         content: "Every PDF, image, converter, QR and OCR tool available on DocBolt.",
@@ -65,8 +71,8 @@ function AllTools() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">All tools</h1>
           <p className="mt-2 text-muted-foreground max-w-2xl">
-            17 focused, production-ready tools for PDFs, images, QR codes and OCR. Pick one to get
-            started.
+            {TOOL_COUNT} focused, production-ready tools for PDFs, images, QR codes and OCR. Pick
+            one to get started.
           </p>
 
           <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:items-center">

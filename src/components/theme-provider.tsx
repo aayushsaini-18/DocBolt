@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import {
   createContext,
   useCallback,
@@ -99,19 +100,30 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    root.classList.add("theme-transitioning");
     if (origin) setBurst({ ...origin, key: Date.now() });
 
-    // Let the bolt leave the toggle before the palette starts morphing.
-    timers.current.push(
-      setTimeout(() => setThemeState((t) => (t === "dark" ? "light" : "dark")), 60),
-    );
-    timers.current.push(
-      setTimeout(() => {
-        root.classList.remove("theme-transitioning");
-        setBurst(null);
-      }, BOLT_MS + 60),
-    );
+    const swap = () => setThemeState((t) => (t === "dark" ? "light" : "dark"));
+    const startVT = (
+      document as Document & {
+        startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+      }
+    ).startViewTransition?.bind(document);
+
+    if (startVT) {
+      // One GPU-composited cross-fade of a page snapshot: no per-element
+      // transitions, no re-layout, no remounting — just opacity on two layers.
+      root.classList.add("theme-vt");
+      const vt = startVT(() => flushSync(swap));
+      vt.finished.finally(() => root.classList.remove("theme-vt"));
+    } else {
+      root.classList.add("theme-transitioning");
+      timers.current.push(setTimeout(swap, 30));
+      timers.current.push(
+        setTimeout(() => root.classList.remove("theme-transitioning"), BOLT_MS + 60),
+      );
+    }
+
+    timers.current.push(setTimeout(() => setBurst(null), BOLT_MS + 60));
   }, []);
 
   const value = useMemo<ThemeCtx>(

@@ -68,7 +68,7 @@ export function Footer() {
             </svg>
             <Instagram
               aria-hidden
-              className="h-4 w-4 shrink-0 transition-colors duration-250 ease-out [stroke:url(#db-ig-grad)] group-hover:[stroke:var(--primary)] group-focus-visible:[stroke:var(--primary)] group-active:[stroke:var(--primary)]"
+              className="h-4 w-4 shrink-0 will-change-transform [transition:stroke_260ms_ease-out,transform_280ms_cubic-bezier(0.34,1.56,0.64,1)] [stroke:url(#db-ig-grad)] group-hover:[stroke:var(--primary)] group-focus-visible:[stroke:var(--primary)] group-active:[stroke:var(--primary)] group-hover:rotate-12 group-hover:scale-[1.08] group-focus-visible:rotate-12 group-focus-visible:scale-[1.08] group-active:rotate-12 group-active:scale-[1.08]"
               strokeWidth={2}
             />
             <span className="relative leading-none">
