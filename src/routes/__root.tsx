@@ -1,3 +1,4 @@
+import { TOOL_COUNT } from "@/lib/tools/registry";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -93,20 +94,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "17 production-ready PDF, image, QR and OCR tools that run 100% in your browser. Merge, split, compress, convert, scan — no signup, files never leave your device.",
+          `${TOOL_COUNT} production-ready PDF, image, QR and OCR tools that run 100% in your browser. Merge, split, compress, convert, scan — no signup, files never leave your device.`,
       },
       { name: "author", content: "DocBolt" },
       { property: "og:title", content: "DocBolt — Fast, private PDF, image & QR tools" },
       {
         property: "og:description",
         content:
-          "17 production-ready PDF, image, QR and OCR tools that run 100% in your browser. Merge, split, compress, convert, scan — no signup, files never leave your device.",
+          `${TOOL_COUNT} production-ready PDF, image, QR and OCR tools that run 100% in your browser. Merge, split, compress, convert, scan — no signup, files never leave your device.`,
       },
       { property: "og:site_name", content: "DocBolt" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "DocBolt — Fast, private PDF, image & QR tools" },
-      { name: "twitter:description", content: "17 production-ready PDF, image, QR and OCR tools that run 100% in your browser. Merge, split, compress, convert, scan — no signup, files never leave your device." },
+      { name: "twitter:description", content: `${TOOL_COUNT} production-ready PDF, image, QR and OCR tools that run 100% in your browser. Merge, split, compress, convert, scan — no signup, files never leave your device.` },
       { property: "og:image", content: "https://doclify-ai.lovable.app/og-image.png" },
       { name: "twitter:image", content: "https://doclify-ai.lovable.app/og-image.png" },
       { name: "theme-color", content: "#0B1220" },
