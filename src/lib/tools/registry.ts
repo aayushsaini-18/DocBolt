@@ -302,6 +302,9 @@ export const TOOL_BY_SLUG = Object.fromEntries(TOOLS.map((t) => [t.slug, t]));
 
 export const VISIBLE_TOOLS = TOOLS.filter((t) => t.status !== "hidden");
 
+/** Total number of tools available — used for every count shown on the site. */
+export const TOOL_COUNT = VISIBLE_TOOLS.length;
+
 /** Tools shown in the main grids (extras live inside the PDF Extra Tools folder). */
 export const MAIN_TOOLS = VISIBLE_TOOLS.filter((t) => !t.extra);
 
