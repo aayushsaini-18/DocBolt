@@ -17,6 +17,7 @@ import { RemoveBackgroundTool } from "@/components/tools/impl/RemoveBackgroundTo
 import { ImageOcrTool } from "@/components/tools/impl/ImageOcrTool";
 import { PdfOcrTool } from "@/components/tools/impl/PdfOcrTool";
 import { RotateImageTool } from "@/components/tools/impl/RotateImageTool";
+import { ImageWatermarkTool } from "@/components/tools/impl/ImageWatermarkTool";
 import { QrGeneratorTool } from "@/components/tools/impl/QrGeneratorTool";
 import { QrScannerTool } from "@/components/tools/impl/QrScannerTool";
 import {
@@ -44,6 +45,7 @@ const IMPL: Record<string, React.ComponentType> = {
   "image-ocr": ImageOcrTool,
   "pdf-ocr": PdfOcrTool,
   "rotate-image": RotateImageTool,
+  "image-watermark": ImageWatermarkTool,
   "qr-generator": QrGeneratorTool,
   "qr-scanner": QrScannerTool,
   "extract-pages": ExtractPagesTool,

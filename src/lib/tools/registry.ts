@@ -215,6 +215,16 @@ export const TOOLS: Tool[] = [
     accent: "bg-gradient-brand",
   },
   {
+    slug: "image-watermark",
+    name: "Image Watermark",
+    short: "Text or logo watermark",
+    description:
+      "Add a text or logo watermark to any image — control position, size, rotation, opacity, colour and padding with a live preview.",
+    category: "Image",
+    icon: Droplets,
+    accent: "bg-gradient-brand",
+  },
+  {
     slug: "extract-pages",
     name: "Extract Pages",
     short: "Save selected pages",
