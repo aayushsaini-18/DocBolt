@@ -32,6 +32,8 @@ export const Route = createFileRoute("/tools/")({
         content: "Every PDF, image, converter, QR and OCR tool available on DocBolt.",
       },
       { property: "og:url", content: "https://getdocbolt.vercel.app/tools" },
+      { name: "twitter:title", content: `All Tools — ${TOOL_COUNT} free PDF, image & QR tools · DocBolt` },
+      { name: "twitter:description", content: "Every PDF, image, converter, QR and OCR tool available on DocBolt — all in your browser." },
     ],
     links: [{ rel: "canonical", href: "https://getdocbolt.vercel.app/tools" }],
   }),

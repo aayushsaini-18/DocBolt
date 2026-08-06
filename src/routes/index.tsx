@@ -44,6 +44,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "DocBolt — Fast, private PDF, image & QR tools" },
       { property: "og:description", content: "Merge, split, compress, convert, OCR, generate & scan QR — PDF and image tools that run 100% in your browser. No signup, files never leave your device." },
       { property: "og:url", content: "https://getdocbolt.vercel.app/" },
+      { name: "twitter:title", content: "DocBolt — Fast, private PDF, image & QR tools" },
+      { name: "twitter:description", content: "Merge, split, compress, convert, OCR, generate & scan QR — PDF and image tools that run 100% in your browser." },
     ],
     links: [{ rel: "canonical", href: "https://getdocbolt.vercel.app/" }],
     scripts: [
