@@ -25,6 +25,8 @@ export const Route = createFileRoute("/contact")({
           "Get in touch with the DocBolt team. Support, feedback and tool requests — we usually respond within 24 hours.",
       },
       { property: "og:url", content: "https://getdocbolt.vercel.app/contact" },
+      { name: "twitter:title", content: "Contact DocBolt — Support & feedback" },
+      { name: "twitter:description", content: "Support, feedback and tool requests — we usually respond within 24 hours." },
     ],
     links: [{ rel: "canonical", href: "https://getdocbolt.vercel.app/contact" }],
   }),

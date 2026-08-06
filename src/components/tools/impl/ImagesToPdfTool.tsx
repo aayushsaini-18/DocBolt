@@ -258,7 +258,7 @@ export function ImagesToPdfTool() {
                 <div className="aspect-[3/4] bg-muted/40 flex items-center justify-center overflow-hidden">
                   <img
                     src={it.url}
-                    alt=""
+                    alt={`Page ${i + 1} preview`}
                     className="max-w-full max-h-full object-contain transition-transform"
                     style={{ transform: `rotate(${it.rotation}deg)` }}
                   />
@@ -270,21 +270,24 @@ export function ImagesToPdfTool() {
                   <button
                     onClick={() => rotate(i, -1)}
                     className="grid h-7 w-7 place-items-center rounded-full bg-background/90 hover:bg-background border shadow-sm"
-                    aria-label="Rotate left"
+                    aria-label={`Rotate page ${i + 1} left`}
+                    title="Rotate left"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => rotate(i, 1)}
                     className="grid h-7 w-7 place-items-center rounded-full bg-background/90 hover:bg-background border shadow-sm"
-                    aria-label="Rotate right"
+                    aria-label={`Rotate page ${i + 1} right`}
+                    title="Rotate right"
                   >
                     <RotateCw className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => remove(i)}
                     className="grid h-7 w-7 place-items-center rounded-full bg-background/90 hover:bg-destructive hover:text-destructive-foreground border shadow-sm"
-                    aria-label="Delete"
+                    aria-label={`Delete page ${i + 1}`}
+                    title="Delete page"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>

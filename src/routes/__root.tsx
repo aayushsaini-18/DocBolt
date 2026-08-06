@@ -147,6 +147,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             "Fast, private PDF, image, QR and OCR tools that run entirely in your browser.",
         }),
       },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "DocBolt",
+          url: "https://getdocbolt.vercel.app/",
+          logo: "https://getdocbolt.vercel.app/brand/docbolt-logo.png",
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,

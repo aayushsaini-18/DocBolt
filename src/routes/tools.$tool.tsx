@@ -74,8 +74,28 @@ export const Route = createFileRoute("/tools/$tool")({
         { property: "og:description", content: t.description },
         { property: "og:url", content: url },
         { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: t.description },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: `${t.name} · DocBolt`,
+            url,
+            applicationCategory: "UtilitiesApplication",
+            operatingSystem: "Any (web browser)",
+            description: t.description,
+            isAccessibleForFree: true,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            publisher: { "@type": "Organization", name: "DocBolt", url: "https://getdocbolt.vercel.app/" },
+          }),
+        },
+      ],
     };
   },
   component: ToolPage,
