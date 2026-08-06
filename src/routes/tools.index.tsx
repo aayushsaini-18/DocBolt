@@ -82,6 +82,8 @@ function AllTools() {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search tools..."
+                type="search"
+                aria-label="Search tools"
                 className="h-11 pl-11 rounded-full bg-background"
               />
             </div>
