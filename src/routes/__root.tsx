@@ -108,8 +108,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "DocBolt — Fast, private PDF, image & QR tools" },
       { name: "twitter:description", content: `${TOOL_COUNT} production-ready PDF, image, QR and OCR tools that run 100% in your browser. Merge, split, compress, convert, scan — no signup, files never leave your device.` },
-      { property: "og:image", content: "https://doclify-ai.lovable.app/og-image.png" },
-      { name: "twitter:image", content: "https://doclify-ai.lovable.app/og-image.png" },
+      { property: "og:image", content: "https://getdocbolt.vercel.app/og-image.png" },
+      { name: "twitter:image", content: "https://getdocbolt.vercel.app/og-image.png" },
       { name: "theme-color", content: "#0B1220" },
       {
         name: "google-site-verification",
@@ -140,7 +140,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "WebSite",
           name: "DocBolt",
           alternateName: "DocBolt — Everything Your Documents Need.",
-          url: "https://doclify-ai.lovable.app/",
+          url: "https://getdocbolt.vercel.app/",
           description:
             "Fast, private PDF, image, QR and OCR tools that run entirely in your browser.",
         }),

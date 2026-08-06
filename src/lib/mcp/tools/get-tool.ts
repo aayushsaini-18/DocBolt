@@ -2,7 +2,7 @@ import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { TOOL_BY_SLUG } from "@/lib/tools/registry";
 
-const SITE = "https://doclify-ai.lovable.app";
+const SITE = "https://getdocbolt.vercel.app";
 
 export default defineTool({
   name: "get_tool",

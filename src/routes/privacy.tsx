@@ -8,9 +8,9 @@ export const Route = createFileRoute("/privacy")({
       { name: "description", content: "How DocBolt handles your data — every tool runs locally in your browser, files never leave your device." },
       { property: "og:title", content: "Privacy Policy · DocBolt" },
       { property: "og:description", content: "How DocBolt handles your data — files never leave your device." },
-      { property: "og:url", content: "https://doclify-ai.lovable.app/privacy" },
+      { property: "og:url", content: "https://getdocbolt.vercel.app/privacy" },
     ],
-    links: [{ rel: "canonical", href: "https://doclify-ai.lovable.app/privacy" }],
+    links: [{ rel: "canonical", href: "https://getdocbolt.vercel.app/privacy" }],
   }),
   component: PrivacyPage,
 });

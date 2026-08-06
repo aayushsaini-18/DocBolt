@@ -31,9 +31,9 @@ export const Route = createFileRoute("/tools/")({
         property: "og:description",
         content: "Every PDF, image, converter, QR and OCR tool available on DocBolt.",
       },
-      { property: "og:url", content: "https://doclify-ai.lovable.app/tools" },
+      { property: "og:url", content: "https://getdocbolt.vercel.app/tools" },
     ],
-    links: [{ rel: "canonical", href: "https://doclify-ai.lovable.app/tools" }],
+    links: [{ rel: "canonical", href: "https://getdocbolt.vercel.app/tools" }],
   }),
   component: AllTools,
 });
