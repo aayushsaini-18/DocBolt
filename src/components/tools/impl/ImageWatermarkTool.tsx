@@ -10,6 +10,9 @@ import { Slider } from "@/components/ui/slider";
 import { downloadBlob, stripExt } from "@/lib/format";
 
 type Position = "tl" | "tr" | "center" | "bl" | "br" | "custom";
+type Layout = "single" | "pattern";
+type Preset = "grid" | "diagonal" | "brick" | "cross" | "custom";
+type Density = "low" | "medium" | "high";
 
 const POSITIONS: { key: Position; label: string }[] = [
   { key: "tl", label: "Top left" },
@@ -20,9 +23,24 @@ const POSITIONS: { key: Position; label: string }[] = [
   { key: "custom", label: "Custom" },
 ];
 
+const PRESETS: { key: Preset; label: string }[] = [
+  { key: "grid", label: "Grid" },
+  { key: "diagonal", label: "Diagonal" },
+  { key: "brick", label: "Brick" },
+  { key: "cross", label: "Cross" },
+  { key: "custom", label: "Custom" },
+];
+
+const DENSITIES: { key: Density; label: string; factor: number }[] = [
+  { key: "low", label: "Low", factor: 1.7 },
+  { key: "medium", label: "Medium", factor: 1.15 },
+  { key: "high", label: "High", factor: 0.8 },
+];
+
 const MAX_PREVIEW = 900;
 
 interface Opts {
+  layout: Layout;
   mode: "text" | "image";
   text: string;
   color: string;
@@ -34,9 +52,16 @@ interface Opts {
   padding: number; // % of image width
   customX: number; // % of width
   customY: number; // % of height
+  // pattern
+  preset: Preset;
+  spacingX: number; // % of image width added between tiles
+  spacingY: number; // % of image width added between tiles
+  density: Density;
+  stagger: number; // % of a step, offsets alternate rows
 }
 
 const DEFAULTS: Opts = {
+  layout: "single",
   mode: "text",
   text: "DocBolt",
   color: "#ffffff",
@@ -48,7 +73,54 @@ const DEFAULTS: Opts = {
   padding: 3,
   customX: 50,
   customY: 50,
+  preset: "diagonal",
+  spacingX: 6,
+  spacingY: 6,
+  density: "medium",
+  stagger: 50,
 };
+
+const PRESET_VALUES: Record<Exclude<Preset, "custom">, Partial<Opts>> = {
+  grid: { rotation: 0, stagger: 0, spacingX: 6, spacingY: 6 },
+  diagonal: { rotation: -30, stagger: 50, spacingX: 6, spacingY: 8 },
+  brick: { rotation: 0, stagger: 50, spacingX: 5, spacingY: 5 },
+  cross: { rotation: 30, stagger: 0, spacingX: 8, spacingY: 8 },
+};
+
+function measure(ctx: CanvasRenderingContext2D, o: Opts, mark: ImageBitmap | null, W: number) {
+  if (o.mode === "text") {
+    const fontPx = Math.max(8, (o.fontScale / 100) * W);
+    ctx.font = `600 ${fontPx}px Inter, system-ui, sans-serif`;
+    return { mw: ctx.measureText(o.text).width, mh: fontPx, fontPx };
+  }
+  if (!mark) return null;
+  const mw = (o.imgScale / 100) * W;
+  return { mw, mh: (mark.height / mark.width) * mw, fontPx: 0 };
+}
+
+function paintMark(
+  ctx: CanvasRenderingContext2D,
+  o: Opts,
+  mark: ImageBitmap | null,
+  m: { mw: number; mh: number; fontPx: number },
+  cx: number,
+  cy: number,
+  rotationDeg: number,
+) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate((rotationDeg * Math.PI) / 180);
+  if (o.mode === "text") {
+    ctx.font = `600 ${m.fontPx}px Inter, system-ui, sans-serif`;
+    ctx.fillStyle = o.color;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(o.text, 0, 0);
+  } else if (mark) {
+    ctx.drawImage(mark, -m.mw / 2, -m.mh / 2, m.mw, m.mh);
+  }
+  ctx.restore();
+}
 
 function drawWatermark(
   canvas: HTMLCanvasElement,
@@ -68,62 +140,74 @@ function drawWatermark(
   const H = base.height;
   const pad = (o.padding / 100) * W;
 
-  let mw = 0;
-  let mh = 0;
-  let fontPx = 0;
-  if (o.mode === "text") {
-    if (!o.text.trim()) return;
-    fontPx = Math.max(8, (o.fontScale / 100) * W);
-    ctx.font = `600 ${fontPx}px Inter, system-ui, sans-serif`;
-    mw = ctx.measureText(o.text).width;
-    mh = fontPx;
-  } else {
-    if (!mark) return;
-    mw = (o.imgScale / 100) * W;
-    mh = (mark.height / mark.width) * mw;
-  }
+  if (o.mode === "text" && !o.text.trim()) return;
+  if (o.mode === "image" && !mark) return;
 
-  let cx: number;
-  let cy: number;
-  switch (o.position) {
-    case "tl":
-      cx = pad + mw / 2;
-      cy = pad + mh / 2;
-      break;
-    case "tr":
-      cx = W - pad - mw / 2;
-      cy = pad + mh / 2;
-      break;
-    case "bl":
-      cx = pad + mw / 2;
-      cy = H - pad - mh / 2;
-      break;
-    case "br":
-      cx = W - pad - mw / 2;
-      cy = H - pad - mh / 2;
-      break;
-    case "custom":
-      cx = (o.customX / 100) * W;
-      cy = (o.customY / 100) * H;
-      break;
-    default:
-      cx = W / 2;
-      cy = H / 2;
-  }
+  const m = measure(ctx, o, mark, W);
+  if (!m || m.mw <= 0 || m.mh <= 0) return;
 
   ctx.save();
   ctx.globalAlpha = o.opacity / 100;
-  ctx.translate(cx, cy);
-  ctx.rotate((o.rotation * Math.PI) / 180);
-  if (o.mode === "text") {
-    ctx.font = `600 ${fontPx}px Inter, system-ui, sans-serif`;
-    ctx.fillStyle = o.color;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(o.text, 0, 0);
-  } else if (mark) {
-    ctx.drawImage(mark, -mw / 2, -mh / 2, mw, mh);
+
+  if (o.layout === "single") {
+    let cx: number;
+    let cy: number;
+    switch (o.position) {
+      case "tl":
+        cx = pad + m.mw / 2;
+        cy = pad + m.mh / 2;
+        break;
+      case "tr":
+        cx = W - pad - m.mw / 2;
+        cy = pad + m.mh / 2;
+        break;
+      case "bl":
+        cx = pad + m.mw / 2;
+        cy = H - pad - m.mh / 2;
+        break;
+      case "br":
+        cx = W - pad - m.mw / 2;
+        cy = H - pad - m.mh / 2;
+        break;
+      case "custom":
+        cx = (o.customX / 100) * W;
+        cy = (o.customY / 100) * H;
+        break;
+      default:
+        cx = W / 2;
+        cy = H / 2;
+    }
+    paintMark(ctx, o, mark, m, cx, cy, o.rotation);
+    ctx.restore();
+    return;
   }
+
+  // Pattern: clip to the padded region so nothing ever spills outside the image.
+  const rx = Math.max(0, Math.min(pad, W / 2 - 1));
+  const ry = Math.max(0, Math.min(pad, H / 2 - 1));
+  const rw = Math.max(1, W - rx * 2);
+  const rh = Math.max(1, H - ry * 2);
+  ctx.beginPath();
+  ctx.rect(rx, ry, rw, rh);
+  ctx.clip();
+
+  const factor = DENSITIES.find((d) => d.key === o.density)!.factor;
+  const stepX = Math.max(8, (m.mw + (o.spacingX / 100) * W) * factor);
+  const stepY = Math.max(8, (m.mh + (o.spacingY / 100) * W) * factor);
+
+  const angles = o.preset === "cross" ? [o.rotation, -o.rotation] : [o.rotation];
+
+  for (const angle of angles) {
+    let row = 0;
+    for (let y = ry + stepY / 2; y < ry + rh + stepY; y += stepY) {
+      const offset = row % 2 === 1 ? (stepX * o.stagger) / 100 : 0;
+      for (let x = rx + stepX / 2 - stepX + offset; x < rx + rw + stepX; x += stepX) {
+        paintMark(ctx, o, mark, m, x, y, angle);
+      }
+      row += 1;
+    }
+  }
+
   ctx.restore();
 }
 
@@ -140,6 +224,14 @@ export function ImageWatermarkTool() {
 
   const set = useCallback(<K extends keyof Opts>(k: K, v: Opts[K]) => {
     setO((prev) => ({ ...prev, [k]: v }));
+  }, []);
+
+  const applyPreset = useCallback((p: Preset) => {
+    setO((prev) => ({
+      ...prev,
+      preset: p,
+      ...(p === "custom" ? {} : PRESET_VALUES[p]),
+    }));
   }, []);
 
   useEffect(() => {
@@ -171,7 +263,7 @@ export function ImageWatermarkTool() {
   useEffect(() => {
     const canvas = previewRef.current;
     if (!canvas || !base) return;
-    let raf = requestAnimationFrame(() => drawWatermark(canvas, base, mark, o));
+    const raf = requestAnimationFrame(() => drawWatermark(canvas, base, mark, o));
     return () => cancelAnimationFrame(raf);
   }, [base, mark, o]);
 
@@ -236,7 +328,7 @@ export function ImageWatermarkTool() {
           multiple={false}
           onFiles={(f) => setFile(f[0])}
           label="Drop an image"
-          hint="JPG, PNG or WebP — add a text or logo watermark."
+          hint="JPG, PNG or WebP — add a single watermark or a repeating pattern."
         />
       ) : (
         <div className="rounded-2xl border bg-card p-4 sm:p-6 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
@@ -251,11 +343,35 @@ export function ImageWatermarkTool() {
 
           <div className="space-y-5">
             <div>
+              <Label className="mb-2 block">Watermark layout</Label>
+              <div role="group" aria-label="Watermark layout" className="flex gap-2">
+                {(["single", "pattern"] as const).map((l) => (
+                  <button
+                    key={l}
+                    type="button"
+                    aria-pressed={o.layout === l}
+                    onClick={() => set("layout", l)}
+                    className={
+                      "px-4 h-10 rounded-full border text-sm font-medium transition-colors " +
+                      (o.layout === l
+                        ? "bg-primary text-primary-foreground border-primary"
+                        : "bg-card hover:bg-muted")
+                    }
+                  >
+                    {l === "single" ? "Single watermark" : "Multiple (pattern)"}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
               <Label className="mb-2 block">Watermark type</Label>
-              <div className="flex gap-2">
+              <div role="group" aria-label="Watermark type" className="flex gap-2">
                 {(["text", "image"] as const).map((m) => (
                   <button
                     key={m}
+                    type="button"
+                    aria-pressed={o.mode === m}
                     onClick={() => set("mode", m)}
                     className={
                       "px-4 h-10 rounded-full border text-sm font-medium transition-colors " +
@@ -315,6 +431,7 @@ export function ImageWatermarkTool() {
                     id="wm-image"
                     type="file"
                     accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                    aria-label="Upload watermark image"
                     onChange={(e) => setMarkFile(e.target.files?.[0] ?? null)}
                     className="w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary-foreground"
                   />
@@ -330,54 +447,147 @@ export function ImageWatermarkTool() {
               </div>
             )}
 
-            <div>
-              <Label className="mb-2 block">Position</Label>
-              <div className="flex flex-wrap gap-2">
-                {POSITIONS.map((p) => (
-                  <button
-                    key={p.key}
-                    onClick={() => set("position", p.key)}
-                    className={
-                      "px-3.5 h-9 rounded-full border text-sm font-medium transition-colors " +
-                      (o.position === p.key
-                        ? "bg-primary text-primary-foreground border-primary"
-                        : "bg-card hover:bg-muted")
-                    }
-                  >
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            {o.layout === "single" ? (
+              <>
+                <div>
+                  <Label className="mb-2 block">Position</Label>
+                  <div role="group" aria-label="Watermark position" className="flex flex-wrap gap-2">
+                    {POSITIONS.map((p) => (
+                      <button
+                        key={p.key}
+                        type="button"
+                        aria-pressed={o.position === p.key}
+                        onClick={() => set("position", p.key)}
+                        className={
+                          "px-3.5 h-9 rounded-full border text-sm font-medium transition-colors " +
+                          (o.position === p.key
+                            ? "bg-primary text-primary-foreground border-primary"
+                            : "bg-card hover:bg-muted")
+                        }
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
-            {o.position === "custom" ? (
-              <div className="grid gap-4 sm:grid-cols-2">
-                <SliderRow
-                  label="Horizontal"
-                  value={o.customX}
-                  min={0}
-                  max={100}
-                  suffix="%"
-                  onChange={(v) => set("customX", v)}
-                />
-                <SliderRow
-                  label="Vertical"
-                  value={o.customY}
-                  min={0}
-                  max={100}
-                  suffix="%"
-                  onChange={(v) => set("customY", v)}
-                />
-              </div>
+                {o.position === "custom" ? (
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <SliderRow
+                      label="Horizontal"
+                      value={o.customX}
+                      min={0}
+                      max={100}
+                      suffix="%"
+                      onChange={(v) => set("customX", v)}
+                    />
+                    <SliderRow
+                      label="Vertical"
+                      value={o.customY}
+                      min={0}
+                      max={100}
+                      suffix="%"
+                      onChange={(v) => set("customY", v)}
+                    />
+                  </div>
+                ) : (
+                  <SliderRow
+                    label="Padding from edges"
+                    value={o.padding}
+                    min={0}
+                    max={20}
+                    suffix="% of width"
+                    onChange={(v) => set("padding", v)}
+                  />
+                )}
+              </>
             ) : (
-              <SliderRow
-                label="Padding from edges"
-                value={o.padding}
-                min={0}
-                max={20}
-                suffix="% of width"
-                onChange={(v) => set("padding", v)}
-              />
+              <>
+                <div>
+                  <Label className="mb-2 block">Pattern layout</Label>
+                  <div role="group" aria-label="Pattern layout" className="flex flex-wrap gap-2">
+                    {PRESETS.map((p) => (
+                      <button
+                        key={p.key}
+                        type="button"
+                        aria-pressed={o.preset === p.key}
+                        onClick={() => applyPreset(p.key)}
+                        className={
+                          "px-3.5 h-9 rounded-full border text-sm font-medium transition-colors " +
+                          (o.preset === p.key
+                            ? "bg-primary text-primary-foreground border-primary"
+                            : "bg-card hover:bg-muted")
+                        }
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <Label className="mb-2 block">Density</Label>
+                  <div role="group" aria-label="Pattern density" className="flex flex-wrap gap-2">
+                    {DENSITIES.map((d) => (
+                      <button
+                        key={d.key}
+                        type="button"
+                        aria-pressed={o.density === d.key}
+                        onClick={() => set("density", d.key)}
+                        className={
+                          "px-3.5 h-9 rounded-full border text-sm font-medium transition-colors " +
+                          (o.density === d.key
+                            ? "bg-primary text-primary-foreground border-primary"
+                            : "bg-card hover:bg-muted")
+                        }
+                      >
+                        {d.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <SliderRow
+                    label="Horizontal spacing"
+                    value={o.spacingX}
+                    min={0}
+                    max={40}
+                    suffix="% of width"
+                    onChange={(v) => {
+                      set("spacingX", v);
+                      set("preset", "custom");
+                    }}
+                  />
+                  <SliderRow
+                    label="Vertical spacing"
+                    value={o.spacingY}
+                    min={0}
+                    max={40}
+                    suffix="% of width"
+                    onChange={(v) => {
+                      set("spacingY", v);
+                      set("preset", "custom");
+                    }}
+                  />
+                  <SliderRow
+                    label="Row offset (stagger)"
+                    value={o.stagger}
+                    min={0}
+                    max={100}
+                    suffix="% of step"
+                    onChange={(v) => set("stagger", v)}
+                  />
+                  <SliderRow
+                    label="Padding from edges"
+                    value={o.padding}
+                    min={0}
+                    max={20}
+                    suffix="% of width"
+                    onChange={(v) => set("padding", v)}
+                  />
+                </div>
+              </>
             )}
 
             <div className="grid gap-4 sm:grid-cols-2">
