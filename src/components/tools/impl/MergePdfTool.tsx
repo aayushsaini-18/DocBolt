@@ -98,6 +98,8 @@ export function MergePdfTool() {
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label={`Remove ${f.name}`}
+                title="Remove file"
                 onClick={() => setFiles((arr) => arr.filter((_, j) => j !== i))}
               >
                 <X className="h-4 w-4" />
