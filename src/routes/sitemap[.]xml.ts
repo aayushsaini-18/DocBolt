@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { VISIBLE_TOOLS } from "@/lib/tools/registry";
 
-const BASE_URL = "https://doclify-ai.lovable.app";
+const BASE_URL = "https://getdocbolt.vercel.app";
 
 interface SitemapEntry {
   path: string;

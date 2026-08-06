@@ -6,4 +6,4 @@ Disallow: /.mcp/
 Disallow: /.well-known/
 Disallow: /api/
 
-Sitemap: https://doclify-ai.lovable.app/sitemap.xml
+Sitemap: https://getdocbolt.vercel.app/sitemap.xml

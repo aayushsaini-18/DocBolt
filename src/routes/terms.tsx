@@ -8,9 +8,9 @@ export const Route = createFileRoute("/terms")({
       { name: "description", content: "The terms that govern your use of DocBolt's free browser-based document tools." },
       { property: "og:title", content: "Terms of Service · DocBolt" },
       { property: "og:description", content: "The terms that govern your use of DocBolt." },
-      { property: "og:url", content: "https://doclify-ai.lovable.app/terms" },
+      { property: "og:url", content: "https://getdocbolt.vercel.app/terms" },
     ],
-    links: [{ rel: "canonical", href: "https://doclify-ai.lovable.app/terms" }],
+    links: [{ rel: "canonical", href: "https://getdocbolt.vercel.app/terms" }],
   }),
   component: TermsPage,
 });

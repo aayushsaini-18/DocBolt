@@ -65,7 +65,7 @@ export const Route = createFileRoute("/tools/$tool")({
     const t = TOOL_BY_SLUG[params.tool];
     if (!t) return { meta: [{ title: "Tool not found · DocBolt" }] };
     const title = `${t.name} — Free & Private · DocBolt`;
-    const url = `https://doclify-ai.lovable.app/tools/${params.tool}`;
+    const url = `https://getdocbolt.vercel.app/tools/${params.tool}`;
     return {
       meta: [
         { title },

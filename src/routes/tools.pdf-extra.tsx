@@ -7,7 +7,7 @@ import { PDF_EXTRA_TOOLS } from "@/lib/tools/registry";
 const TITLE = "PDF Extra Tools — rotate, extract, watermark & more · DocBolt";
 const DESC =
   "Rotate, extract, delete and reorder PDF pages, add watermarks or page numbers — free, private and running entirely in your browser.";
-const URL = "https://doclify-ai.lovable.app/tools/pdf-extra";
+const URL = "https://getdocbolt.vercel.app/tools/pdf-extra";
 
 export const Route = createFileRoute("/tools/pdf-extra")({
   head: () => ({

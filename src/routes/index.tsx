@@ -43,9 +43,9 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:title", content: "DocBolt — Fast, private PDF, image & QR tools" },
       { property: "og:description", content: "Merge, split, compress, convert, OCR, generate & scan QR — PDF and image tools that run 100% in your browser. No signup, files never leave your device." },
-      { property: "og:url", content: "https://doclify-ai.lovable.app/" },
+      { property: "og:url", content: "https://getdocbolt.vercel.app/" },
     ],
-    links: [{ rel: "canonical", href: "https://doclify-ai.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://getdocbolt.vercel.app/" }],
     scripts: [
       {
         type: "application/ld+json",
