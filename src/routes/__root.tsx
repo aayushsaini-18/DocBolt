@@ -111,6 +111,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image", content: "https://doclify-ai.lovable.app/og-image.png" },
       { name: "twitter:image", content: "https://doclify-ai.lovable.app/og-image.png" },
       { name: "theme-color", content: "#0B1220" },
+      {
+        name: "google-site-verification",
+        content: "Ac-xxkWZ2_dMUd0pesXS6wXI8uLkpzPURpzuQZIQ39U",
+      },
     ],
     links: [
       {
