@@ -207,3 +207,133 @@ export async function addPageNumbers(
   });
   return doc.save();
 }
+
+/* ------------------------------------------------------------------ */
+/* Multiple watermarks                                                 */
+/* ------------------------------------------------------------------ */
+
+export type WatermarkFont = "Helvetica" | "HelveticaBold" | "TimesRoman" | "Courier";
+
+export type WatermarkPosition =
+  | "top-left"
+  | "top-center"
+  | "top-right"
+  | "middle-left"
+  | "center"
+  | "middle-right"
+  | "bottom-left"
+  | "bottom-center"
+  | "bottom-right";
+
+export interface WatermarkLayer {
+  id: string;
+  text: string;
+  font: WatermarkFont;
+  size: number;
+  /** 0 – 1 */
+  opacity: number;
+  /** degrees */
+  rotation: number;
+  /** hex colour, e.g. #5A7BFF */
+  color: string;
+  position: WatermarkPosition;
+  /** Repeat the text across the whole page instead of a single placement. */
+  tiled: boolean;
+  /** Extra gap between tiles, in points. */
+  tileGap: number;
+}
+
+function hexToRgb01(hex: string): [number, number, number] {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return [0.35, 0.45, 0.75];
+  const n = parseInt(m[1], 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+}
+
+/**
+ * Stamp any number of independent watermark layers onto a PDF.
+ * `pages` is a 1-based list of pages to stamp; empty/undefined means every page.
+ */
+export async function multiWatermarkPdf(
+  file: File,
+  layers: WatermarkLayer[],
+  pages?: number[],
+): Promise<Uint8Array> {
+  const { StandardFonts, rgb } = await import("pdf-lib");
+  const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+
+  const fontMap: Record<WatermarkFont, (typeof StandardFonts)[keyof typeof StandardFonts]> = {
+    Helvetica: StandardFonts.Helvetica,
+    HelveticaBold: StandardFonts.HelveticaBold,
+    TimesRoman: StandardFonts.TimesRoman,
+    Courier: StandardFonts.Courier,
+  };
+  const embedded = new Map<WatermarkFont, Awaited<ReturnType<typeof doc.embedFont>>>();
+  for (const key of new Set(layers.map((l) => l.font))) {
+    embedded.set(key, await doc.embedFont(fontMap[key]));
+  }
+
+  const target = pages && pages.length > 0 ? new Set(pages) : null;
+
+  doc.getPages().forEach((page, i) => {
+    if (target && !target.has(i + 1)) return;
+    const { width, height } = page.getSize();
+
+    for (const layer of layers) {
+      const text = layer.text.trim();
+      if (!text) continue;
+      const font = embedded.get(layer.font)!;
+      const size = Math.max(4, layer.size);
+      const opacity = Math.min(1, Math.max(0.02, layer.opacity));
+      const rot = ((layer.rotation % 360) + 360) % 360;
+      const rad = (rot * Math.PI) / 180;
+      const [r, g, b] = hexToRgb01(layer.color);
+      const textWidth = font.widthOfTextAtSize(text, size);
+
+      /** Draws text centred on (cx, cy) with the layer's rotation. */
+      const drawCentered = (cx: number, cy: number) => {
+        const hx = textWidth / 2;
+        const hy = size * 0.35;
+        page.drawText(text, {
+          x: cx - hx * Math.cos(rad) + hy * Math.sin(rad),
+          y: cy - hx * Math.sin(rad) - hy * Math.cos(rad),
+          size,
+          font,
+          color: rgb(r, g, b),
+          opacity,
+          rotate: degrees(rot),
+        });
+      };
+
+      if (layer.tiled) {
+        const gap = Math.max(0, layer.tileGap);
+        const stepX = Math.max(24, textWidth + gap);
+        const stepY = Math.max(24, size * 2 + gap);
+        for (let y = stepY / 2; y < height + stepY; y += stepY) {
+          let offset = 0;
+          for (let x = stepX / 2 + offset; x < width + stepX; x += stepX) {
+            drawCentered(x, y);
+          }
+          offset = offset === 0 ? stepX / 2 : 0;
+        }
+      } else {
+        const margin = 36 + textWidth / 2;
+        const vMargin = 36 + size / 2;
+        const cx =
+          layer.position.endsWith("left")
+            ? margin
+            : layer.position.endsWith("right")
+              ? width - margin
+              : width / 2;
+        const cy = layer.position.startsWith("top")
+          ? height - vMargin
+          : layer.position.startsWith("bottom")
+            ? vMargin
+            : height / 2;
+        drawCentered(cx, cy);
+      }
+    }
+  });
+
+  return doc.save();
+}
