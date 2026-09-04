@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { downloadBlob } from "@/lib/format";
 import { toast } from "sonner";
+import { trackEvent } from "@/lib/analytics";
 
 type Mode = "url" | "text" | "email" | "phone" | "sms" | "wifi" | "vcard";
 
@@ -125,10 +126,11 @@ export function QrGeneratorTool() {
     if (!pngUrl) return;
     fetch(pngUrl)
       .then((r) => r.blob())
-      .then((b) => downloadBlob(b, `docbolt-qr-${clampedSize}px.png`));
+      .then((b) => (trackEvent("qr_generated", { format: "png", size: clampedSize }), downloadBlob(b, `docbolt-qr-${clampedSize}px.png`)));
   }
   function downloadSvg() {
     if (!svgStr) return;
+    trackEvent("qr_generated", { format: "svg", size: clampedSize });
     downloadBlob(new Blob([svgStr], { type: "image/svg+xml" }), `docbolt-qr.svg`);
   }
   function copyPayload() {
