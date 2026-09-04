@@ -78,20 +78,30 @@ export function QrGeneratorTool() {
         return;
       }
       try {
-        const [dataUrl, svg] = await Promise.all([
-          QRCode.toDataURL(payload, {
-            errorCorrectionLevel: ecc,
-            width: size,
-            margin: 2,
-            color: { dark, light },
-          }),
-          QRCode.toString(payload, {
-            type: "svg",
-            errorCorrectionLevel: ecc,
-            margin: 2,
-            color: { dark, light },
-          }),
-        ]);
+        // Render the QR at its natural module size, then scale it up with
+        // nearest-neighbour to the EXACT requested pixel dimensions.
+        const src = document.createElement("canvas");
+        await QRCode.toCanvas(src, payload, {
+          errorCorrectionLevel: ecc,
+          margin: 2,
+          scale: 8,
+          color: { dark, light },
+        });
+        const out = document.createElement("canvas");
+        out.width = size;
+        out.height = size;
+        const ctx = out.getContext("2d")!;
+        ctx.imageSmoothingEnabled = false;
+        ctx.fillStyle = light;
+        ctx.fillRect(0, 0, size, size);
+        ctx.drawImage(src, 0, 0, size, size);
+        const dataUrl = out.toDataURL("image/png");
+        const svg = await QRCode.toString(payload, {
+          type: "svg",
+          errorCorrectionLevel: ecc,
+          margin: 2,
+          color: { dark, light },
+        });
         if (cancel) return;
         setPngUrl(dataUrl);
         setSvgStr(svg);
