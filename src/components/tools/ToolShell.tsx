@@ -5,6 +5,8 @@ import type { Tool } from "@/lib/tools/registry";
 import { cn } from "@/lib/utils";
 import { FavoriteButton } from "@/components/tools/FavoriteButton";
 import { useRecordRecent } from "@/hooks/use-recents";
+import { useEffect } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 interface Props {
   tool: Tool;
@@ -13,6 +15,9 @@ interface Props {
 
 export function ToolShell({ tool, children }: Props) {
   useRecordRecent(tool.slug);
+  useEffect(() => {
+    trackEvent("tool_open", { tool: tool.slug });
+  }, [tool.slug]);
   const Icon = tool.icon;
   return (
     <div className="relative">

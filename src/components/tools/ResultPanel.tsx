@@ -3,6 +3,7 @@ import { Check, Download, Pencil, RotateCcw, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatBytes, safeFilename, stripExt } from "@/lib/format";
+import { trackEvent } from "@/lib/analytics";
 
 interface Props {
   originalSize?: number;
@@ -142,7 +143,15 @@ export function ResultPanel({
       {extra}
 
       <div className="mt-6 flex flex-wrap gap-2">
-        <Button onClick={() => onDownload(finalName)} className="rounded-full">
+        <Button
+          onClick={() => {
+            trackEvent("tool_download", {
+              tool: typeof window !== "undefined" ? window.location.pathname : "unknown",
+            });
+            onDownload(finalName);
+          }}
+          className="rounded-full"
+        >
           <Download className="h-4 w-4 mr-2" /> Download
         </Button>
         {onBack && (

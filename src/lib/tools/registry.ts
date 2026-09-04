@@ -24,6 +24,7 @@ import {
   Lock,
   Unlock,
   Droplets,
+  Layers,
   type LucideIcon,
 } from "lucide-react";
 
@@ -261,6 +262,17 @@ export const TOOLS: Tool[] = [
     description: "Stamp a diagonal text watermark on every page, with opacity and size control.",
     category: "PDF",
     icon: Stamp,
+    accent: "bg-gradient-brand",
+    extra: true,
+  },
+  {
+    slug: "multi-watermark-pdf",
+    name: "Multiple Watermark PDF",
+    short: "Layered PDF watermarks",
+    description:
+      "Stack several independent watermarks on one PDF — each with its own text, font, size, colour, opacity, rotation, position or tiled pattern, on all pages or a page range.",
+    category: "PDF",
+    icon: Layers,
     accent: "bg-gradient-brand",
     extra: true,
   },

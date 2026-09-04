@@ -39,8 +39,8 @@ const POSITIONS: { value: WatermarkPosition; label: string }[] = [
 let seq = 0;
 function newLayer(partial: Partial<WatermarkLayer> = {}): WatermarkLayer {
   seq += 1;
+  const id = `wm-${Date.now()}-${seq}`;
   return {
-    id: `wm-${Date.now()}-${seq}`,
     text: "CONFIDENTIAL",
     font: "HelveticaBold",
     size: 48,
@@ -51,7 +51,7 @@ function newLayer(partial: Partial<WatermarkLayer> = {}): WatermarkLayer {
     tiled: false,
     tileGap: 60,
     ...partial,
-    id: `wm-${Date.now()}-${seq}`,
+    id,
   };
 }
 

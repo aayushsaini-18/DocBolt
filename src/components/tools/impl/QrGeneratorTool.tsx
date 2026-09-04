@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { downloadBlob } from "@/lib/format";
 import { toast } from "sonner";
+import { trackEvent } from "@/lib/analytics";
 
 type Mode = "url" | "text" | "email" | "phone" | "sms" | "wifi" | "vcard";
 
@@ -58,6 +59,7 @@ export function QrGeneratorTool() {
   const [mode, setMode] = useState<Mode>("url");
   const [fields, setFields] = useState<Record<string, string>>({ url: "https://docbolt.app" });
   const [size, setSize] = useState(512);
+  const clampedSize = Math.max(128, Math.min(4096, Number.isFinite(size) && size > 0 ? Math.round(size) : 512));
   const [ecc, setEcc] = useState<"L" | "M" | "Q" | "H">("M");
   const [dark, setDark] = useState("#0B0B0F");
   const [light, setLight] = useState("#FFFFFF");
@@ -78,20 +80,31 @@ export function QrGeneratorTool() {
         return;
       }
       try {
-        const [dataUrl, svg] = await Promise.all([
-          QRCode.toDataURL(payload, {
-            errorCorrectionLevel: ecc,
-            width: size,
-            margin: 2,
-            color: { dark, light },
-          }),
-          QRCode.toString(payload, {
-            type: "svg",
-            errorCorrectionLevel: ecc,
-            margin: 2,
-            color: { dark, light },
-          }),
-        ]);
+        // Render the QR at its natural module size, then scale it up with
+        // nearest-neighbour to the EXACT requested pixel dimensions.
+        const src = document.createElement("canvas");
+        await QRCode.toCanvas(src, payload, {
+          errorCorrectionLevel: ecc,
+          margin: 2,
+          scale: 8,
+          color: { dark, light },
+        });
+        const out = document.createElement("canvas");
+        const px = clampedSize;
+        out.width = px;
+        out.height = px;
+        const ctx = out.getContext("2d")!;
+        ctx.imageSmoothingEnabled = false;
+        ctx.fillStyle = light;
+        ctx.fillRect(0, 0, px, px);
+        ctx.drawImage(src, 0, 0, px, px);
+        const dataUrl = out.toDataURL("image/png");
+        const svg = await QRCode.toString(payload, {
+          type: "svg",
+          errorCorrectionLevel: ecc,
+          margin: 2,
+          color: { dark, light },
+        });
         if (cancel) return;
         setPngUrl(dataUrl);
         setSvgStr(svg);
@@ -103,7 +116,7 @@ export function QrGeneratorTool() {
     return () => {
       cancel = true;
     };
-  }, [payload, size, ecc, dark, light, isEmpty]);
+  }, [payload, clampedSize, ecc, dark, light, isEmpty]);
 
   function set(k: string, v: string) {
     setFields((f) => ({ ...f, [k]: v }));
@@ -113,10 +126,11 @@ export function QrGeneratorTool() {
     if (!pngUrl) return;
     fetch(pngUrl)
       .then((r) => r.blob())
-      .then((b) => downloadBlob(b, `docbolt-qr.png`));
+      .then((b) => (trackEvent("qr_generated", { format: "png", size: clampedSize }), downloadBlob(b, `docbolt-qr-${clampedSize}px.png`)));
   }
   function downloadSvg() {
     if (!svgStr) return;
+    trackEvent("qr_generated", { format: "svg", size: clampedSize });
     downloadBlob(new Blob([svgStr], { type: "image/svg+xml" }), `docbolt-qr.svg`);
   }
   function copyPayload() {
@@ -216,7 +230,23 @@ export function QrGeneratorTool() {
 
         <div className="mt-6 grid gap-3 sm:grid-cols-4">
           <Field label="Size (px)">
-            <Input type="number" min={128} max={2048} value={size} onChange={(e) => setSize(Math.max(128, Math.min(2048, Number(e.target.value) || 512)))} />
+            <Input
+              id="qr-size"
+              type="number"
+              min={128}
+              max={4096}
+              step={64}
+              value={size}
+              aria-label="QR code size in pixels"
+              onChange={(e) => {
+                const n = Number(e.target.value);
+                setSize(Number.isFinite(n) && n > 0 ? Math.round(n) : 512);
+              }}
+              onBlur={(e) => {
+                const n = Number(e.target.value);
+                setSize(Number.isFinite(n) && n > 0 ? Math.max(128, Math.min(4096, Math.round(n))) : 512);
+              }}
+            />
           </Field>
           <Field label="Error correction">
             <select value={ecc} onChange={(e) => setEcc(e.target.value as any)} className="h-10 w-full rounded-md border bg-background px-3 text-sm">

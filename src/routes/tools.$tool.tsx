@@ -27,6 +27,7 @@ import {
   WatermarkPdfTool,
   PageNumbersTool,
 } from "@/components/tools/impl/PdfExtraTools";
+import { MultiWatermarkPdfTool } from "@/components/tools/impl/MultiWatermarkPdfTool";
 import { LockPdfTool, UnlockPdfTool } from "@/components/tools/impl/LockUnlockPdfTools";
 
 const IMPL: Record<string, React.ComponentType> = {
@@ -53,6 +54,7 @@ const IMPL: Record<string, React.ComponentType> = {
   "reorder-pages": ReorderPagesTool,
   "watermark-pdf": WatermarkPdfTool,
   "page-numbers": PageNumbersTool,
+  "multi-watermark-pdf": MultiWatermarkPdfTool,
   "lock-pdf": LockPdfTool,
   "unlock-pdf": UnlockPdfTool,
 };

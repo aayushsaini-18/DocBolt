@@ -309,12 +309,13 @@ export async function multiWatermarkPdf(
         const gap = Math.max(0, layer.tileGap);
         const stepX = Math.max(24, textWidth + gap);
         const stepY = Math.max(24, size * 2 + gap);
+        let row = 0;
         for (let y = stepY / 2; y < height + stepY; y += stepY) {
-          let offset = 0;
+          const offset = row % 2 === 0 ? 0 : stepX / 2;
           for (let x = stepX / 2 + offset; x < width + stepX; x += stepX) {
             drawCentered(x, y);
           }
-          offset = offset === 0 ? stepX / 2 : 0;
+          row += 1;
         }
       } else {
         const margin = 36 + textWidth / 2;
