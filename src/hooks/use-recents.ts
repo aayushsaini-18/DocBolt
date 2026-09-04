@@ -2,7 +2,7 @@ import { useCallback, useEffect } from "react";
 import { useLocalStorage } from "./use-local-storage";
 
 const KEY = "docbolt:recents:v1";
-const MAX = 4;
+const MAX = 5;
 
 export function useRecents() {
   const [list, setList] = useLocalStorage<string[]>(KEY, []);

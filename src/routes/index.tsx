@@ -114,7 +114,7 @@ function Hero() {
         <div className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border bg-background/60 backdrop-blur px-3 py-1 text-xs font-medium text-muted-foreground">
             <Zap className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-            Fast · Private · No Waiting
+            Fast • Private • No Waiting
           </div>
           <h1 className="mt-6 text-3xl sm:text-6xl font-bold tracking-tight">
             The <span className="text-gradient-brand">private</span> way to work with
@@ -351,13 +351,13 @@ function ToolCarousel({
   tools: Tool[];
 }) {
   if (tools.length === 0) return null;
-  const shown = tools.slice(0, 4);
+  const shown = tools.slice(0, 5);
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
       <h2 className="text-lg font-semibold flex items-center gap-2">
         {icon} {title}
       </h2>
-      <ul className="mt-3 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ul className="mt-3 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {shown.map((t) => (
           <li
             key={t.slug}
