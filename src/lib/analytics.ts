@@ -48,3 +48,9 @@ export function trackPageView(path: string) {
     page_title: document.title,
   });
 }
+
+/** Generic GA4 event helper. Never send file names or document contents. */
+export function trackEvent(name: string, params: Record<string, string | number | boolean> = {}) {
+  if (!initialized || typeof window === "undefined" || !window.gtag) return;
+  window.gtag("event", name, params);
+}

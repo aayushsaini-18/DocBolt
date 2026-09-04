@@ -142,7 +142,13 @@ export function ResultPanel({
       {extra}
 
       <div className="mt-6 flex flex-wrap gap-2">
-        <Button onClick={() => onDownload(finalName)} className="rounded-full">
+        <Button
+          onClick={() => {
+            trackEvent("tool_download", { tool: toolSlug ?? "unknown" });
+            onDownload(finalName);
+          }}
+          className="rounded-full"
+        >
           <Download className="h-4 w-4 mr-2" /> Download
         </Button>
         {onBack && (
