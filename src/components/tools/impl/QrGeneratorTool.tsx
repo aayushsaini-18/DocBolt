@@ -58,6 +58,7 @@ export function QrGeneratorTool() {
   const [mode, setMode] = useState<Mode>("url");
   const [fields, setFields] = useState<Record<string, string>>({ url: "https://docbolt.app" });
   const [size, setSize] = useState(512);
+  const clampedSize = Math.max(128, Math.min(4096, Number.isFinite(size) && size > 0 ? Math.round(size) : 512));
   const [ecc, setEcc] = useState<"L" | "M" | "Q" | "H">("M");
   const [dark, setDark] = useState("#0B0B0F");
   const [light, setLight] = useState("#FFFFFF");
@@ -88,13 +89,14 @@ export function QrGeneratorTool() {
           color: { dark, light },
         });
         const out = document.createElement("canvas");
-        out.width = size;
-        out.height = size;
+        const px = clampedSize;
+        out.width = px;
+        out.height = px;
         const ctx = out.getContext("2d")!;
         ctx.imageSmoothingEnabled = false;
         ctx.fillStyle = light;
-        ctx.fillRect(0, 0, size, size);
-        ctx.drawImage(src, 0, 0, size, size);
+        ctx.fillRect(0, 0, px, px);
+        ctx.drawImage(src, 0, 0, px, px);
         const dataUrl = out.toDataURL("image/png");
         const svg = await QRCode.toString(payload, {
           type: "svg",
@@ -113,7 +115,7 @@ export function QrGeneratorTool() {
     return () => {
       cancel = true;
     };
-  }, [payload, size, ecc, dark, light, isEmpty]);
+  }, [payload, clampedSize, ecc, dark, light, isEmpty]);
 
   function set(k: string, v: string) {
     setFields((f) => ({ ...f, [k]: v }));
@@ -123,7 +125,7 @@ export function QrGeneratorTool() {
     if (!pngUrl) return;
     fetch(pngUrl)
       .then((r) => r.blob())
-      .then((b) => downloadBlob(b, `docbolt-qr.png`));
+      .then((b) => downloadBlob(b, `docbolt-qr-${clampedSize}px.png`));
   }
   function downloadSvg() {
     if (!svgStr) return;
@@ -226,7 +228,23 @@ export function QrGeneratorTool() {
 
         <div className="mt-6 grid gap-3 sm:grid-cols-4">
           <Field label="Size (px)">
-            <Input type="number" min={128} max={2048} value={size} onChange={(e) => setSize(Math.max(128, Math.min(2048, Number(e.target.value) || 512)))} />
+            <Input
+              id="qr-size"
+              type="number"
+              min={128}
+              max={4096}
+              step={64}
+              value={size}
+              aria-label="QR code size in pixels"
+              onChange={(e) => {
+                const n = Number(e.target.value);
+                setSize(Number.isFinite(n) && n > 0 ? Math.round(n) : 512);
+              }}
+              onBlur={(e) => {
+                const n = Number(e.target.value);
+                setSize(Number.isFinite(n) && n > 0 ? Math.max(128, Math.min(4096, Math.round(n))) : 512);
+              }}
+            />
           </Field>
           <Field label="Error correction">
             <select value={ecc} onChange={(e) => setEcc(e.target.value as any)} className="h-10 w-full rounded-md border bg-background px-3 text-sm">
