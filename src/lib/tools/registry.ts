@@ -40,8 +40,6 @@ export interface Tool {
   icon: LucideIcon;
   accent: string;
   popular?: boolean;
-  /** Lives inside the "PDF Extra Tools" folder instead of the main grids. */
-  extra?: boolean;
   status?: ToolStatus;
 }
 
@@ -307,12 +305,6 @@ export const VISIBLE_TOOLS = TOOLS.filter((t) => t.status !== "hidden");
 
 /** Total number of tools available — used for every count shown on the site. */
 export const TOOL_COUNT = VISIBLE_TOOLS.length;
-
-/** Tools shown in the main grids (extras live inside the PDF Extra Tools folder). */
-export const MAIN_TOOLS = VISIBLE_TOOLS.filter((t) => !t.extra);
-
-/** Tools inside the "PDF Extra Tools" folder. */
-export const PDF_EXTRA_TOOLS = VISIBLE_TOOLS.filter((t) => t.extra);
 
 export const CATEGORIES: { key: ToolCategory; label: string; blurb: string }[] = [
   { key: "PDF", label: "PDF Tools", blurb: "Everything you need to work with PDF documents." },
