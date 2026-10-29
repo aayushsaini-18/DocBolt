@@ -78,7 +78,9 @@ function PdfPasswordTool({
   async function go() {
     if (!file) return;
     if (!password) {
-      setError(mode === "lock" ? "Enter a password to protect the PDF." : "Enter the PDF password.");
+      setError(
+        mode === "lock" ? "Enter a password to protect the PDF." : "Enter the PDF password.",
+      );
       return;
     }
     if (mode === "lock") {

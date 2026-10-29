@@ -39,7 +39,9 @@ export function ImageCompressTool() {
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [preview, setPreview] = useState<{ blob: Blob; url: string; quality?: number } | null>(null);
+  const [preview, setPreview] = useState<{ blob: Blob; url: string; quality?: number } | null>(
+    null,
+  );
   const [srcUrl, setSrcUrl] = useState<string | null>(null);
 
   useEffect(() => {
@@ -93,7 +95,10 @@ export function ImageCompressTool() {
     setNotice(null);
   }
 
-  if (busy) return <ProgressPanel label="Compressing..." value={mode === "target" ? progress : undefined} />;
+  if (busy)
+    return (
+      <ProgressPanel label="Compressing..." value={mode === "target" ? progress : undefined} />
+    );
 
   return (
     <div className="space-y-4">
@@ -115,7 +120,11 @@ export function ImageCompressTool() {
               </p>
               <div className="rounded-xl border bg-muted/40 overflow-hidden">
                 {srcUrl && (
-                  <img src={srcUrl} alt="Original image preview" className="w-full max-h-[320px] object-contain" />
+                  <img
+                    src={srcUrl}
+                    alt="Original image preview"
+                    className="w-full max-h-[320px] object-contain"
+                  />
                 )}
               </div>
             </div>
@@ -125,9 +134,15 @@ export function ImageCompressTool() {
               </p>
               <div className="rounded-xl border bg-muted/40 overflow-hidden min-h-[120px] flex items-center justify-center">
                 {preview ? (
-                  <img src={preview.url} alt="Compressed image preview" className="w-full max-h-[320px] object-contain" />
+                  <img
+                    src={preview.url}
+                    alt="Compressed image preview"
+                    className="w-full max-h-[320px] object-contain"
+                  />
                 ) : (
-                  <span className="text-sm text-muted-foreground p-6">Configure options and click Compress</span>
+                  <span className="text-sm text-muted-foreground p-6">
+                    Configure options and click Compress
+                  </span>
                 )}
               </div>
             </div>
@@ -240,7 +255,7 @@ export function ImageCompressTool() {
                 onClick={() =>
                   downloadBlob(
                     preview.blob,
-                    `${stripExt(file.name)}-compressed.${(preview.blob.type.split("/")[1] || file.type.split("/")[1] || "jpg")}`,
+                    `${stripExt(file.name)}-compressed.${preview.blob.type.split("/")[1] || file.type.split("/")[1] || "jpg"}`,
                   )
                 }
               >

@@ -78,8 +78,7 @@ export function CompressPdfTool() {
   }
 
   if (result && file) {
-    const pct =
-      file.size > 0 ? Math.max(0, Math.round((1 - result.size / file.size) * 100)) : 0;
+    const pct = file.size > 0 ? Math.max(0, Math.round((1 - result.size / file.size) * 100)) : 0;
     return (
       <ResultPanel
         originalSize={file.size}
@@ -90,10 +89,9 @@ export function CompressPdfTool() {
         onReset={reset}
       >
         <div className="rounded-xl border bg-muted/40 px-4 py-3 text-sm">
-          Reduced by <span className="font-semibold text-emerald-600 dark:text-emerald-400">{pct}%</span>
-          {notice && (
-            <span className="block mt-1 text-primary">{notice}</span>
-          )}
+          Reduced by{" "}
+          <span className="font-semibold text-emerald-600 dark:text-emerald-400">{pct}%</span>
+          {notice && <span className="block mt-1 text-primary">{notice}</span>}
         </div>
       </ResultPanel>
     );
@@ -115,9 +113,7 @@ export function CompressPdfTool() {
         <div className="rounded-2xl border bg-card p-6 space-y-6">
           <div className="flex items-center justify-between">
             <p className="font-medium truncate mr-2">{file.name}</p>
-            <span className="text-sm text-muted-foreground shrink-0">
-              {formatBytes(file.size)}
-            </span>
+            <span className="text-sm text-muted-foreground shrink-0">{formatBytes(file.size)}</span>
           </div>
 
           <div>

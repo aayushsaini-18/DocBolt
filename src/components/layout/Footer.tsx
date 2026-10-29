@@ -11,8 +11,8 @@ export function Footer() {
           <div className="md:col-span-2">
             <Logo />
             <p className="mt-4 text-sm text-muted-foreground max-w-xs">
-              Everything Your Documents Need. Fast, private PDF, image, QR and OCR tools
-              that run entirely in your browser. No signup, no uploads, no tracking.
+              Everything Your Documents Need. Fast, private PDF, image, QR and OCR tools that run
+              entirely in your browser. No signup, no uploads, no tracking.
             </p>
             <p className="mt-4 text-xs text-muted-foreground">
               Need help?{" "}
@@ -24,11 +24,31 @@ export function Footer() {
               </a>
             </p>
             <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">
-              <li><Link to="/tools" className="hover:text-foreground">All Tools</Link></li>
-              <li><Link to="/contact" className="hover:text-foreground">Contact</Link></li>
-              <li><Link to="/privacy" className="hover:text-foreground">Privacy Policy</Link></li>
-              <li><Link to="/terms" className="hover:text-foreground">Terms of Service</Link></li>
-              <li><Link to="/" hash="request" className="hover:text-foreground">Feature Request</Link></li>
+              <li>
+                <Link to="/tools" className="hover:text-foreground">
+                  All Tools
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-foreground">
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy" className="hover:text-foreground">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className="hover:text-foreground">
+                  Terms of Service
+                </Link>
+              </li>
+              <li>
+                <Link to="/" hash="request" className="hover:text-foreground">
+                  Feature Request
+                </Link>
+              </li>
             </ul>
           </div>
           {CATEGORIES.map((cat) => (

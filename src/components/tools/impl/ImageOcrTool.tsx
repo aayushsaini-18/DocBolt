@@ -15,27 +15,51 @@ export function ImageOcrTool() {
   const [error, setError] = useState<string | null>(null);
   const [text, setText] = useState<string | null>(null);
 
-  function reset() { setFile(null); setText(null); setError(null); setProgress(0); }
+  function reset() {
+    setFile(null);
+    setText(null);
+    setError(null);
+    setProgress(0);
+  }
 
   async function run(f: File) {
-    setFile(f); setBusy(true); setError(null); setProgress(0);
-    try { setText(await ocrImage(f, setProgress)); }
-    catch (e: any) { setError(e?.message || "OCR failed."); }
-    finally { setBusy(false); }
+    setFile(f);
+    setBusy(true);
+    setError(null);
+    setProgress(0);
+    try {
+      setText(await ocrImage(f, setProgress));
+    } catch (e: any) {
+      setError(e?.message || "OCR failed.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   if (text !== null && file) {
     const blob = new Blob([text], { type: "text/plain" });
     const name = `${stripExt(file.name)}.txt`;
     return (
-      <ResultPanel originalSize={file.size} outputSize={blob.size} filename={name}
-        onDownload={(name) => downloadBlob(blob, name)} onReset={reset}
+      <ResultPanel
+        originalSize={file.size}
+        outputSize={blob.size}
+        filename={name}
+        onDownload={(name) => downloadBlob(blob, name)}
+        onReset={reset}
         extra={
-          <Button variant="ghost" size="sm" className="mt-3" onClick={() => navigator.clipboard.writeText(text)}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="mt-3"
+            onClick={() => navigator.clipboard.writeText(text)}
+          >
             <Copy className="h-4 w-4 mr-1.5" /> Copy text
           </Button>
-        }>
-        <pre className="whitespace-pre-wrap text-sm rounded-xl border bg-muted/40 p-4 max-h-96 overflow-auto">{text || "(no text found)"}</pre>
+        }
+      >
+        <pre className="whitespace-pre-wrap text-sm rounded-xl border bg-muted/40 p-4 max-h-96 overflow-auto">
+          {text || "(no text found)"}
+        </pre>
       </ResultPanel>
     );
   }
@@ -44,8 +68,13 @@ export function ImageOcrTool() {
   return (
     <div className="space-y-4">
       {error && <ErrorPanel message={error} onRetry={() => file && run(file)} />}
-      <FileDropzone accept="image/*" multiple={false} onFiles={(f) => run(f[0])}
-        label="Drop an image with text" hint="Powered by Tesseract, running in your browser." />
+      <FileDropzone
+        accept="image/*"
+        multiple={false}
+        onFiles={(f) => run(f[0])}
+        label="Drop an image with text"
+        hint="Powered by Tesseract, running in your browser."
+      />
     </div>
   );
 }

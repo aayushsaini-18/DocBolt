@@ -59,7 +59,10 @@ export function QrGeneratorTool() {
   const [mode, setMode] = useState<Mode>("url");
   const [fields, setFields] = useState<Record<string, string>>({ url: "https://docbolt.app" });
   const [size, setSize] = useState(512);
-  const clampedSize = Math.max(128, Math.min(4096, Number.isFinite(size) && size > 0 ? Math.round(size) : 512));
+  const clampedSize = Math.max(
+    128,
+    Math.min(4096, Number.isFinite(size) && size > 0 ? Math.round(size) : 512),
+  );
   const [ecc, setEcc] = useState<"L" | "M" | "Q" | "H">("M");
   const [dark, setDark] = useState("#0B0B0F");
   const [light, setLight] = useState("#FFFFFF");
@@ -126,7 +129,12 @@ export function QrGeneratorTool() {
     if (!pngUrl) return;
     fetch(pngUrl)
       .then((r) => r.blob())
-      .then((b) => (trackEvent("qr_generated", { format: "png", size: clampedSize }), downloadBlob(b, `docbolt-qr-${clampedSize}px.png`)));
+      .then(
+        (b) => (
+          trackEvent("qr_generated", { format: "png", size: clampedSize }),
+          downloadBlob(b, `docbolt-qr-${clampedSize}px.png`)
+        ),
+      );
   }
   function downloadSvg() {
     if (!svgStr) return;
@@ -175,24 +183,50 @@ export function QrGeneratorTool() {
           </TabsContent>
           <TabsContent value="email" className="mt-5 space-y-3">
             <Field label="Recipient email">
-              <Input type="email" placeholder="hello@example.com" value={fields.email || ""} onChange={(e) => set("email", e.target.value)} />
+              <Input
+                type="email"
+                placeholder="hello@example.com"
+                value={fields.email || ""}
+                onChange={(e) => set("email", e.target.value)}
+              />
             </Field>
             <div className="grid gap-3 sm:grid-cols-2">
-              <Field label="Subject (optional)"><Input value={fields.subject || ""} onChange={(e) => set("subject", e.target.value)} /></Field>
-              <Field label="Body (optional)"><Input value={fields.body || ""} onChange={(e) => set("body", e.target.value)} /></Field>
+              <Field label="Subject (optional)">
+                <Input
+                  value={fields.subject || ""}
+                  onChange={(e) => set("subject", e.target.value)}
+                />
+              </Field>
+              <Field label="Body (optional)">
+                <Input value={fields.body || ""} onChange={(e) => set("body", e.target.value)} />
+              </Field>
             </div>
           </TabsContent>
           <TabsContent value="phone" className="mt-5 space-y-3">
             <Field label="Phone number">
-              <Input type="tel" placeholder="+1 555 123 4567" value={fields.phone || ""} onChange={(e) => set("phone", e.target.value)} />
+              <Input
+                type="tel"
+                placeholder="+1 555 123 4567"
+                value={fields.phone || ""}
+                onChange={(e) => set("phone", e.target.value)}
+              />
             </Field>
           </TabsContent>
           <TabsContent value="sms" className="mt-5 space-y-3">
             <Field label="Phone number">
-              <Input type="tel" placeholder="+1 555 123 4567" value={fields.phone || ""} onChange={(e) => set("phone", e.target.value)} />
+              <Input
+                type="tel"
+                placeholder="+1 555 123 4567"
+                value={fields.phone || ""}
+                onChange={(e) => set("phone", e.target.value)}
+              />
             </Field>
             <Field label="Message (optional)">
-              <Textarea rows={3} value={fields.message || ""} onChange={(e) => set("message", e.target.value)} />
+              <Textarea
+                rows={3}
+                value={fields.message || ""}
+                onChange={(e) => set("message", e.target.value)}
+              />
             </Field>
           </TabsContent>
           <TabsContent value="wifi" className="mt-5 space-y-3">
@@ -201,7 +235,10 @@ export function QrGeneratorTool() {
             </Field>
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Password">
-                <Input value={fields.password || ""} onChange={(e) => set("password", e.target.value)} />
+                <Input
+                  value={fields.password || ""}
+                  onChange={(e) => set("password", e.target.value)}
+                />
               </Field>
               <Field label="Encryption">
                 <select
@@ -218,12 +255,30 @@ export function QrGeneratorTool() {
           </TabsContent>
           <TabsContent value="vcard" className="mt-5 space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
-              <Field label="Full name"><Input value={fields.fullName || ""} onChange={(e) => set("fullName", e.target.value)} /></Field>
-              <Field label="Organization"><Input value={fields.org || ""} onChange={(e) => set("org", e.target.value)} /></Field>
-              <Field label="Title"><Input value={fields.title || ""} onChange={(e) => set("title", e.target.value)} /></Field>
-              <Field label="Phone"><Input value={fields.phone || ""} onChange={(e) => set("phone", e.target.value)} /></Field>
-              <Field label="Email"><Input value={fields.email || ""} onChange={(e) => set("email", e.target.value)} /></Field>
-              <Field label="Website"><Input value={fields.website || ""} onChange={(e) => set("website", e.target.value)} /></Field>
+              <Field label="Full name">
+                <Input
+                  value={fields.fullName || ""}
+                  onChange={(e) => set("fullName", e.target.value)}
+                />
+              </Field>
+              <Field label="Organization">
+                <Input value={fields.org || ""} onChange={(e) => set("org", e.target.value)} />
+              </Field>
+              <Field label="Title">
+                <Input value={fields.title || ""} onChange={(e) => set("title", e.target.value)} />
+              </Field>
+              <Field label="Phone">
+                <Input value={fields.phone || ""} onChange={(e) => set("phone", e.target.value)} />
+              </Field>
+              <Field label="Email">
+                <Input value={fields.email || ""} onChange={(e) => set("email", e.target.value)} />
+              </Field>
+              <Field label="Website">
+                <Input
+                  value={fields.website || ""}
+                  onChange={(e) => set("website", e.target.value)}
+                />
+              </Field>
             </div>
           </TabsContent>
         </Tabs>
@@ -244,12 +299,18 @@ export function QrGeneratorTool() {
               }}
               onBlur={(e) => {
                 const n = Number(e.target.value);
-                setSize(Number.isFinite(n) && n > 0 ? Math.max(128, Math.min(4096, Math.round(n))) : 512);
+                setSize(
+                  Number.isFinite(n) && n > 0 ? Math.max(128, Math.min(4096, Math.round(n))) : 512,
+                );
               }}
             />
           </Field>
           <Field label="Error correction">
-            <select value={ecc} onChange={(e) => setEcc(e.target.value as any)} className="h-10 w-full rounded-md border bg-background px-3 text-sm">
+            <select
+              value={ecc}
+              onChange={(e) => setEcc(e.target.value as any)}
+              className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+            >
               <option value="L">Low</option>
               <option value="M">Medium</option>
               <option value="Q">Quartile</option>
@@ -257,17 +318,30 @@ export function QrGeneratorTool() {
             </select>
           </Field>
           <Field label="Foreground">
-            <Input type="color" value={dark} onChange={(e) => setDark(e.target.value)} className="h-10 p-1" />
+            <Input
+              type="color"
+              value={dark}
+              onChange={(e) => setDark(e.target.value)}
+              className="h-10 p-1"
+            />
           </Field>
           <Field label="Background">
-            <Input type="color" value={light} onChange={(e) => setLight(e.target.value)} className="h-10 p-1" />
+            <Input
+              type="color"
+              value={light}
+              onChange={(e) => setLight(e.target.value)}
+              className="h-10 p-1"
+            />
           </Field>
         </div>
       </div>
 
       <div className="rounded-2xl border bg-card p-5 sm:p-6">
         <p className="text-sm font-semibold">Live preview</p>
-        <div className="mt-3 grid place-items-center rounded-xl border bg-[--bg,white] p-4 min-h-64" style={{ ["--bg" as any]: light }}>
+        <div
+          className="mt-3 grid place-items-center rounded-xl border bg-[--bg,white] p-4 min-h-64"
+          style={{ ["--bg" as any]: light }}
+        >
           {isEmpty ? (
             <p className="text-sm text-muted-foreground text-center px-4">
               Fill in the fields on the left to generate your QR code.
@@ -283,7 +357,12 @@ export function QrGeneratorTool() {
           <Button className="rounded-full" onClick={downloadPng} disabled={!pngUrl}>
             <Download className="h-4 w-4 mr-1.5" /> PNG
           </Button>
-          <Button variant="outline" className="rounded-full" onClick={downloadSvg} disabled={!svgStr}>
+          <Button
+            variant="outline"
+            className="rounded-full"
+            onClick={downloadSvg}
+            disabled={!svgStr}
+          >
             <Download className="h-4 w-4 mr-1.5" /> SVG
           </Button>
           <Button variant="ghost" className="rounded-full" onClick={copyPayload} disabled={isEmpty}>

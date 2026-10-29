@@ -50,8 +50,7 @@ export function MergePdfTool() {
   }
 
   if (result) {
-    const suggested =
-      files[0] ? suggestFilename(files[0].name, "Merged", "pdf") : "Merged.pdf";
+    const suggested = files[0] ? suggestFilename(files[0].name, "Merged", "pdf") : "Merged.pdf";
     return (
       <ResultPanel
         originalSize={total}
@@ -71,7 +70,9 @@ export function MergePdfTool() {
       {error && <ErrorPanel message={error} onRetry={() => setError(null)} />}
       <FileDropzone
         accept="application/pdf"
-        onFiles={(f) => setFiles((prev) => [...prev, ...f.filter((x) => x.type === "application/pdf")])}
+        onFiles={(f) =>
+          setFiles((prev) => [...prev, ...f.filter((x) => x.type === "application/pdf")])
+        }
         label="Drop PDF files or click to browse"
         hint="Add two or more PDFs. Drag to reorder."
       />

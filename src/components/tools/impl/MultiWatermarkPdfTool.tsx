@@ -247,7 +247,12 @@ export function MultiWatermarkPdfTool() {
                 size="sm"
                 variant="outline"
                 className="rounded-full"
-                onClick={() => setLayers((l) => [...l, newLayer({ text: "DRAFT", rotation: 0, position: "bottom-right", size: 24 })])}
+                onClick={() =>
+                  setLayers((l) => [
+                    ...l,
+                    newLayer({ text: "DRAFT", rotation: 0, position: "bottom-right", size: 24 }),
+                  ])
+                }
               >
                 <Plus className="h-4 w-4 mr-1.5" aria-hidden="true" /> Add watermark
               </Button>
@@ -348,9 +353,7 @@ export function MultiWatermarkPdfTool() {
                       min={0}
                       max={359}
                       value={l.rotation}
-                      onChange={(e) =>
-                        update(l.id, { rotation: Number(e.target.value) || 0 })
-                      }
+                      onChange={(e) => update(l.id, { rotation: Number(e.target.value) || 0 })}
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -363,7 +366,10 @@ export function MultiWatermarkPdfTool() {
                       value={Math.round(l.opacity * 100)}
                       onChange={(e) =>
                         update(l.id, {
-                          opacity: Math.min(1, Math.max(0.02, (Number(e.target.value) || 20) / 100)),
+                          opacity: Math.min(
+                            1,
+                            Math.max(0.02, (Number(e.target.value) || 20) / 100),
+                          ),
                         })
                       }
                     />

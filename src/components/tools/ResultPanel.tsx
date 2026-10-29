@@ -130,7 +130,12 @@ export function ResultPanel({
             >
               <div className="p-6 text-center text-sm text-muted-foreground">
                 Your browser can&apos;t show an inline PDF preview.{" "}
-                <a href={previewUrl} target="_blank" rel="noreferrer" className="text-primary underline">
+                <a
+                  href={previewUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-primary underline"
+                >
                   Open the result in a new tab
                 </a>
               </div>
@@ -171,7 +176,11 @@ function Stat({ label, value, positive }: { label: string; value: string; positi
   return (
     <div className="rounded-xl border bg-muted/40 px-4 py-3">
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className={"mt-0.5 font-semibold " + (positive ? "text-emerald-600 dark:text-emerald-400" : "")}>
+      <p
+        className={
+          "mt-0.5 font-semibold " + (positive ? "text-emerald-600 dark:text-emerald-400" : "")
+        }
+      >
         {value}
       </p>
     </div>

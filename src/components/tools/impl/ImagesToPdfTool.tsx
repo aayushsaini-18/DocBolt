@@ -14,11 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  imagesToPdf,
-  type PageSize,
-  type FitMode,
-} from "@/lib/tools/lib/images-to-pdf";
+import { imagesToPdf, type PageSize, type FitMode } from "@/lib/tools/lib/images-to-pdf";
 import { downloadBlob, suggestFilename } from "@/lib/format";
 
 type Rot = 0 | 90 | 180 | 270;
@@ -29,7 +25,7 @@ interface Item {
 }
 
 function nextRot(r: Rot, dir: 1 | -1): Rot {
-  return (((r + dir * 90) % 360 + 360) % 360) as Rot;
+  return ((((r + dir * 90) % 360) + 360) % 360) as Rot;
 }
 
 export function ImagesToPdfTool() {

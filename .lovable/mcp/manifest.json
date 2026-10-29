@@ -28,12 +28,7 @@
             "category": {
               "description": "Optional category filter.",
               "type": "string",
-              "enum": [
-                "PDF",
-                "Image",
-                "Convert",
-                "OCR"
-              ]
+              "enum": ["PDF", "Image", "Convert", "OCR"]
             }
           }
         },
@@ -57,9 +52,7 @@
               "description": "Tool slug, e.g. 'merge-pdf'. Use list_tools to discover slugs."
             }
           },
-          "required": [
-            "slug"
-          ]
+          "required": ["slug"]
         },
         "outputSchema": null
       }

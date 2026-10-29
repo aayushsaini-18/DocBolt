@@ -106,9 +106,7 @@ function PdfSingleFileTool({
               Change file
             </Button>
           </div>
-          {pageCount !== null && (
-            <p className="text-xs text-muted-foreground">{pageCount} pages</p>
-          )}
+          {pageCount !== null && <p className="text-xs text-muted-foreground">{pageCount} pages</p>}
           {controls(pageCount)}
           <Button className="w-full rounded-full" onClick={go}>
             Apply
@@ -195,7 +193,11 @@ export function ReorderPagesTool() {
             id="reorder-order"
             value={order}
             onChange={(e) => setOrder(e.target.value)}
-            placeholder={count ? `e.g. ${Array.from({ length: Math.min(count, 4) }, (_, i) => count - i).join(", ")}` : "e.g. 3, 1, 2"}
+            placeholder={
+              count
+                ? `e.g. ${Array.from({ length: Math.min(count, 4) }, (_, i) => count - i).join(", ")}`
+                : "e.g. 3, 1, 2"
+            }
           />
           <p className="text-xs text-muted-foreground">
             List page numbers in the order you want them. Ranges like 4-6 work too.
