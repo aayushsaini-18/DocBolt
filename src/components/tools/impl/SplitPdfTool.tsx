@@ -102,20 +102,28 @@ export function SplitPdfTool() {
         <div className="rounded-2xl border bg-card p-6 space-y-5">
           <div>
             <p className="font-medium">{file.name}</p>
-            <p className="text-sm text-muted-foreground">{pages ? `${pages} pages` : "Reading..."}</p>
+            <p className="text-sm text-muted-foreground">
+              {pages ? `${pages} pages` : "Reading..."}
+            </p>
           </div>
           <RadioGroup value={mode} onValueChange={(v) => setMode(v as any)} className="space-y-2">
             <div className="flex items-start gap-3 rounded-xl border p-4">
               <RadioGroupItem value="each" id="each" className="mt-1" />
               <div>
-                <Label htmlFor="each" className="font-medium">Extract every page</Label>
-                <p className="text-sm text-muted-foreground">One PDF per page, packaged as a .zip.</p>
+                <Label htmlFor="each" className="font-medium">
+                  Extract every page
+                </Label>
+                <p className="text-sm text-muted-foreground">
+                  One PDF per page, packaged as a .zip.
+                </p>
               </div>
             </div>
             <div className="flex items-start gap-3 rounded-xl border p-4">
               <RadioGroupItem value="range" id="range" className="mt-1" />
               <div className="flex-1">
-                <Label htmlFor="range" className="font-medium">Custom range</Label>
+                <Label htmlFor="range" className="font-medium">
+                  Custom range
+                </Label>
                 <p className="text-sm text-muted-foreground">Example: 1-3, 5, 7-9</p>
                 <Input
                   className="mt-2"
@@ -128,7 +136,9 @@ export function SplitPdfTool() {
             </div>
           </RadioGroup>
           <div className="flex justify-end">
-            <Button onClick={run} className="rounded-full" disabled={!pages}>Split PDF</Button>
+            <Button onClick={run} className="rounded-full" disabled={!pages}>
+              Split PDF
+            </Button>
           </div>
         </div>
       )}

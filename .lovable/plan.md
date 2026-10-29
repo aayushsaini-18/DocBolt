@@ -19,6 +19,7 @@ This is a large scope. I'll keep the existing dark UI, animations, and layout in
 ## 3. Homepage redesign (`src/routes/index.tsx`)
 
 Keep hero styling. Replace the giant grid with:
+
 - Hero: logo, tagline, prominent search bar (filters route to `/tools`), "Upload a file" button that opens a file picker and routes to the right tool by MIME.
 - "Popular tools" — curated 8 (Merge/Split/Compress PDF, Image Compressor, Image→PDF, PDF→Word, Resize, Crop).
 - "Favorites" — only when user has any.
@@ -38,11 +39,13 @@ Keep hero styling. Replace the giant grid with:
 ## 6. SEO routes per tool
 
 Add thin file routes that redirect to `/tools/$tool` with proper `head()`:
+
 - `src/routes/merge-pdf.tsx`, `split-pdf.tsx`, `compress-pdf.tsx`, `image-compressor.tsx`, `image-to-pdf.tsx`, `pdf-to-word.tsx`, `resize-image.tsx`, `crop-image.tsx`, `rotate-pdf.tsx`, `rotate-image.tsx`, `image-converter.tsx`, `remove-background.tsx`, `image-ocr.tsx`, `pdf-ocr.tsx`, `word-to-pdf.tsx`. Each renders the tool inline (import the impl) rather than redirecting so URLs are canonical and indexable, with unique title/description/og.
 
 ## 7. Image → PDF fixes
 
 `src/components/tools/impl/ImagesToPdfTool.tsx` + `src/lib/tools/lib/images-to-pdf.ts`:
+
 - Confirm EXIF via `createImageBitmap(file, { imageOrientation: "from-image" })` (already there) and stop applying auto page-orientation swaps that override the user (currently forces landscape when `imgW > imgH`) — instead respect the selected page size in portrait and center-fit.
 - Replace `<object>` preview with a PDF.js canvas renderer (`src/components/tools/PdfPreview.tsx`) so preview matches the downloaded blob and works on mobile.
 - Keep reorder/delete/rotate/zoom/margins/fit controls; polish mobile layout (stack controls, larger tap targets).
@@ -50,6 +53,7 @@ Add thin file routes that redirect to `/tools/$tool` with proper `head()`:
 ## 8. Image Cropper rebuild
 
 `src/components/tools/impl/CropImageTool.tsx`:
+
 - Switch to `react-easy-crop` (small, MIT). Adds drag/pinch zoom, wheel zoom, aspect presets (Free, Original, 1:1, 4:3, 3:4, 16:9, 9:16, A4), rotation, flip H/V, live preview.
 - Output via existing canvas pipeline at native resolution to preserve quality.
 
@@ -67,6 +71,7 @@ Add thin file routes that redirect to `/tools/$tool` with proper `head()`:
 ## 11. Footer + branding
 
 `src/components/layout/Footer.tsx`:
+
 - Bottom line: `© 2026 Doclify AI. All rights reserved.` + `Designed & Developed by Aayush Saini` + clickable `mailto:aayushsaini0153@gmail.com`.
 
 ## 12. Performance + mobile

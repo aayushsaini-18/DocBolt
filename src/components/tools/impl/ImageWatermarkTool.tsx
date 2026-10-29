@@ -451,7 +451,11 @@ export function ImageWatermarkTool() {
               <>
                 <div>
                   <Label className="mb-2 block">Position</Label>
-                  <div role="group" aria-label="Watermark position" className="flex flex-wrap gap-2">
+                  <div
+                    role="group"
+                    aria-label="Watermark position"
+                    className="flex flex-wrap gap-2"
+                  >
                     {POSITIONS.map((p) => (
                       <button
                         key={p.key}

@@ -88,7 +88,9 @@ export function QrScannerTool() {
               />
             )}
             <div className="min-w-0">
-              <p className="text-xs uppercase tracking-wider text-muted-foreground">Decoded content</p>
+              <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                Decoded content
+              </p>
               <pre className="mt-2 whitespace-pre-wrap break-words text-sm rounded-xl border bg-muted/40 p-3 max-h-64 overflow-auto">
                 {result}
               </pre>

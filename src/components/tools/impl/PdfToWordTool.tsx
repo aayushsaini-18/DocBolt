@@ -13,29 +13,51 @@ export function PdfToWordTool() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Blob | null>(null);
 
-  function reset() { setFile(null); setResult(null); setError(null); setProgress(0); }
+  function reset() {
+    setFile(null);
+    setResult(null);
+    setError(null);
+    setProgress(0);
+  }
 
   async function run(f: File) {
-    setFile(f); setBusy(true); setError(null); setProgress(0);
-    try { setResult(await pdfToDocx(f, setProgress)); }
-    catch (e: any) { setError(e?.message || "Failed to convert PDF."); }
-    finally { setBusy(false); }
+    setFile(f);
+    setBusy(true);
+    setError(null);
+    setProgress(0);
+    try {
+      setResult(await pdfToDocx(f, setProgress));
+    } catch (e: any) {
+      setError(e?.message || "Failed to convert PDF.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   if (result && file) {
     const name = `${stripExt(file.name)}.docx`;
-    return <ResultPanel originalSize={file.size} outputSize={result.size} filename={name}
-      onDownload={(name) => downloadBlob(result, name)} onReset={reset} />;
+    return (
+      <ResultPanel
+        originalSize={file.size}
+        outputSize={result.size}
+        filename={name}
+        onDownload={(name) => downloadBlob(result, name)}
+        onReset={reset}
+      />
+    );
   }
   if (busy) return <ProgressPanel label="Extracting text..." value={progress} />;
 
   return (
     <div className="space-y-4">
       {error && <ErrorPanel message={error} onRetry={() => file && run(file)} />}
-      <FileDropzone accept="application/pdf" multiple={false}
+      <FileDropzone
+        accept="application/pdf"
+        multiple={false}
         onFiles={(f) => run(f[0])}
         label="Drop a PDF file"
-        hint="We'll extract selectable text into an editable Word document." />
+        hint="We'll extract selectable text into an editable Word document."
+      />
     </div>
   );
 }

@@ -41,7 +41,8 @@ export function RequestToolSection() {
         data: {
           text: `[${kind}] ${t}`,
           email: email.trim() || undefined,
-          userAgent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 500) : undefined,
+          userAgent:
+            typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 500) : undefined,
         },
       });
       setSaved((prev) => [{ text: t, at: Date.now() }, ...prev].slice(0, 20));
@@ -66,16 +67,14 @@ export function RequestToolSection() {
   )}&body=${encodeURIComponent(text || "I'd love to see a tool for: ")}`;
 
   return (
-    <section
-      id="request"
-      className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16"
-    >
+    <section id="request" className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16">
       <div className="rounded-3xl border bg-card p-8 sm:p-10 shadow-soft">
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
           Feature requests, bugs & suggestions
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Tell us what you need, what broke, or how we can improve. Popular requests get built first.
+          Tell us what you need, what broke, or how we can improve. Popular requests get built
+          first.
         </p>
 
         <div role="group" aria-label="Request type" className="mt-5 flex flex-wrap gap-2">
@@ -131,7 +130,10 @@ export function RequestToolSection() {
         </form>
         <p className="mt-2 text-xs text-muted-foreground">
           Or email us directly at{" "}
-          <a href={mailto} className="text-foreground hover:text-primary underline underline-offset-2">
+          <a
+            href={mailto}
+            className="text-foreground hover:text-primary underline underline-offset-2"
+          >
             support.docbolt@gmail.com
           </a>
           . We usually respond within 24 hours.
@@ -156,11 +158,7 @@ export function RequestToolSection() {
           </div>
         )}
 
-        {error && !busy && (
-          <div className="mt-4 text-sm text-destructive">
-            {error}
-          </div>
-        )}
+        {error && !busy && <div className="mt-4 text-sm text-destructive">{error}</div>}
 
         {saved.length > 0 && (
           <div className="mt-6">

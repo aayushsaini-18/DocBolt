@@ -63,7 +63,10 @@ export function ToolShell({ tool, children }: Props) {
             { icon: Lock, label: "Files never leave your device" },
             { icon: Zap, label: "Fast — no queue, no waiting" },
           ].map((f) => (
-            <div key={f.label} className="flex items-center gap-3 rounded-xl border bg-card/60 px-4 py-3">
+            <div
+              key={f.label}
+              className="flex items-center gap-3 rounded-xl border bg-card/60 px-4 py-3"
+            >
               <f.icon className="h-4 w-4 text-primary" />
               <span className="text-sm">{f.label}</span>
             </div>
