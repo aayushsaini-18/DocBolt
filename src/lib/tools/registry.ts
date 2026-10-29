@@ -136,7 +136,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: RotateCw,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "image-resize",
@@ -233,7 +232,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: FileOutput,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "delete-pages",
@@ -243,7 +241,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: Trash2,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "reorder-pages",
@@ -253,7 +250,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: ArrowDownUp,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "watermark-pdf",
@@ -263,7 +259,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: Stamp,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "multi-watermark-pdf",
@@ -274,7 +269,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: Layers,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "page-numbers",
@@ -284,7 +278,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: Hash,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "lock-pdf",
@@ -295,7 +288,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: Lock,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "unlock-pdf",
@@ -306,7 +298,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: Unlock,
     accent: "bg-gradient-brand",
-    extra: true,
   },
 ];
 
