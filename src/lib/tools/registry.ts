@@ -40,8 +40,6 @@ export interface Tool {
   icon: LucideIcon;
   accent: string;
   popular?: boolean;
-  /** Lives inside the "PDF Extra Tools" folder instead of the main grids. */
-  extra?: boolean;
   status?: ToolStatus;
 }
 
@@ -136,7 +134,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: RotateCw,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "image-resize",
@@ -233,7 +230,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: FileOutput,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "delete-pages",
@@ -243,7 +239,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: Trash2,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "reorder-pages",
@@ -253,7 +248,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: ArrowDownUp,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "watermark-pdf",
@@ -263,7 +257,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: Stamp,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "multi-watermark-pdf",
@@ -274,7 +267,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: Layers,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "page-numbers",
@@ -284,7 +276,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: Hash,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "lock-pdf",
@@ -295,7 +286,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: Lock,
     accent: "bg-gradient-brand",
-    extra: true,
   },
   {
     slug: "unlock-pdf",
@@ -306,7 +296,6 @@ export const TOOLS: Tool[] = [
     category: "PDF",
     icon: Unlock,
     accent: "bg-gradient-brand",
-    extra: true,
   },
 ];
 
@@ -316,12 +305,6 @@ export const VISIBLE_TOOLS = TOOLS.filter((t) => t.status !== "hidden");
 
 /** Total number of tools available — used for every count shown on the site. */
 export const TOOL_COUNT = VISIBLE_TOOLS.length;
-
-/** Tools shown in the main grids (extras live inside the PDF Extra Tools folder). */
-export const MAIN_TOOLS = VISIBLE_TOOLS.filter((t) => !t.extra);
-
-/** Tools inside the "PDF Extra Tools" folder. */
-export const PDF_EXTRA_TOOLS = VISIBLE_TOOLS.filter((t) => t.extra);
 
 export const CATEGORIES: { key: ToolCategory; label: string; blurb: string }[] = [
   { key: "PDF", label: "PDF Tools", blurb: "Everything you need to work with PDF documents." },

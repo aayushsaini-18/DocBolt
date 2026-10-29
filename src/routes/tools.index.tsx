@@ -4,13 +4,11 @@ import { Search, Star } from "lucide-react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Input } from "@/components/ui/input";
 import {
-  MAIN_TOOLS,
   VISIBLE_TOOLS,
   CATEGORIES,
   TOOL_COUNT,
   type ToolCategory,
 } from "@/lib/tools/registry";
-import { PdfExtraFolderCard } from "@/components/tools/PdfExtraFolderCard";
 import { cn } from "@/lib/utils";
 import { ToolCard } from "@/components/tools/ToolCard";
 import { useFavorites } from "@/hooks/use-favorites";
@@ -49,10 +47,8 @@ function AllTools() {
     const s = q.trim().toLowerCase();
     const base =
       cat === "Favorites"
-        ? MAIN_TOOLS.filter((t) => favorites.includes(t.slug))
-        : cat === "PDF"
-          ? VISIBLE_TOOLS.filter((t) => t.category === "PDF")
-          : MAIN_TOOLS.filter((t) => cat === "All" || t.category === cat);
+        ? VISIBLE_TOOLS.filter((t) => favorites.includes(t.slug))
+        : VISIBLE_TOOLS.filter((t) => cat === "All" || t.category === cat);
     return base.filter(
       (t) =>
         !s ||
@@ -62,7 +58,6 @@ function AllTools() {
     );
   }, [q, cat, favorites]);
 
-  const showFolder = !q.trim() && cat === "All";
 
   const chips: Filter[] = ["All", ...CATEGORIES.map((c) => c.key), "Favorites"];
 
@@ -112,7 +107,6 @@ function AllTools() {
             {filtered.map((t) => (
               <ToolCard key={t.slug} tool={t} />
             ))}
-            {showFolder && <PdfExtraFolderCard />}
           </div>
 
           {filtered.length === 0 && (
