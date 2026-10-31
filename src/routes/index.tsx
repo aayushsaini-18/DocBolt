@@ -16,6 +16,7 @@ import {
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
 import {
   Accordion,
   AccordionContent,
@@ -69,13 +70,27 @@ function HomePage() {
   return (
     <SiteLayout>
       <Hero />
-      <TrustStrip />
-      <FavoritesRow />
-      <RecentsRow />
-      <PopularTools />
-      <RequestToolSection />
-      <Features />
-      <FAQ />
+      <Reveal>
+        <TrustStrip />
+      </Reveal>
+      <Reveal>
+        <FavoritesRow />
+      </Reveal>
+      <Reveal>
+        <RecentsRow />
+      </Reveal>
+      <Reveal>
+        <PopularTools />
+      </Reveal>
+      <Reveal>
+        <RequestToolSection />
+      </Reveal>
+      <Reveal>
+        <Features />
+      </Reveal>
+      <Reveal>
+        <FAQ />
+      </Reveal>
     </SiteLayout>
   );
 }
