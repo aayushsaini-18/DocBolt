@@ -11,14 +11,19 @@ export function ToolCard({ tool, compact = false }: { tool: Tool; compact?: bool
       to="/tools/$tool"
       params={{ tool: tool.slug }}
       className={cn(
-        "group relative rounded-2xl border bg-card shadow-soft hover:shadow-glow transition-all hover:-translate-y-0.5",
+        // `block` is required: the card is an <a>, and inside the homepage
+        // carousels it is not a direct flex/grid child (which would auto-blockify it).
+        "group relative block rounded-2xl border bg-card shadow-soft",
+        "transition-[transform,box-shadow,border-color] duration-200 ease-out",
+        "hov:-translate-y-0.5 hov:border-primary/40 hov:shadow-glow",
         compact ? "p-4" : "p-5",
       )}
     >
       <div className="flex items-start justify-between gap-2">
         <div
           className={cn(
-            "grid place-items-center rounded-xl text-white",
+            "grid place-items-center rounded-xl text-white transition-transform duration-200 ease-out",
+            "hov:group-hover:scale-105",
             tool.accent,
             compact ? "h-9 w-9" : "h-11 w-11",
           )}

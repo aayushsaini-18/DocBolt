@@ -4,6 +4,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Hover effects that only apply on devices with a real pointer, so tapping a
+   card or button on touch devices never leaves a sticky hover state. */
+@custom-variant hov {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+
 /*
  * Design system definition.
  *
