@@ -15,7 +15,9 @@ export function ToolCard({ tool, compact = false }: { tool: Tool; compact?: bool
         // carousels it is not a direct flex/grid child (which would auto-blockify it).
         "group relative block rounded-2xl border bg-card shadow-soft",
         "transition-[transform,box-shadow,border-color] duration-200 ease-out",
-        "hov:-translate-y-0.5 hov:border-primary/40 hov:shadow-glow",
+        // Tailwind v4 already scopes hover:/(group-hover:) behind (hover: hover),
+        // so these never stick on touch devices.
+        "hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-glow",
         compact ? "p-4" : "p-5",
       )}
     >
@@ -23,7 +25,7 @@ export function ToolCard({ tool, compact = false }: { tool: Tool; compact?: bool
         <div
           className={cn(
             "grid place-items-center rounded-xl text-white transition-transform duration-200 ease-out",
-            "hov:group-hover:scale-105",
+            "group-hover:scale-105",
             tool.accent,
             compact ? "h-9 w-9" : "h-11 w-11",
           )}
