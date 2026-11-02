@@ -1,8 +1,8 @@
 # Roadmap
 
-- [ ] 1. Remove the "PDF Extra Tools" folder/group UI; show every tool individually in All Tools
+- [x] 1. Remove the "PDF Extra Tools" folder/group UI; show every tool individually in All Tools
   - [x] Delete PdfExtraFolderCard, /tools/pdf-extra route, `extra` flags, folder exports
-  - [ ] Update tools.index.tsx / index.tsx / sitemap to list all tools; verify no duplicates or broken links
-- [ ] 2. Fix Recently Used card rendering (partial bubble shapes) — diagnose in browser first, then fix container/slide sizing
-- [ ] 3. Add subtle premium animations (card hover lift/border/shadow/icon, button/link pressed feedback, scroll-in sections) with prefers-reduced-motion + touch-device safety
-- [ ] 4. Verify: typecheck, All Tools listing, formerly grouped tool routes, recents/favorites on mobile + desktop, dark/light, reduced motion, focus, overflow, console errors, SEO unchanged
+  - [x] Update tools.index.tsx / index.tsx / sitemap; verified no duplicates or broken links
+- [x] 2. Fix Recently Used card rendering (card `<a>` was display:inline inside carousel `<li>`; added `block` to ToolCard)
+- [x] 3. Subtle premium animations: card hover lift/border/glow + icon scale, button pressed feedback, one-shot scroll-in sections (reduced-motion aware), global focus-visible rings
+- [x] 4. Verification: typecheck clean, build OK, lint run (pre-existing prettier findings only), routes 200, sitemap/robots clean, recents/favorites on mobile + desktop + light theme, reduced motion, focus, no overflow, no console errors

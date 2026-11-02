@@ -38,7 +38,14 @@ export function Reveal({ children, className }: { children: ReactNode; className
   }, []);
 
   return (
-    <div ref={ref} className={cn(state === "hidden" && "reveal-init", state === "shown" && "reveal-anim reveal-in", className)}>
+    <div
+      ref={ref}
+      className={cn(
+        state === "hidden" && "reveal-init",
+        state === "shown" && "reveal-anim reveal-in",
+        className,
+      )}
+    >
       {children}
     </div>
   );
